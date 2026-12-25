@@ -1,5 +1,5 @@
 ---
-import { Alert, Badge, Card, Code, Header, ProseBlock, Section, Surface, Table } from "ui-astro";
+import { Alert, Badge, Card, Code, Header, ProseBlock, Section, Surface, Table } from "@asvia/ui-astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocSection from "../../components/DocSection.astro";
 
@@ -76,7 +76,7 @@ const extraTokens = [
 ];
 
 const themeImportCode = `---
-import "ui-astro/styles/tokens.css";
+import "@asvia/ui-astro/styles/tokens.css";
 ---
 
 <body class="ui-body antialiased">
@@ -99,7 +99,7 @@ const tailwindThemeCode = `@import "tailwindcss";
   --color-border: var(--ui-border);
 }`;
 
-const overrideCode = `/* src/styles/theme.css — impor setelah ui-astro/styles/tokens.css */
+const overrideCode = `/* src/styles/theme.css — impor setelah @asvia/ui-astro/styles/tokens.css */
 :root {
   --ui-bg: #f8fafc;
   --ui-surface: #ffffff;
@@ -164,14 +164,14 @@ const shikiCssCode = `.astro-code {
 
 <DocsLayout
   title="Theme Tokens"
-  description="Referensi lengkap variabel CSS, pemetaan @theme Tailwind v4, tipografi, scrollbar modern, dual-theme Shiki, dan cara menyesuaikan tema Light/Dark di ui-astro."
+  description="Referensi lengkap variabel CSS, pemetaan @theme Tailwind v4, tipografi, scrollbar modern, dual-theme Shiki, dan cara menyesuaikan tema Light/Dark di @asvia/ui-astro."
   activeSlug="tokens"
 >
   <Section spacing="md">
     <Header
       eyebrow="Getting Started"
       title="Arsitektur Token Tema"
-      subtitle="Seluruh komponen ui-astro tidak menggunakan warna hard-coded untuk permukaan atau teks—semuanya merujuk pada token CSS di src/styles/tokens.css."
+      subtitle="Seluruh komponen @asvia/ui-astro tidak menggunakan warna hard-coded untuk permukaan atau teks—semuanya merujuk pada token CSS di src/styles/tokens.css."
     >
       <Fragment slot="actions">
         <Badge tone="accent">CSS Variables</Badge>
@@ -375,7 +375,7 @@ const shikiCssCode = `.astro-code {
       <Alert tone="info" title="Catatan Pemindaian Tailwind v4 (@source)">
         Direktif <code>@source "../components/**/*.astro";</code> di dalam{" "}
         <code>src/styles/tokens.css</code> memastikan seluruh utility class di dalam komponen{" "}
-        <code>ui-astro</code> tetap ikut terkompilasi saat dipakai lewat monorepo maupun{" "}
+        <code>@asvia/ui-astro</code> tetap ikut terkompilasi saat dipakai lewat monorepo maupun{" "}
         <code>node_modules</code>.
       </Alert>
     </div>

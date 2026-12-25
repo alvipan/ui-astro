@@ -11,7 +11,7 @@ import Search from "@lucide/astro/icons/search";
 import Settings from "@lucide/astro/icons/settings";
 import Sparkles from "@lucide/astro/icons/sparkles";
 import Trash from "@lucide/astro/icons/trash";
-import { Badge, Button, Icon, Input, Header, Surface } from "ui-astro";
+import { Badge, Button, Icon, Input, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
@@ -34,7 +34,7 @@ const gallery = [
 const usageCode = `---
 import Search from "@lucide/astro/icons/search";
 import Settings from "@lucide/astro/icons/settings";
-import { Icon } from "ui-astro";
+import { Icon } from "@asvia/ui-astro";
 ---
 
 <Icon icon={Search} size="sm" />
@@ -73,7 +73,7 @@ const installCode = `pnpm add @lucide/astro`;
   <Header
     eyebrow="Primitives"
     title="Integrasi Ikon Opsional"
-    subtitle="ui-astro tidak mewajibkan @lucide/astro sebagai dependensi. Pasang secara terpisah bila ingin memakai ikon Lucide, atau kirim <svg> inline langsung melalui slot default."
+    subtitle="@asvia/ui-astro tidak mewajibkan @lucide/astro sebagai dependensi. Pasang secara terpisah bila ingin memakai ikon Lucide, atau kirim <svg> inline langsung melalui slot default."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Optional Peer</Badge>
@@ -83,7 +83,7 @@ const installCode = `pnpm add @lucide/astro`;
 
   <DocSection
     title="Instalasi Opsional (@lucide/astro)"
-    description="Komponen inti ui-astro memakai SVG inline tanpa dependensi eksternal. Instal @lucide/astro di level aplikasi konsumen hanya jika kamu ingin memakai ikon Lucide."
+    description="Komponen inti @asvia/ui-astro memakai SVG inline tanpa dependensi eksternal. Instal @lucide/astro di level aplikasi konsumen hanya jika kamu ingin memakai ikon Lucide."
     lang="bash"
     filename="terminal"
     code={installCode}

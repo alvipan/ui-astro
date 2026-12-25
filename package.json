@@ -1,5 +1,5 @@
 {
-  "name": "ui-astro",
+  "name": "@asvia/ui-astro",
   "version": "0.1.0",
   "type": "module",
   "exports": {

@@ -1,4 +1,4 @@
-# ui-astro
+# @asvia/ui-astro
 
 Koleksi **36 komponen UI berbasis Astro 5 dan Tailwind CSS v4** yang ringan, modular, aksesibel, dan siap digunakan untuk berbagai jenis aplikasi web—mulai dari dashboard, situs dokumentasi, portal konten, hingga landing page.
 
@@ -6,7 +6,7 @@ Paket ini dirancang netral (tidak terikat pada brand, layanan autentikasi, atau 
 
 ## Fitur Utama
 
-- **Single Barrel Export** — seluruh komponen dan tipe TypeScript diimpor terpusat dari `ui-astro`, dan stylesheet tema dari `ui-astro/styles/tokens.css`.
+- **Single Barrel Export** — seluruh komponen dan tipe TypeScript diimpor terpusat dari `@asvia/ui-astro`, dan stylesheet tema dari `@asvia/ui-astro/styles/tokens.css`.
 - **Komposisi Berbasis Slot** — kerangka `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, dan `Card` berdiri sendiri sehingga mudah dirakit ulang sesuai kebutuhan.
 - **Light & Dark Theme + Anti-FOUC** — menggunakan CSS custom properties (`--ui-*`) dan varian Tailwind `dark:*` (`.dark` maupun `[data-theme="dark"]`) dengan persistensi `localStorage` (`ui-astro-theme`).
 - **Syntax Highlighting Bawaan** — komponen `Code` terintegrasi dengan Shiki dual-theme (`github-light` & `github-dark-dimmed`) lewat `astro:components`, nomor baris CSS yang tidak ikut tersalin, dan tombol copy.
@@ -23,8 +23,8 @@ Paket ini dirancang netral (tidak terikat pada brand, layanan autentikasi, atau 
 ## Struktur Repositori
 
 ```text
-ui-astro/
-├── package.json              # Paket utama ui-astro (tanpa dependensi runtime)
+@asvia/ui-astro/
+├── package.json              # Paket utama @asvia/ui-astro (tanpa dependensi runtime)
 ├── pnpm-workspace.yaml
 ├── src/
 │   ├── index.ts              # Barrel export komponen & tipe publik
@@ -68,11 +68,11 @@ pnpm build
 
 ## Pemakaian Cepat
 
-Impor stylesheet token sekali di layout utama, lalu ambil komponen yang dibutuhkan dari root paket `ui-astro`. Tambahkan kelas `ui-body` pada `<body>`.
+Impor stylesheet token sekali di layout utama, lalu ambil komponen yang dibutuhkan dari root paket `@asvia/ui-astro`. Tambahkan kelas `ui-body` pada `<body>`.
 
 ```astro
 ---
-import "ui-astro/styles/tokens.css";
+import "@asvia/ui-astro/styles/tokens.css";
 import {
   Header,
   Nav,
@@ -81,7 +81,7 @@ import {
   Sidebar,
   Surface,
   type NavGroup,
-} from "ui-astro";
+} from "@asvia/ui-astro";
 
 const navGroups: NavGroup[] = [
   {
@@ -123,7 +123,7 @@ const navGroups: NavGroup[] = [
       <Surface>Konten utama aplikasi.</Surface>
       <Fragment slot="footer">
         <span>MyApp</span>
-        <span>Dibangun dengan ui-astro</span>
+        <span>Dibangun dengan @asvia/ui-astro</span>
       </Fragment>
     </Shell>
   </body>
@@ -146,7 +146,7 @@ Seluruh komponen membaca enam variabel warna utama dari `src/styles/tokens.css`.
 Token tambahan yang tersedia: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hover`, `--font-sans` (`Plus Jakarta Sans`), dan `--font-serif` (`Amiri`, `Georgia`). Lihat dokumentasi lengkapnya di `/docs/tokens` pada `playground`.
 
 ```css
-/* src/styles/theme.css — impor setelah ui-astro/styles/tokens.css */
+/* src/styles/theme.css — impor setelah @asvia/ui-astro/styles/tokens.css */
 :root {
   --ui-accent: #2563eb;
 }
@@ -159,7 +159,7 @@ Token tambahan yang tersedia: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hove
 
 ## Ikon Opsional (`@lucide/astro`)
 
-`ui-astro` **tidak mewajibkan** `@lucide/astro`. Semua ikon kecil bawaan komponen sudah memakai SVG inline.
+`@asvia/ui-astro` **tidak mewajibkan** `@lucide/astro`. Semua ikon kecil bawaan komponen sudah memakai SVG inline.
 
 Jika Anda ingin memakai ikon Lucide di aplikasi konsumen, pasang secara terpisah di proyek tersebut:
 
@@ -172,7 +172,7 @@ Lalu gunakan melalui komponen `Icon` (atau kirim `<svg>` inline kustom lewat slo
 ```astro
 ---
 import Search from "@lucide/astro/icons/search";
-import { Icon } from "ui-astro";
+import { Icon } from "@asvia/ui-astro";
 ---
 
 <!-- Dengan @lucide/astro (opsional) -->

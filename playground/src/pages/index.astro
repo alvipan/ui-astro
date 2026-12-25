@@ -1,5 +1,5 @@
 ---
-import "ui-astro/styles/tokens.css";
+import "@asvia/ui-astro/styles/tokens.css";
 import "../styles/theme.css";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import Blocks from "@lucide/astro/icons/blocks";
@@ -44,15 +44,15 @@ import {
   type SelectOption,
   type TabItem,
   type TimelineItem,
-} from "ui-astro";
+} from "@asvia/ui-astro";
 import { DOC_GROUPS, DOCS_META } from "../lib/docs-nav";
 
 const componentGroups = DOC_GROUPS.filter((g) => g !== "Getting Started");
 const componentCount = DOCS_META.filter((item) => item.group !== "Getting Started").length;
 
 const quickStartCode = `---
-import "ui-astro/styles/tokens.css";
-import { Button, Card, Chart, Shell, Navbar } from "ui-astro";
+import "@asvia/ui-astro/styles/tokens.css";
+import { Button, Card, Chart, Shell, Navbar } from "@asvia/ui-astro";
 ---
 
 <Shell maxWidthClass="max-w-6xl">
@@ -112,7 +112,7 @@ const timelineItems: TimelineItem[] = [
     title: "Integrasi ke Proyek Kamu",
     time: "Berikutnya",
     status: "pending",
-    description: "Impor terpusat dari ui-astro tanpa konfigurasi rumit.",
+    description: "Impor terpusat dari @asvia/ui-astro tanpa konfigurasi rumit.",
   },
 ];
 
@@ -167,7 +167,7 @@ const features = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ui-astro — Komponen UI Astro &amp; Tailwind CSS v4</title>
+    <title>@asvia/ui-astro — Komponen UI Astro &amp; Tailwind CSS v4</title>
 
     <link rel="icon" type="image/png" href="/favicon.png">
     <meta
@@ -384,7 +384,7 @@ const features = [
         <!-- 3. Feature Bento Grid -->
         <Section id="fitur" spacing="lg">
           <Header
-            eyebrow="Mengapa ui-astro"
+            eyebrow="Mengapa @asvia/ui-astro"
             title="Dirancang untuk kejelasan, bukan kerumitan"
             subtitle="Satu pustaka kecil yang konsisten sehingga tim bisa fokus membangun fitur produk tanpa mengulang markup dasar."
             bordered={false}
@@ -628,7 +628,7 @@ const features = [
               Siap digunakan
             </Badge>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-              Mulai membangun dengan ui-astro hari ini
+              Mulai membangun dengan @asvia/ui-astro hari ini
             </h2>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
               Pelajari arsitektur token tema pada halaman Introduction atau ikuti panduan instalasi
@@ -650,7 +650,7 @@ const features = [
 
       <Fragment slot="footer">
         <div class="flex items-center gap-2">
-          <span class="font-semibold text-ink">ui-astro</span>
+          <span class="font-semibold text-ink">@asvia/ui-astro</span>
           <span>·</span>
           <span>Astro 5 &amp; Tailwind CSS v4</span>
         </div>

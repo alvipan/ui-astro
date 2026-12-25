@@ -1,4 +1,4 @@
-/* src/styles/theme.css — impor setelah ui-astro/styles/tokens.css */
+/* src/styles/theme.css — impor setelah @asvia/ui-astro/styles/tokens.css */
 :root {
   --ui-bg: #f8fafc;
   --ui-surface: #ffffff;

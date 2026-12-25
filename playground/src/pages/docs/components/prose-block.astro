@@ -1,10 +1,10 @@
 ---
-import { Badge, ProseBlock, Header, Surface } from "ui-astro";
+import { Badge, ProseBlock, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
 
-const basicCode = `import { ProseBlock } from "ui-astro";
+const basicCode = `import { ProseBlock } from "@asvia/ui-astro";
 
 <ProseBlock>
   Teks paragraf standar dengan jarak baris nyaman untuk dibaca di layar desktop maupun mobile.
@@ -19,7 +19,7 @@ const serifCode = `<ProseBlock serif class="text-ink/90">
   “Tipografi yang baik membuat pembaca lupa bahwa mereka sedang membaca.”
 </ProseBlock>`;
 
-const rtlCode = `import { ProseBlock } from "ui-astro";
+const rtlCode = `import { ProseBlock } from "@asvia/ui-astro";
 
 <ProseBlock dir="rtl" serif class="text-right">
   الْعِلْمُ نُورٌ وَالْجَهْلُ ظَلَامٌ

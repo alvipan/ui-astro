@@ -1,5 +1,5 @@
 ﻿---
-import { Badge, Header, Select, Surface, type SelectOption } from "ui-astro";
+import { Badge, Header, Select, Surface, type SelectOption } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
@@ -18,7 +18,7 @@ const roleOptions: SelectOption[] = [
 ];
 
 const basicCode = `---
-import { Select, type SelectOption } from "ui-astro";
+import { Select, type SelectOption } from "@asvia/ui-astro";
 
 const options: SelectOption[] = [
   { value: "astro", label: "Astro", description: "Static-first web framework" },

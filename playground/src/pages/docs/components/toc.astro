@@ -1,5 +1,5 @@
 ﻿---
-import { Badge, Header, Surface, Toc, type TocItem } from "ui-astro";
+import { Badge, Header, Surface, Toc, type TocItem } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
@@ -13,7 +13,7 @@ const staticItems: TocItem[] = [
 ];
 
 const manualCode = `---
-import { Toc, type TocItem } from "ui-astro";
+import { Toc, type TocItem } from "@asvia/ui-astro";
 
 const items: TocItem[] = [
   { id: "instalasi", text: "Instalasi", depth: 2 },

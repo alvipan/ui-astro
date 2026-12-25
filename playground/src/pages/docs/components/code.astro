@@ -1,11 +1,11 @@
 ﻿---
-import { Badge, Code, Header, Surface } from "ui-astro";
+import { Badge, Code, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
 
 const basicSample = `---
-import { Badge } from "ui-astro";
+import { Badge } from "@asvia/ui-astro";
 ---
 
 <Badge tone="accent">Hello World</Badge>`;
@@ -17,8 +17,8 @@ const filenameSample = `export interface NavItem {
   active?: boolean;
 }`;
 
-const lineNumbersSample = `import "ui-astro/styles/tokens.css";
-import { Shell, Navbar, Surface } from "ui-astro";
+const lineNumbersSample = `import "@asvia/ui-astro/styles/tokens.css";
+import { Shell, Navbar, Surface } from "@asvia/ui-astro";
 
 export const title = "Dokumentasi";
 const greeting = "Selamat datang";`;

@@ -1,5 +1,5 @@
 ---
-import { Badge, Header, Surface } from "ui-astro";
+import { Badge, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocSection from "../../components/DocSection.astro";
 
@@ -9,8 +9,8 @@ pnpm --filter playground exec astro sync
 pnpm --filter playground dev`;
 
 const usageCode = `---
-import "ui-astro/styles/tokens.css";
-import { Shell, Navbar, Sidebar, Nav, Surface, type NavGroup } from "ui-astro";
+import "@asvia/ui-astro/styles/tokens.css";
+import { Shell, Navbar, Sidebar, Nav, Surface, type NavGroup } from "@asvia/ui-astro";
 
 const navGroups: NavGroup[] = [
   {
@@ -32,7 +32,7 @@ const navGroups: NavGroup[] = [
     <Surface class="p-5">Konten utama aplikasi</Surface>
     <Fragment slot="footer">
       <span>MyApp</span>
-      <span>Dibangun dengan ui-astro</span>
+      <span>Dibangun dengan @asvia/ui-astro</span>
     </Fragment>
   </Shell>
 </body>`;
@@ -80,12 +80,12 @@ pnpm build`;
 
 <DocsLayout
   title="Get Started"
-  description="Langkah instalasi, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama ui-astro."
+  description="Langkah instalasi, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama @asvia/ui-astro."
   activeSlug="get-started"
 >
   <Header
     eyebrow="Onboarding"
-    title="Menyiapkan ui-astro"
+    title="Menyiapkan @asvia/ui-astro"
     subtitle="Ikuti urutan ini agar impor komponen, tipe Astro, dan utility Tailwind v4 terbaca dengan benar."
   >
     <Fragment slot="actions">
@@ -116,7 +116,7 @@ pnpm build`;
 
   <DocSection
     title="Impor di Halaman"
-    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari root paket ui-astro."
+    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari root paket @asvia/ui-astro."
     lang="astro"
     filename="src/pages/index.astro"
     code={usageCode}
@@ -124,7 +124,7 @@ pnpm build`;
   >
     <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
       <p>
-        Gunakan selalu impor terpusat dari <code class="font-mono text-ink">ui-astro</code> agar
+        Gunakan selalu impor terpusat dari <code class="font-mono text-ink">@asvia/ui-astro</code> agar
         struktur internal folder paket tetap rapi dan aman saat diperbarui.
       </p>
       <p>
@@ -137,7 +137,7 @@ pnpm build`;
 
   <DocSection
     title="Konfigurasi @source Tailwind v4"
-    description="Pastikan utility class di dalam komponen ui-astro ikut dipindai oleh compiler Tailwind v4."
+    description="Pastikan utility class di dalam komponen @asvia/ui-astro ikut dipindai oleh compiler Tailwind v4."
     lang="css"
     filename="src/styles/tokens.css"
     code={tokensSourceCode}
@@ -155,7 +155,7 @@ pnpm build`;
 
   <DocSection
     title="Kustomisasi Token Warna"
-    description="Timpa variabel CSS setelah mengimpor ui-astro/styles/tokens.css untuk menyesuaikan palet warna brand kamu."
+    description="Timpa variabel CSS setelah mengimpor @asvia/ui-astro/styles/tokens.css untuk menyesuaikan palet warna brand kamu."
     lang="css"
     filename="src/styles/theme.css"
     code={themeOverrideCode}

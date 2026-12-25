@@ -1,5 +1,5 @@
 ---
-import "ui-astro/styles/tokens.css";
+import "@asvia/ui-astro/styles/tokens.css";
 import "../styles/theme.css";
 import Moon from "@lucide/astro/icons/moon";
 import Sun from "@lucide/astro/icons/sun";
@@ -17,7 +17,7 @@ import {
   Toc,
   type BreadcrumbItem,
   type PageNavLink,
-} from "ui-astro";
+} from "@asvia/ui-astro";
 import { buildDocsNavGroups, DOCS_META } from "../lib/docs-nav";
 
 interface Props {
@@ -90,7 +90,7 @@ const nextDoc: PageNavLink | undefined =
       <!-- Mobile-only top bar -->
       <Navbar
         slot="navbar"
-        brandName="ui-astro"
+        brandName="@asvia/ui-astro"
         brandHref="/"
         showCollapseButton={false}
         class="md:hidden"
@@ -139,7 +139,7 @@ const nextDoc: PageNavLink | undefined =
 
         <div slot="footer">
           <Surface class="flex items-center justify-between gap-2 !p-2 rounded-lg">
-            <span class="text-sm text-muted">ui-astro docs</span>
+            <span class="text-sm text-muted">@asvia/ui-astro docs</span>
             <button
               type="button"
               data-theme-toggle
@@ -191,7 +191,7 @@ const nextDoc: PageNavLink | undefined =
       </div>
 
       <Fragment slot="footer">
-        <span>ui-astro · Astro 5 + Tailwind CSS v4</span>
+        <span>@asvia/ui-astro · Astro 5 + Tailwind CSS v4</span>
         <span>Light &amp; Dark</span>
       </Fragment>
     </Shell>

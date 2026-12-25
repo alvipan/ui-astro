@@ -1,4 +1,4 @@
-import type { NavGroup } from "ui-astro";
+import type { NavGroup } from "@asvia/ui-astro";
 
 export type DocGroup =
   | "Getting Started"
@@ -21,7 +21,7 @@ export const DOCS_META: DocMeta[] = [
   {
     slug: "introduction",
     name: "Introduction",
-    summary: "Gambaran arsitektur ui-astro, daftar komponen, dan token desain.",
+    summary: "Gambaran arsitektur @asvia/ui-astro, daftar komponen, dan token desain.",
     group: "Getting Started",
     href: "/docs/introduction",
   },
