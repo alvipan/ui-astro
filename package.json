@@ -1,15 +1,43 @@
 {
   "name": "@asvia/ui-astro",
   "version": "0.1.0",
+  "description": "Koleksi komponen UI Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvipan/ui-astro.git"
+  },
+  "homepage": "https://github.com/alvipan/ui-astro#readme",
+  "bugs": {
+    "url": "https://github.com/alvipan/ui-astro/issues"
+  },
+  "keywords": [
+    "astro",
+    "astro-components",
+    "ui",
+    "tailwindcss",
+    "tailwind-v4",
+    "design-system",
+    "dark-mode",
+    "rtl"
+  ],
+  "files": [
+    "src"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./styles/tokens.css": "./src/styles/tokens.css"
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "dev": "pnpm --filter playground dev",
     "build": "pnpm --filter playground build",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "prepublishOnly": "pnpm typecheck && pnpm build"
   },
   "peerDependencies": {
     "astro": "^5.0.0",
