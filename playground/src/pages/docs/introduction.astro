@@ -1,0 +1,189 @@
+---
+import { Badge, Header, ProseBlock, Section, Surface } from "ui-astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+---
+
+<DocsLayout
+  title="Introduction"
+  description="Fondasi komponen UI berbasis Astro dan Tailwind CSS v4 yang netral, modular, dan mudah dikustomisasi untuk berbagai proyek."
+  activeSlug="introduction"
+>
+  <Section spacing="md">
+    <Header
+      eyebrow="Overview"
+      title="Apa itu ui-astro?"
+      subtitle="Paket komponen antarmuka yang memisahkan kerangka layout, elemen primitif, dan logika aplikasi."
+    >
+      <Fragment slot="actions">
+        <Badge tone="accent">Astro + Tailwind v4</Badge>
+      </Fragment>
+    </Header>
+
+    <Surface class="space-y-3 p-5">
+      <ProseBlock class="text-sm text-muted leading-relaxed">
+        <strong>ui-astro</strong> menyediakan komponen Astro siap pakai untuk membangun dashboard,
+        situs dokumentasi, aplikasi pembaca konten, maupun aplikasi web umum lainnya. Seluruh
+        komponen bebas ketergantungan pada framework JavaScript sisi klien, mudah diberi tema lewat
+        CSS custom properties, dan dapat dipakai di proyek apa pun yang menggunakan Astro 5 dan
+        Tailwind CSS v4.
+      </ProseBlock>
+    </Surface>
+  </Section>
+
+  <section class="space-y-4">
+    <h2>Prinsip Desain</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <Surface class="space-y-2 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-ink">Satu Titik Impor</h3>
+          <Badge tone="subtle">DX</Badge>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          Semua komponen dan tipe diekspor terpusat dari <code>ui-astro</code>, sementara token warna
+          dan tipografi diimpor dari <code>ui-astro/styles/tokens.css</code>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-ink">Komposisi Berbasis Slot</h3>
+          <Badge tone="subtle">Modular</Badge>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          <code>Shell</code> bertindak sebagai kerangka slot, sementara{" "}
+          <code>Navbar</code>, <code>Sidebar</code>, <code>Nav</code>, <code>Section</code>, dan{" "}
+          <code>Header</code> berdiri sendiri sehingga bisa dirakit sesuai kebutuhan.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-ink">Light &amp; Dark Theme</h3>
+          <Badge tone="accent">Theme</Badge>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          Menggunakan CSS custom properties dan varian <code>.dark</code> /{" "}
+          <code>[data-theme="dark"]</code> dengan dukungan syntax highlighting Shiki dua tema dan
+          scrollbar modern yang adaptif.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-ink">Netral &amp; Multibahasa</h3>
+          <Badge tone="subtle">Umum</Badge>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          Tidak terikat pada layanan autentikasi, database, atau skema data tertentu. Dukungan arah
+          teks <code>auto</code>, <code>ltr</code>, dan <code>rtl</code> juga tersedia langsung di
+          komponen <code>ProseBlock</code>.
+        </p>
+      </Surface>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2>Struktur Kategori Komponen</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Layout &amp; Shell</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Kerangka navigasi dan struktur halaman:
+          <a href="/docs/components/shell" class="text-accent hover:underline">Shell</a>,
+          <a href="/docs/components/navbar" class="text-accent hover:underline">Navbar</a>,
+          <a href="/docs/components/sidebar" class="text-accent hover:underline">Sidebar</a>,
+          <a href="/docs/components/nav" class="text-accent hover:underline">Nav</a>,
+          <a href="/docs/components/section" class="text-accent hover:underline">Section</a>, dan
+          <a href="/docs/components/header" class="text-accent hover:underline">Header</a>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Navigation</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Navigasi antar halaman dan daftar isi:
+          <a href="/docs/components/breadcrumb" class="text-accent hover:underline">Breadcrumb</a>,
+          <a href="/docs/components/page-nav" class="text-accent hover:underline">PageNav</a>,
+          <a href="/docs/components/pagination" class="text-accent hover:underline">Pagination</a>, dan
+          <a href="/docs/components/toc" class="text-accent hover:underline">Toc</a>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Primitives</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Elemen antarmuka dasar:
+          <a href="/docs/components/surface" class="text-accent hover:underline">Surface</a>,
+          <a href="/docs/components/card" class="text-accent hover:underline">Card</a>,
+          <a href="/docs/components/badge" class="text-accent hover:underline">Badge</a>,
+          <a href="/docs/components/prose-block" class="text-accent hover:underline">ProseBlock</a>,
+          <a href="/docs/components/code" class="text-accent hover:underline">Code</a>,
+          <a href="/docs/components/avatar" class="text-accent hover:underline">Avatar</a>,
+          <a href="/docs/components/divider" class="text-accent hover:underline">Divider</a>,
+          <a href="/docs/components/file" class="text-accent hover:underline">File</a>, dan
+          <a href="/docs/components/icon" class="text-accent hover:underline">Icon (Lucide)</a>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Actions &amp; Feedback</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Tombol aksi dan status pemuatan:
+          <a href="/docs/components/button" class="text-accent hover:underline">Button</a>,
+          <a href="/docs/components/alert" class="text-accent hover:underline">Alert</a>,
+          <a href="/docs/components/empty" class="text-accent hover:underline">Empty</a>, dan
+          <a href="/docs/components/skeleton" class="text-accent hover:underline">Skeleton</a>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Forms &amp; Data</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Input formulir, tabel, grafik, dan linimasa:
+          <a href="/docs/components/input" class="text-accent hover:underline">Input</a>,
+          <a href="/docs/components/textarea" class="text-accent hover:underline">Textarea</a>,
+          <a href="/docs/components/file-input" class="text-accent hover:underline">FileInput</a>,
+          <a href="/docs/components/select" class="text-accent hover:underline">Select</a>,
+          <a href="/docs/components/switch" class="text-accent hover:underline">Switch</a>,
+          <a href="/docs/components/checkbox" class="text-accent hover:underline">Checkbox</a>,
+          <a href="/docs/components/table" class="text-accent hover:underline">Table</a>,
+          <a href="/docs/components/chart" class="text-accent hover:underline">Chart</a>, dan
+          <a href="/docs/components/timeline" class="text-accent hover:underline">Timeline</a>.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2 p-5">
+        <h3 class="font-semibold text-ink">Overlays &amp; Views</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Lapisan mengambang dan panel tab:
+          <a href="/docs/components/dialog" class="text-accent hover:underline">Dialog</a>,
+          <a href="/docs/components/tabs" class="text-accent hover:underline">Tabs</a>,
+          <a href="/docs/components/tooltip" class="text-accent hover:underline">Tooltip</a>, dan
+          <a href="/docs/components/popover" class="text-accent hover:underline">Popover</a>.
+        </p>
+      </Surface>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Token Tema yang Tersedia</h2>
+    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
+      <p>
+        Semua warna di dalam komponen merujuk pada variabel CSS di{" "}
+        <code>src/styles/tokens.css</code>, sehingga kamu cukup menimpa nilainya untuk menyesuaikan
+        identitas visual aplikasi. Lihat rincian lengkapnya di halaman{" "}
+        <a href="/docs/tokens" class="text-accent hover:underline">Theme Tokens</a>.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <Badge tone="neutral">--ui-bg</Badge>
+        <Badge tone="neutral">--ui-surface</Badge>
+        <Badge tone="neutral">--ui-ink</Badge>
+        <Badge tone="neutral">--ui-muted</Badge>
+        <Badge tone="accent">--ui-accent</Badge>
+        <Badge tone="neutral">--ui-border</Badge>
+      </div>
+    </Surface>
+  </section>
+</DocsLayout>

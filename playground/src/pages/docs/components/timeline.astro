@@ -1,0 +1,113 @@
+﻿---
+import { Badge, Header, Surface, Timeline, type TimelineItem } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const items: TimelineItem[] = [
+  {
+    title: "Desain & Spesifikasi Selesai",
+    time: "10 Des 2026",
+    badge: "Selesai",
+    status: "done",
+    description: "Token tema Light/Dark dan struktur API komponen telah disepakati.",
+  },
+  {
+    title: "Integrasi Shiki & Komponen Baru",
+    time: "25 Des 2026",
+    badge: "Berjalan",
+    status: "current",
+    description: "Menambahkan syntax highlighting dua tema serta Card, File, Timeline, dan Toc.",
+  },
+  {
+    title: "Uji Aksesibilitas & Audit Kontras",
+    time: "Jan 2027",
+    status: "pending",
+    description: "Pemeriksaan keyboard navigation dan kontras warna di seluruh halaman.",
+  },
+  {
+    title: "Peringatan Kompatibilitas",
+    time: "Opsional",
+    status: "danger",
+    description: "Status danger cocok untuk menandai kegagalan build atau insiden sistem.",
+  },
+];
+
+const code = `---
+import { Timeline, type TimelineItem } from "ui-astro";
+
+const items: TimelineItem[] = [
+  {
+    title: "Desain & Spesifikasi Selesai",
+    time: "10 Des 2026",
+    badge: "Selesai",
+    status: "done",
+    description: "Token tema Light/Dark telah disepakati.",
+  },
+  {
+    title: "Integrasi Shiki & Komponen Baru",
+    time: "25 Des 2026",
+    badge: "Berjalan",
+    status: "current",
+    description: "Menambahkan syntax highlighting dua tema.",
+  },
+  {
+    title: "Uji Aksesibilitas",
+    time: "Jan 2027",
+    status: "pending",
+  },
+];
+---
+
+<Timeline items={items} />`;
+---
+
+<DocsLayout
+  title="Timeline"
+  description="Linimasa vertikal untuk menampilkan catatan rilis (changelog), riwayat aktivitas, status progres, atau roadmap produk."
+  activeSlug="timeline"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Kronologi & Progres"
+    subtitle="Mendukung empat indikator status node: done, current, pending, dan danger."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">4 Status</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Roadmap & Status Node"
+    description="Setiap item dapat menampilkan judul, badge opsional, timestamp, dan deskripsi."
+    lang="astro"
+    code={code}
+  >
+    <Surface class="p-6">
+      <Timeline items={items} />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (TimelineItem)</h2>
+    <PropsTable
+      rows={[
+        { name: "title", type: "string", description: "Judul peristiwa atau langkah." },
+        { name: "time", type: "string?", description: "Tanggal, waktu, atau label periode." },
+        { name: "description", type: "string?", description: "Rincian singkat di bawah judul." },
+        { name: "badge", type: "string?", description: "Label pill opsional di samping judul." },
+        { name: "status", type: '"done" | "current" | "pending" | "danger"', defaultValue: '"pending"', description: "Gaya warna titik status pada garis linimasa." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "items", type: "TimelineItem[]", description: "Daftar urutan peristiwa." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <ol>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

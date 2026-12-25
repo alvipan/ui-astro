@@ -1,0 +1,142 @@
+---
+import { Badge, Button, Card, Header } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Badge, Button, Card } from "ui-astro";
+---
+
+<Card
+  title="Paket Pro"
+  description="Cocok untuk tim berkembang yang membutuhkan kolaborasi tanpa batas."
+>
+  <ul class="space-y-1.5 text-sm text-muted">
+    <li>• Penyimpanan 100 GB</li>
+    <li>• Audit log 90 hari</li>
+    <li>• Dukungan prioritas</li>
+  </ul>
+  <div slot="footer" class="flex items-center justify-between gap-2">
+    <Badge tone="accent">Populer</Badge>
+    <Button size="sm" variant="primary">Pilih Paket</Button>
+  </div>
+</Card>`;
+
+const linkCode = `<Card
+  href="/docs/components/surface"
+  title="Surface vs Card"
+  description="Gunakan Surface untuk wadah polos, dan Card saat membutuhkan header, media, body, atau footer terstruktur."
+>
+  <Fragment slot="footer">Baca selengkapnya →</Fragment>
+</Card>`;
+
+const mediaCode = `<Card
+  title="Rilis v0.2"
+  description="Dukungan Shiki dual-theme, scrollbar modern, dan 4 komponen baru."
+>
+  <div
+    slot="media"
+    class="h-28 w-full bg-gradient-to-br from-accent/25 via-accent/10 to-transparent flex items-center justify-center text-accent font-mono text-sm font-semibold"
+  >
+    PREVIEW MEDIA
+  </div>
+  <Fragment slot="footer">25 Desember 2026</Fragment>
+</Card>`;
+---
+
+<DocsLayout
+  title="Card"
+  description="Kartu terstruktur dengan slot media, header, body, dan footer serta mode kartu tautan (href). Lebih lengkap dibandingkan Surface yang bersifat polos."
+  activeSlug="card"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Kartu Terstruktur"
+    subtitle="Pemisah header/body/footer dirender otomatis hanya saat slot terkait terisi."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Structured</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Header, Body & Footer"
+    description="Prop title dan description membuat header otomatis; kamu juga bisa menggantinya lewat slot header."
+    lang="astro"
+    code={basicCode}
+  >
+    <div class="max-w-sm">
+      <Card
+        title="Paket Pro"
+        description="Cocok untuk tim berkembang yang membutuhkan kolaborasi tanpa batas."
+      >
+        <ul class="space-y-1.5 text-sm text-muted">
+          <li>• Penyimpanan 100 GB</li>
+          <li>• Audit log 90 hari</li>
+          <li>• Dukungan prioritas</li>
+        </ul>
+        <div slot="footer" class="flex items-center justify-between gap-2">
+          <Badge tone="accent">Populer</Badge>
+          <Button size="sm" variant="primary">Pilih Paket</Button>
+        </div>
+      </Card>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Kartu Tautan (href) & Slot Media"
+    description="Saat prop href diisi, seluruh kartu dirender sebagai elemen <a> dengan efek hover aksen otomatis."
+    lang="astro"
+    code={`${linkCode}\n\n${mediaCode}`}
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <Card
+        href="/docs/components/surface"
+        title="Surface vs Card"
+        description="Gunakan Surface untuk wadah polos, dan Card saat membutuhkan header, media, body, atau footer terstruktur."
+      >
+        <Fragment slot="footer">Baca selengkapnya →</Fragment>
+      </Card>
+
+      <Card
+        title="Rilis v0.2"
+        description="Dukungan Shiki dual-theme, scrollbar modern, dan 4 komponen baru."
+      >
+        <div
+          slot="media"
+          class="h-28 w-full bg-gradient-to-br from-accent/25 via-accent/10 to-transparent flex items-center justify-center text-accent font-mono text-sm font-semibold"
+        >
+          PREVIEW MEDIA
+        </div>
+        <Fragment slot="footer">25 Desember 2026</Fragment>
+      </Card>
+    </div>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "media", type: "slot", description: "Gambar atau banner di bagian paling atas kartu." },
+        { name: "header", type: "slot", description: "Mengganti header bawaan dari prop title/description." },
+        { name: "default", type: "slot", description: "Isi utama kartu." },
+        { name: "footer", type: "slot", description: "Area bawah kartu dengan latar lembut dan border atas." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "title", type: "string", description: "Judul kartu pada header bawaan." },
+        { name: "description", type: "string", description: "Deskripsi ringkas pada header bawaan." },
+        { name: "href", type: "string", description: "Jika diisi, kartu dirender sebagai tautan <a>." },
+        { name: "hoverable", type: "boolean", defaultValue: "Boolean(href)", description: "Mengaktifkan efek border dan bayangan saat hover." },
+        { name: "padding", type: '"none" | "sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran padding internal bagian kartu." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

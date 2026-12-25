@@ -1,0 +1,113 @@
+---
+import { Code as ShikiCode } from "astro:components";
+import type { ComponentProps } from "astro/types";
+
+interface Props {
+  code: string;
+  lang?: string;
+  filename?: string;
+  showLineNumbers?: boolean;
+  class?: string;
+}
+
+const {
+  code,
+  lang = "astro",
+  filename,
+  showLineNumbers = false,
+  class: className = "",
+} = Astro.props;
+
+const trimmed = code.trimEnd();
+const codeId = `ui-code-${Math.random().toString(36).slice(2, 8)}`;
+
+type ShikiLang = NonNullable<ComponentProps<typeof ShikiCode>["lang"]>;
+
+const langAliases: Record<string, string> = {
+  sh: "bash",
+  shell: "bash",
+  pwsh: "powershell",
+  ps1: "powershell",
+  terminal: "bash",
+  txt: "plaintext",
+  text: "plaintext",
+};
+
+const resolvedLang = (langAliases[lang.toLowerCase()] ?? lang.toLowerCase()) as ShikiLang;
+---
+
+<div
+  class:list={[
+    "overflow-hidden rounded-xl border border-border bg-surface text-ink",
+    className,
+  ]}
+>
+  <div class="flex items-center justify-between gap-3 border-b border-border bg-bg/60 px-3.5 py-2 text-xs">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="font-mono font-medium text-muted truncate">
+        {filename ?? lang}
+      </span>
+      {filename && (
+        <span class="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted shrink-0">
+          {lang}
+        </span>
+      )}
+    </div>
+
+    <button
+      type="button"
+      data-copy-target={codeId}
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1 font-medium text-muted hover:border-accent/50 hover:text-ink transition-colors cursor-pointer"
+    >
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+
+  <div
+    id={codeId}
+    data-raw-code={trimmed}
+    class:list={[
+      "overflow-x-auto p-4 font-mono text-xs leading-relaxed",
+      showLineNumbers && "ui-code-lines",
+    ]}
+  >
+    <ShikiCode
+      code={trimmed}
+      lang={resolvedLang}
+      themes={{
+        light: "github-light",
+        dark: "github-dark-dimmed",
+      }}
+      defaultColor="light"
+      wrap={false}
+    />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiCodeCopyBound) return;
+    window.__uiCodeCopyBound = true;
+
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest?.("[data-copy-target]");
+      if (!btn) return;
+
+      const targetId = btn.getAttribute("data-copy-target");
+      const box = targetId ? document.getElementById(targetId) : null;
+      const raw = box?.getAttribute("data-raw-code") ?? box?.textContent ?? "";
+      const label = btn.querySelector("[data-copy-label]");
+
+      try {
+        await navigator.clipboard.writeText(raw);
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = "Copied";
+          setTimeout(() => {
+            label.textContent = prev || "Copy";
+          }, 1500);
+        }
+      } catch {}
+    });
+  })();
+</script>

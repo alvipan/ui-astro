@@ -1,0 +1,206 @@
+---
+import { Badge, Navbar, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Badge, Navbar } from "ui-astro";
+---
+
+<Navbar brandName="MyApp">
+  <Badge slot="end" tone="accent">v1.0</Badge>
+</Navbar>`;
+
+const brandIconCode = `---
+import { Badge, Navbar } from "ui-astro";
+---
+
+<Navbar brandName="Workspace" brandHref="/dashboard">
+  <span
+    slot="brand-icon"
+    class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-accent text-bg text-xs font-bold"
+  >
+    W
+  </span>
+  <div slot="end" class="flex items-center gap-2">
+    <Badge tone="subtle">Beta</Badge>
+    <a
+      href="#docs"
+      class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs font-medium text-ink hover:border-accent/50 transition-colors"
+    >
+      Docs
+    </a>
+  </div>
+</Navbar>`;
+
+const minimalCode = `<Navbar
+  brandName="Portfolio"
+  brandHref="/"
+  showMenuButton={false}
+  showCollapseButton={false}
+  showThemeToggle={false}
+/>`;
+
+const customClassCode = `<Navbar
+  brandName="Studio"
+  showMenuButton={false}
+  showCollapseButton={false}
+  class="bg-bg border-accent/40"
+/>`;
+---
+
+<DocsLayout
+  title="Navbar"
+  description="Top bar sticky dengan tautan brand, slot ikon, tombol drawer mobile, tombol lipat sidebar desktop, slot aksi kanan, dan toggle tema."
+  activeSlug="navbar"
+>
+  <Header
+    eyebrow="Layout & Shell"
+    title="Kontrol Navigasi Atas"
+    subtitle="Dapat dipasang di dalam slot navbar milik Shell atau dipakai sendiri pada halaman tanpa sidebar."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Sticky</Badge>
+      <Badge tone="subtle">Backdrop Blur</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Standar dengan Slot End"
+    description="Tambahkan badge, tautan, tombol aksi, atau pemilih bahasa di sisi kanan menggunakan slot end (tampil sebelum tombol tema)."
+    lang="astro"
+    filename="src/components/TopBar.astro"
+    code={basicCode}
+  >
+    <div class="overflow-hidden rounded-xl border border-border bg-bg p-2 sm:p-3">
+      <div class="overflow-hidden rounded-lg border border-border">
+        <Navbar brandName="MyApp" showMenuButton={false}>
+          <Badge slot="end" tone="accent">v1.0</Badge>
+        </Navbar>
+      </div>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Ikon Brand & Beberapa Aksi"
+    description="Gunakan slot brand-icon untuk logo SVG/inisial di samping teks brandName dan kombinasikan beberapa elemen di slot end."
+    lang="astro"
+    code={brandIconCode}
+  >
+    <div class="overflow-hidden rounded-xl border border-border bg-bg p-2 sm:p-3">
+      <div class="overflow-hidden rounded-lg border border-border">
+        <Navbar brandName="Workspace" brandHref="#workspace" showMenuButton={false}>
+          <span
+            slot="brand-icon"
+            class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-accent text-bg text-xs font-bold shrink-0"
+          >
+            W
+          </span>
+          <div slot="end" class="flex items-center gap-2">
+            <Badge tone="subtle">Beta</Badge>
+            <a
+              href="#docs"
+              class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs font-medium text-ink hover:border-accent/50 transition-colors"
+            >
+              Docs
+            </a>
+          </div>
+        </Navbar>
+      </div>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Mode Minimal (Landing Page)"
+    description="Sembunyikan tombol drawer, collapse, dan theme toggle bila navbar digunakan berdiri sendiri di luar shell sidebar."
+    lang="astro"
+    code={minimalCode}
+  >
+    <div class="overflow-hidden rounded-xl border border-border bg-bg p-2 sm:p-3">
+      <div class="overflow-hidden rounded-lg border border-border">
+        <Navbar
+          brandName="Portfolio"
+          brandHref="/"
+          showMenuButton={false}
+          showCollapseButton={false}
+          showThemeToggle={false}
+        />
+      </div>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Kustomisasi Tampilan (class)"
+    description="Override warna latar atau border pada elemen header sticky menggunakan prop class."
+    lang="astro"
+    code={customClassCode}
+  >
+    <div class="overflow-hidden rounded-xl border border-border bg-bg p-2 sm:p-3">
+      <div class="overflow-hidden rounded-lg border border-border">
+        <Navbar
+          brandName="Studio"
+          showMenuButton={false}
+          showCollapseButton={false}
+          showThemeToggle={false}
+          class="bg-bg border-accent/40"
+        />
+      </div>
+    </div>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Integrasi Kontrol &amp; Aksesibilitas</h2>
+    <Surface class="p-5 text-sm text-muted leading-relaxed space-y-2">
+      <p>
+        Ketiga tombol bawaan menggunakan atribut <code class="font-mono text-ink">data-*</code> yang
+        terhubung otomatis ke skrip di dalam <code class="font-mono text-ink">Shell</code>:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>
+          <code>[data-mobile-open]</code> — tampil hanya di layar mobile (<code>md:hidden</code>)
+          dengan <code>aria-label="Buka navigasi"</code> dan <code>aria-expanded="false"</code>.
+        </li>
+        <li>
+          <code>[data-desktop-toggle]</code> — tampil di layar desktop (<code>hidden md:inline-flex</code>)
+          dengan <code>aria-label="Lipat sidebar"</code>.
+        </li>
+        <li>
+          <code>[data-theme-toggle]</code> — menampilkan label <strong>Dark</strong> saat tema
+          terang dan <strong>Light</strong> saat tema gelap, dengan{" "}
+          <code>aria-label="Ganti tema gelap atau terang"</code>.
+        </li>
+      </ul>
+      <p>
+        Jika <code class="font-mono text-ink">Navbar</code> dipakai di luar{" "}
+        <code class="font-mono text-ink">Shell</code>, kamu bisa mengaitkan skrip sendiri ke
+        atribut <code class="font-mono text-ink">data-*</code> tersebut atau menonaktifkan tombol
+        yang tidak dibutuhkan.
+      </p>
+    </Surface>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "brand-icon", type: "slot", description: "Ikon, SVG, atau logo kecil di sebelah kiri teks brandName." },
+        { name: "end", type: "slot", description: "Elemen aksi tambahan di sisi kanan sebelum tombol toggle tema." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "brandName", type: "string", defaultValue: '"App"', description: "Teks nama aplikasi/brand di sisi kiri navbar." },
+        { name: "brandHref", type: "string", defaultValue: '"/"', description: "URL tujuan saat area brand diklik." },
+        { name: "showMenuButton", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pembuka drawer sidebar pada mobile." },
+        { name: "showCollapseButton", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pelipat sidebar pada desktop." },
+        { name: "showThemeToggle", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pengganti tema Dark/Light." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <header>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

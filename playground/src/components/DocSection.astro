@@ -1,0 +1,118 @@
+---
+import { Code } from "ui-astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  code: string;
+  lang?: string;
+  filename?: string;
+  defaultTab?: "preview" | "code";
+  showLineNumbers?: boolean;
+}
+
+const {
+  title,
+  description,
+  code,
+  lang = "astro",
+  filename,
+  defaultTab = "preview",
+  showLineNumbers = false,
+} = Astro.props;
+
+const sectionId = `doc-sec-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section id={sectionId} data-doc-section class="space-y-3">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div class="space-y-1">
+      <h2 class="text-lg font-semibold tracking-tight text-ink">{title}</h2>
+      {description && <p class="text-sm text-muted">{description}</p>}
+    </div>
+
+    <div
+      role="tablist"
+      aria-label={`Tampilan ${title}`}
+      class="inline-flex rounded-lg border border-border bg-surface p-0.5 text-xs"
+    >
+      <button
+        type="button"
+        role="tab"
+        data-tab-btn="preview"
+        aria-selected={defaultTab === "preview"}
+        class:list={[
+          "rounded-md px-3 py-1 font-medium transition-colors",
+          defaultTab === "preview"
+            ? "bg-accent/15 text-accent"
+            : "text-muted hover:text-ink",
+        ]}
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-tab-btn="code"
+        aria-selected={defaultTab === "code"}
+        class:list={[
+          "rounded-md px-3 py-1 font-medium transition-colors",
+          defaultTab === "code"
+            ? "bg-accent/15 text-accent"
+            : "text-muted hover:text-ink",
+        ]}
+      >
+        Code
+      </button>
+    </div>
+  </div>
+
+  <div
+    data-tab-panel="preview"
+    class:list={[
+      "rounded-2xl border border-border bg-bg/60 p-5 md:p-6",
+      defaultTab !== "preview" && "hidden",
+    ]}
+  >
+    <slot />
+  </div>
+
+  <div
+    data-tab-panel="code"
+    class:list={[defaultTab !== "code" && "hidden"]}
+  >
+    <Code code={code} lang={lang} filename={filename} showLineNumbers={showLineNumbers} />
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    if (window.__docSectionTabsBound) return;
+    window.__docSectionTabsBound = true;
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-doc-section] [data-tab-btn]");
+      if (!btn) return;
+
+      const section = btn.closest("[data-doc-section]");
+      if (!section) return;
+
+      const target = btn.getAttribute("data-tab-btn");
+      const tabs = section.querySelectorAll("[data-tab-btn]");
+      const panels = section.querySelectorAll("[data-tab-panel]");
+
+      tabs.forEach((t) => {
+        const active = t.getAttribute("data-tab-btn") === target;
+        t.setAttribute("aria-selected", String(active));
+        t.classList.toggle("bg-accent/15", active);
+        t.classList.toggle("text-accent", active);
+        t.classList.toggle("text-muted", !active);
+      });
+
+      panels.forEach((p) => {
+        const active = p.getAttribute("data-tab-panel") === target;
+        p.classList.toggle("hidden", !active);
+      });
+    });
+  })();
+</script>

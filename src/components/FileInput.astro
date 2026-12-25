@@ -1,0 +1,281 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+  accept?: string;
+  multiple?: boolean;
+  maxSizeMb?: number;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  variant?: "dropzone" | "compact";
+  buttonLabel?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  accept,
+  multiple = false,
+  maxSizeMb,
+  hint,
+  error,
+  required = false,
+  disabled = false,
+  variant = "dropzone",
+  buttonLabel = "Pilih berkas",
+  class: className = "",
+} = Astro.props;
+
+const inputId = id ?? `ui-file-${Math.random().toString(36).slice(2, 8)}`;
+const messageId = `${inputId}-message`;
+const maxBytes = typeof maxSizeMb === "number" && maxSizeMb > 0 ? maxSizeMb * 1024 * 1024 : 0;
+---
+
+<div
+  data-ui-file-input
+  data-max-bytes={maxBytes > 0 ? String(maxBytes) : undefined}
+  data-max-label={maxSizeMb ? `${maxSizeMb} MB` : undefined}
+  class:list={["space-y-1.5", className]}
+>
+  {label && (
+    <label for={inputId} class="block text-sm font-medium text-ink">
+      {label}
+      {required && <span class="ml-0.5 text-red-500" aria-hidden="true">*</span>}
+    </label>
+  )}
+
+  <input
+    id={inputId}
+    name={name}
+    type="file"
+    accept={accept}
+    multiple={multiple}
+    required={required}
+    disabled={disabled}
+    aria-invalid={error ? "true" : undefined}
+    aria-describedby={error || hint ? messageId : undefined}
+    data-file-native
+    class="sr-only"
+  />
+
+  {variant === "compact" ? (
+    <label
+      for={inputId}
+      data-file-dropzone
+      class:list={[
+        "flex h-10 w-full items-center gap-2.5 rounded-lg border bg-surface px-2.5 text-sm transition-colors",
+        error
+          ? "border-red-500/70"
+          : "border-border hover:border-accent/50",
+        disabled ? "opacity-60 cursor-not-allowed bg-bg" : "cursor-pointer",
+      ]}
+    >
+      <span class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-ink">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m17 8-5-5-5 5" />
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        </svg>
+        {buttonLabel}
+      </span>
+      <span data-file-summary class="truncate text-xs text-muted">
+        {multiple ? "Belum ada berkas dipilih" : "Tidak ada berkas dipilih"}
+      </span>
+    </label>
+  ) : (
+    <label
+      for={inputId}
+      data-file-dropzone
+      class:list={[
+        "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-surface/60 px-5 py-7 text-center transition-colors",
+        error
+          ? "border-red-500/70"
+          : "border-border hover:border-accent/60 hover:bg-accent/5",
+        disabled ? "opacity-60 cursor-not-allowed bg-bg hover:bg-bg hover:border-border" : "cursor-pointer",
+      ]}
+    >
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-bg text-accent">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 13v8" />
+          <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+          <path d="m9 16 3-3 3 3" />
+        </svg>
+      </span>
+      <div class="space-y-0.5">
+        <p class="text-sm font-medium text-ink">
+          <span class="text-accent">{buttonLabel}</span> atau seret &amp; lepas ke sini
+        </p>
+        <p class="text-xs text-muted">
+          {[
+            accept ? `Format: ${accept}` : "Semua format didukung",
+            maxSizeMb ? `Maks. ${maxSizeMb} MB` : null,
+            multiple ? "Bisa lebih dari 1 berkas" : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      </div>
+    </label>
+  )}
+
+  <ul data-file-list hidden class="space-y-1.5 pt-1"></ul>
+  <p data-file-error hidden class="text-xs text-red-600 dark:text-red-400"></p>
+
+  {error ? (
+    <p id={messageId} class="text-xs text-red-600 dark:text-red-400">
+      {error}
+    </p>
+  ) : hint ? (
+    <p id={messageId} class="text-xs text-muted">
+      {hint}
+    </p>
+  ) : null}
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiFileInputBound) return;
+    window.__uiFileInputBound = true;
+
+    const formatSize = (bytes) => {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const escapeHtml = (str) =>
+      String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c]);
+
+    const renderFiles = (root, files) => {
+      const list = root.querySelector("[data-file-list]");
+      const summary = root.querySelector("[data-file-summary]");
+      const errEl = root.querySelector("[data-file-error]");
+      const maxBytes = Number(root.getAttribute("data-max-bytes") || "0");
+      const maxLabel = root.getAttribute("data-max-label") || "";
+
+      if (summary) {
+        summary.textContent =
+          files.length === 0
+            ? "Tidak ada berkas dipilih"
+            : files.length === 1
+              ? `${files[0].name} (${formatSize(files[0].size)})`
+              : `${files.length} berkas dipilih`;
+        summary.classList.toggle("text-ink", files.length > 0);
+        summary.classList.toggle("text-muted", files.length === 0);
+      }
+
+      if (errEl) {
+        const oversized = maxBytes > 0 ? files.filter((f) => f.size > maxBytes) : [];
+        if (oversized.length > 0) {
+          errEl.textContent = `${oversized.map((f) => f.name).join(", ")} melebihi batas ${maxLabel}.`;
+          errEl.hidden = false;
+        } else {
+          errEl.textContent = "";
+          errEl.hidden = true;
+        }
+      }
+
+      if (!list) return;
+      if (files.length === 0) {
+        list.innerHTML = "";
+        list.hidden = true;
+        return;
+      }
+
+      list.hidden = false;
+      list.innerHTML = files
+        .map(
+          (f, idx) => `
+          <li class="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-ink">${escapeHtml(f.name)}</p>
+              <p class="text-muted">${formatSize(f.size)}</p>
+            </div>
+            <button
+              type="button"
+              data-file-remove="${idx}"
+              aria-label="Hapus ${escapeHtml(f.name)}"
+              class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-muted hover:border-red-500/40 hover:text-red-500 transition-colors cursor-pointer"
+            >×</button>
+          </li>`
+        )
+        .join("");
+    };
+
+    const syncFiles = (root, input, filesArray) => {
+      try {
+        const dt = new DataTransfer();
+        filesArray.forEach((f) => dt.items.add(f));
+        input.files = dt.files;
+      } catch {}
+      renderFiles(root, filesArray);
+      root.dispatchEvent(
+        new CustomEvent("ui-file-change", { detail: { files: filesArray }, bubbles: true })
+      );
+    };
+
+    document.addEventListener("change", (e) => {
+      const input = e.target;
+      if (!(input instanceof HTMLInputElement) || !input.hasAttribute("data-file-native")) return;
+      const root = input.closest("[data-ui-file-input]");
+      if (!root) return;
+      const files = [...(input.files ?? [])];
+      renderFiles(root, files);
+      root.dispatchEvent(
+        new CustomEvent("ui-file-change", { detail: { files }, bubbles: true })
+      );
+    });
+
+    document.addEventListener("click", (e) => {
+      const removeBtn = e.target.closest?.("[data-file-remove]");
+      if (!removeBtn) return;
+      const root = removeBtn.closest("[data-ui-file-input]");
+      const input = root?.querySelector("[data-file-native]");
+      if (!root || !(input instanceof HTMLInputElement)) return;
+      const removeIdx = Number(removeBtn.getAttribute("data-file-remove"));
+      const next = [...(input.files ?? [])].filter((_, i) => i !== removeIdx);
+      syncFiles(root, input, next);
+    });
+
+    document.addEventListener("dragover", (e) => {
+      const zone = e.target.closest?.("[data-file-dropzone]");
+      if (!zone) return;
+      const root = zone.closest("[data-ui-file-input]");
+      const input = root?.querySelector("[data-file-native]");
+      if (input?.disabled) return;
+      e.preventDefault();
+      zone.classList.add("border-accent", "bg-accent/10");
+    });
+
+    document.addEventListener("dragleave", (e) => {
+      const zone = e.target.closest?.("[data-file-dropzone]");
+      if (!zone) return;
+      zone.classList.remove("border-accent", "bg-accent/10");
+    });
+
+    document.addEventListener("drop", (e) => {
+      const zone = e.target.closest?.("[data-file-dropzone]");
+      if (!zone) return;
+      e.preventDefault();
+      zone.classList.remove("border-accent", "bg-accent/10");
+      const root = zone.closest("[data-ui-file-input]");
+      const input = root?.querySelector("[data-file-native]");
+      if (!root || !(input instanceof HTMLInputElement) || input.disabled) return;
+      const dropped = [...(e.dataTransfer?.files ?? [])];
+      if (dropped.length === 0) return;
+      const next = input.multiple ? dropped : [dropped[0]];
+      syncFiles(root, input, next);
+    });
+  })();
+</script>

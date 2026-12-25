@@ -1,0 +1,226 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  hrefTemplate?: string;
+  siblingCount?: number;
+  showEdges?: boolean;
+  totalItems?: number;
+  pageSize?: number;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  currentPage: rawCurrent,
+  totalPages: rawTotal,
+  hrefTemplate,
+  siblingCount = 1,
+  showEdges = true,
+  totalItems,
+  pageSize,
+  ariaLabel = "Paginasi",
+  class: className = "",
+} = Astro.props;
+
+const totalPages = Math.max(1, Math.floor(rawTotal));
+const currentPage = Math.min(Math.max(1, Math.floor(rawCurrent)), totalPages);
+
+function buildPages(current: number, total: number, siblings: number): Array<number | "ellipsis"> {
+  const maxVisible = siblings * 2 + 5;
+  if (total <= maxVisible) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+
+  const left = Math.max(2, current - siblings);
+  const right = Math.min(total - 1, current + siblings);
+  const pages: Array<number | "ellipsis"> = [1];
+
+  if (left > 2) pages.push("ellipsis");
+  for (let p = left; p <= right; p++) pages.push(p);
+  if (right < total - 1) pages.push("ellipsis");
+
+  pages.push(total);
+  return pages;
+}
+
+const pages = buildPages(currentPage, totalPages, siblingCount);
+
+const makeHref = (page: number) =>
+  hrefTemplate ? hrefTemplate.replaceAll("{page}", String(page)) : undefined;
+
+const showSummary = typeof totalItems === "number" && typeof pageSize === "number" && pageSize > 0;
+const startItem = showSummary ? (totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1) : 0;
+const endItem = showSummary ? Math.min(currentPage * pageSize, totalItems) : 0;
+
+const baseBtn =
+  "inline-flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-medium transition-colors";
+const idleBtn =
+  "border-border bg-surface text-ink hover:border-accent/50 hover:bg-bg";
+const activeBtn =
+  "border-accent bg-accent text-bg";
+const disabledBtn =
+  "border-border bg-bg text-muted/60 opacity-50 pointer-events-none";
+---
+
+<div
+  data-ui-pagination
+  class:list={[
+    "flex flex-wrap items-center gap-3",
+    showSummary ? "justify-between" : "justify-center",
+    className,
+  ]}
+>
+  {showSummary && (
+    <p class="text-xs text-muted">
+      Menampilkan <span class="font-medium text-ink">{startItem}–{endItem}</span> dari{" "}
+      <span class="font-medium text-ink">{totalItems}</span> data
+    </p>
+  )}
+
+  <nav aria-label={ariaLabel}>
+    <ul class="flex flex-wrap items-center gap-1">
+      {showEdges && (
+        <li class="hidden sm:inline-flex">
+          {hrefTemplate && currentPage > 1 ? (
+            <a href={makeHref(1)} aria-label="Halaman pertama" class:list={[baseBtn, idleBtn]}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m11 17-5-5 5-5" />
+                <path d="m18 17-5-5 5-5" />
+              </svg>
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-page="1"
+              disabled={currentPage <= 1}
+              aria-label="Halaman pertama"
+              class:list={[baseBtn, currentPage <= 1 ? disabledBtn : idleBtn, "cursor-pointer"]}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m11 17-5-5 5-5" />
+                <path d="m18 17-5-5 5-5" />
+              </svg>
+            </button>
+          )}
+        </li>
+      )}
+
+      <li>
+        {hrefTemplate && currentPage > 1 ? (
+          <a href={makeHref(currentPage - 1)} aria-label="Halaman sebelumnya" class:list={[baseBtn, idleBtn]}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </a>
+        ) : (
+          <button
+            type="button"
+            data-page={currentPage - 1}
+            disabled={currentPage <= 1}
+            aria-label="Halaman sebelumnya"
+            class:list={[baseBtn, currentPage <= 1 ? disabledBtn : idleBtn, "cursor-pointer"]}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+      </li>
+
+      {pages.map((entry) => (
+        <li>
+          {entry === "ellipsis" ? (
+            <span class="inline-flex h-8 w-8 items-center justify-center text-muted" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </span>
+          ) : hrefTemplate ? (
+            <a
+              href={makeHref(entry)}
+              aria-current={entry === currentPage ? "page" : undefined}
+              class:list={[baseBtn, entry === currentPage ? activeBtn : idleBtn]}
+            >
+              {entry}
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-page={entry}
+              aria-current={entry === currentPage ? "page" : undefined}
+              class:list={[baseBtn, entry === currentPage ? activeBtn : idleBtn, "cursor-pointer"]}
+            >
+              {entry}
+            </button>
+          )}
+        </li>
+      ))}
+
+      <li>
+        {hrefTemplate && currentPage < totalPages ? (
+          <a href={makeHref(currentPage + 1)} aria-label="Halaman berikutnya" class:list={[baseBtn, idleBtn]}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        ) : (
+          <button
+            type="button"
+            data-page={currentPage + 1}
+            disabled={currentPage >= totalPages}
+            aria-label="Halaman berikutnya"
+            class:list={[baseBtn, currentPage >= totalPages ? disabledBtn : idleBtn, "cursor-pointer"]}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        )}
+      </li>
+
+      {showEdges && (
+        <li class="hidden sm:inline-flex">
+          {hrefTemplate && currentPage < totalPages ? (
+            <a href={makeHref(totalPages)} aria-label="Halaman terakhir" class:list={[baseBtn, idleBtn]}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 17 5-5-5-5" />
+                <path d="m13 17 5-5-5-5" />
+              </svg>
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-page={totalPages}
+              disabled={currentPage >= totalPages}
+              aria-label="Halaman terakhir"
+              class:list={[baseBtn, currentPage >= totalPages ? disabledBtn : idleBtn, "cursor-pointer"]}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 17 5-5-5-5" />
+                <path d="m13 17 5-5-5-5" />
+              </svg>
+            </button>
+          )}
+        </li>
+      )}
+    </ul>
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiPaginationBound) return;
+    window.__uiPaginationBound = true;
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ui-pagination] button[data-page]");
+      if (!btn || btn.disabled) return;
+      const page = Number(btn.getAttribute("data-page"));
+      if (!Number.isFinite(page)) return;
+      btn.dispatchEvent(new CustomEvent("ui-page-change", { detail: { page }, bubbles: true }));
+    });
+  })();
+</script>

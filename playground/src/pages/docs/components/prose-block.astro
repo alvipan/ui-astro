@@ -1,0 +1,136 @@
+---
+import { Badge, ProseBlock, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `import { ProseBlock } from "ui-astro";
+
+<ProseBlock>
+  Teks paragraf standar dengan jarak baris nyaman untuk dibaca di layar desktop maupun mobile.
+</ProseBlock>`;
+
+const ltrCode = `<ProseBlock dir="ltr" class="text-sm text-muted max-w-prose">
+  Gunakan dir="ltr" ketika kamu ingin memastikan teks selalu mengalir dari kiri ke kanan,
+  misalnya pada potongan penjelasan teknis atau konten campuran multibahasa.
+</ProseBlock>`;
+
+const serifCode = `<ProseBlock serif class="text-ink/90">
+  “Tipografi yang baik membuat pembaca lupa bahwa mereka sedang membaca.”
+</ProseBlock>`;
+
+const rtlCode = `import { ProseBlock } from "ui-astro";
+
+<ProseBlock dir="rtl" serif class="text-right">
+  الْعِلْمُ نُورٌ وَالْجَهْلُ ظَلَامٌ
+</ProseBlock>`;
+
+const customCode = `<ProseBlock class="text-sm text-muted space-y-3 max-w-prose">
+  <p>Paragraf pertama dalam satu blok bacaan.</p>
+  <p>Paragraf kedua mewarisi arah teks dan jarak baris dari ProseBlock.</p>
+</ProseBlock>`;
+---
+
+<DocsLayout
+  title="ProseBlock"
+  description="Blok teks untuk narasi umum, kutipan editorial, maupun teks multibahasa (LTR/RTL) dengan opsi tipografi serif."
+  activeSlug="prose-block"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Tipografi & Arah Teks"
+    subtitle="Menggunakan jarak baris nyaman secara bawaan dan mendukung pergantian arah teks serta font serif."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">LTR / RTL</Badge>
+      <Badge tone="subtle">Serif</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Default (auto)"
+    description="Saat dir bernilai 'auto', atribut dir tidak dipaksakan pada elemen sehingga mengikuti konteks dokumen."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface>
+      <ProseBlock>
+        Teks paragraf standar dengan jarak baris nyaman untuk dibaca di layar desktop maupun mobile.
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Eksplisit LTR"
+    description="Tetapkan dir='ltr' untuk memastikan aliran teks kiri-ke-kanan di dalam halaman yang memiliki konten campuran."
+    lang="astro"
+    code={ltrCode}
+  >
+    <Surface>
+      <ProseBlock dir="ltr" class="text-sm text-muted max-w-prose">
+        Gunakan <code>dir="ltr"</code> ketika kamu ingin memastikan teks selalu mengalir dari kiri
+        ke kanan, misalnya pada potongan penjelasan teknis atau konten campuran multibahasa.
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Mode Serif"
+    description="Aktifkan prop serif untuk menerapkan font-serif, ukuran text-xl, dan jarak baris longgar (leading-[2.1])—cocok untuk kutipan atau bacaan panjang."
+    lang="astro"
+    code={serifCode}
+  >
+    <Surface>
+      <ProseBlock serif class="text-ink/90">
+        “Tipografi yang baik membuat pembaca lupa bahwa mereka sedang membaca.”
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="RTL + Serif"
+    description="Padukan dir='rtl' dan serif untuk menampilkan bahasa kanan-ke-kiri seperti Arab, Ibrani, atau Urdu dengan keterbacaan yang lega."
+    lang="astro"
+    code={rtlCode}
+  >
+    <Surface>
+      <ProseBlock dir="rtl" serif class="text-right">
+        الْعِلْمُ نُورٌ وَالْجَهْلُ ظَلَامٌ
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Multi-Paragraf & Kustomisasi (class)"
+    description="Bungkus beberapa elemen teks sekaligus dan atur lebar baca ideal (max-w-prose), ukuran font, atau warna melalui prop class."
+    lang="astro"
+    code={customCode}
+  >
+    <Surface>
+      <ProseBlock class="text-sm text-muted space-y-3 max-w-prose">
+        <p>Paragraf pertama dalam satu blok bacaan.</p>
+        <p>Paragraf kedua mewarisi arah teks dan jarak baris dari ProseBlock.</p>
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Teks polos, kutipan, atau kumpulan paragraf." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "dir", type: '"auto" | "ltr" | "rtl"', defaultValue: '"auto"', description: "Mengatur arah baca teks elemen (menggunakan tipe AlignMode)." },
+        { name: "serif", type: "boolean", defaultValue: "false", description: "Mengaktifkan font-serif, ukuran text-xl, dan line-height 2.1." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen pembungkus <div>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

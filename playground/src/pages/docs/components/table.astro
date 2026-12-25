@@ -1,0 +1,171 @@
+---
+import { Alert, Avatar, Badge, Header, Table } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const members = [
+  { name: "Rina Wijaya", role: "Product Designer", status: "Aktif", tone: "accent" as const, updated: "2 menit lalu" },
+  { name: "Budi Santoso", role: "Frontend Engineer", status: "Aktif", tone: "accent" as const, updated: "1 jam lalu" },
+  { name: "Adi Pratama", role: "Backend Engineer", status: "Pending", tone: "neutral" as const, updated: "Kemarin" },
+  { name: "Siti Nur", role: "QA Specialist", status: "Arsip", tone: "subtle" as const, updated: "12 hari lalu" },
+];
+
+const basicCode = `---
+import { Avatar, Badge, Table } from "ui-astro";
+---
+
+<Table caption="Daftar anggota tim aktif">
+  <Fragment slot="head">
+    <tr>
+      <th>Anggota</th>
+      <th>Peran</th>
+      <th>Status</th>
+      <th>Aktivitas</th>
+    </tr>
+  </Fragment>
+  <Fragment slot="body">
+    <tr>
+      <td>
+        <div class="flex items-center gap-2.5">
+          <Avatar name="Rina Wijaya" size="sm" status="online" />
+          <span class="font-medium text-ink">Rina Wijaya</span>
+        </div>
+      </td>
+      <td class="text-muted">Product Designer</td>
+      <td><Badge tone="accent">Aktif</Badge></td>
+      <td class="text-muted">2 menit lalu</td>
+    </tr>
+  </Fragment>
+</Table>`;
+
+const variantsCode = `<Table striped compact bordered hoverable={false}>
+  <Fragment slot="head">
+    <tr><th>Kode</th><th>Item</th><th>Qty</th><th>Total</th></tr>
+  </Fragment>
+  <Fragment slot="body">
+    <tr><td>INV-101</td><td>Langganan Tahunan</td><td>1</td><td>Rp1.200.000</td></tr>
+  </Fragment>
+</Table>`;
+---
+
+<DocsLayout
+  title="Table"
+  description="Tabel data responsif dengan pembungkus scroll horizontal serta penataan otomatis untuk header, baris, hover, dan batas sel."
+  activeSlug="table"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Tabel Data Responsif"
+    subtitle="Gunakan slot head, body, dan foot agar penulisan beberapa tabel dalam satu halaman Astro selalu aman dari bug parser HTML."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Overflow Scroll</Badge>
+      <Badge tone="subtle">Composable</Badge>
+    </Fragment>
+  </Header>
+
+  <Alert tone="info" title="Gunakan slot head / body saat memakai lebih dari satu Table">
+    Pada <code>@astrojs/compiler</code> 2.x, menaruh tag <code>&lt;thead&gt;</code> dan{" "}
+    <code>&lt;tbody&gt;</code> langsung di dalam slot komponen dapat memicu salah tutup tag pada
+    tabel kedua. Slot <code>head</code>, <code>body</code>, dan <code>foot</code> sepenuhnya
+    menghindari masalah tersebut.
+  </Alert>
+
+  <DocSection
+    title="Tabel Standar dengan Avatar & Badge"
+    description="Kamu bebas memasukkan Avatar, Badge, Button, Checkbox, atau tautan ke dalam sel mana pun."
+    lang="astro"
+    code={basicCode}
+  >
+    <Table caption="Daftar anggota tim">
+      <Fragment slot="head">
+        <tr>
+          <th>Anggota</th>
+          <th>Peran</th>
+          <th>Status</th>
+          <th>Aktivitas</th>
+        </tr>
+      </Fragment>
+      <Fragment slot="body">
+        {members.map((m) => (
+          <tr>
+            <td>
+              <div class="flex items-center gap-2.5">
+                <Avatar name={m.name} size="sm" />
+                <span class="font-medium text-ink whitespace-nowrap">{m.name}</span>
+              </div>
+            </td>
+            <td class="text-muted whitespace-nowrap">{m.role}</td>
+            <td><Badge tone={m.tone}>{m.status}</Badge></td>
+            <td class="text-muted whitespace-nowrap">{m.updated}</td>
+          </tr>
+        ))}
+      </Fragment>
+    </Table>
+  </DocSection>
+
+  <DocSection
+    title="Varian Striped, Compact & Bordered"
+    description="Aktifkan striped untuk baris selang-seling, compact untuk kepadatan tinggi, dan bordered untuk garis pemisah vertikal antar kolom."
+    lang="astro"
+    code={variantsCode}
+  >
+    <Table striped compact bordered hoverable={false}>
+      <Fragment slot="head">
+        <tr>
+          <th>Kode</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Total</th>
+        </tr>
+      </Fragment>
+      <Fragment slot="body">
+        <tr>
+          <td class="font-mono text-xs text-accent">INV-101</td>
+          <td>Langganan Tahunan</td>
+          <td>1</td>
+          <td>Rp1.200.000</td>
+        </tr>
+        <tr>
+          <td class="font-mono text-xs text-accent">INV-102</td>
+          <td>Tambahan Penyimpanan</td>
+          <td>2</td>
+          <td>Rp300.000</td>
+        </tr>
+        <tr>
+          <td class="font-mono text-xs text-accent">INV-103</td>
+          <td>Dukungan Prioritas</td>
+          <td>1</td>
+          <td>Rp500.000</td>
+        </tr>
+      </Fragment>
+    </Table>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "head", type: "slot", description: "Baris <tr> di dalam <thead> (direkomendasikan)." },
+        { name: "body", type: "slot", description: "Baris <tr> di dalam <tbody> (direkomendasikan)." },
+        { name: "foot", type: "slot", description: "Baris <tr> opsional di dalam <tfoot>." },
+        { name: "default", type: "slot", description: "Fallback untuk markup <thead>/<tbody>/<tfoot> langsung bila hanya satu tabel." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "striped", type: "boolean", defaultValue: "false", description: "Memberi latar halus selang-seling pada baris genap." },
+        { name: "hoverable", type: "boolean", defaultValue: "true", description: "Menyorot baris saat kursor diarahkan ke atasnya." },
+        { name: "compact", type: "boolean", defaultValue: "false", description: "Mengurangi padding sel untuk tampilan padat." },
+        { name: "bordered", type: "boolean", defaultValue: "false", description: "Menambahkan border vertikal antar kolom." },
+        { name: "caption", type: "string", description: "Keterangan tabel opsional di bagian atas." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+      ]}
+    />
+  </section>
+</DocsLayout>

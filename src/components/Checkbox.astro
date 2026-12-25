@@ -1,0 +1,124 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  value?: string;
+  label?: string;
+  description?: string;
+  checked?: boolean;
+  indeterminate?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  error?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  value = "on",
+  label,
+  description,
+  checked = false,
+  indeterminate = false,
+  disabled = false,
+  required = false,
+  error,
+  class: className = "",
+} = Astro.props;
+
+const checkboxId = id ?? `ui-checkbox-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={["space-y-1", className]}>
+  <label
+    for={checkboxId}
+    class:list={[
+      "inline-flex items-start gap-2.5 select-none",
+      disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
+    ]}
+  >
+    <span class="relative mt-0.5 inline-flex shrink-0 items-center justify-center">
+      <input
+        id={checkboxId}
+        type="checkbox"
+        name={name}
+        value={value}
+        checked={checked}
+        disabled={disabled}
+        required={required}
+        aria-invalid={error ? "true" : undefined}
+        data-indeterminate={indeterminate ? "true" : undefined}
+        class="peer sr-only"
+      />
+      <span
+        class:list={[
+          "relative flex h-4.5 w-4.5 items-center justify-center rounded-md border bg-surface transition-colors",
+          error ? "border-red-500/70" : "border-border",
+          "peer-checked:border-accent peer-checked:bg-accent peer-checked:text-bg",
+          "peer-indeterminate:border-accent peer-indeterminate:bg-accent peer-indeterminate:text-bg",
+          "peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg",
+          "peer-checked:[&_[data-check-icon]]:opacity-100",
+          "peer-indeterminate:[&_[data-check-icon]]:opacity-0 peer-indeterminate:[&_[data-minus-icon]]:opacity-100",
+        ]}
+      >
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          data-check-icon
+          class="opacity-0 transition-opacity"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          data-minus-icon
+          class="absolute opacity-0 transition-opacity"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+        </svg>
+      </span>
+    </span>
+
+    {(label || description) && (
+      <span class="space-y-0.5">
+        {label && (
+          <span class="block text-sm font-medium text-ink leading-snug">
+            {label}
+            {required && <span class="ml-0.5 text-red-500" aria-hidden="true">*</span>}
+          </span>
+        )}
+        {description && (
+          <span class="block text-xs text-muted leading-relaxed">{description}</span>
+        )}
+      </span>
+    )}
+  </label>
+
+  {error && (
+    <p class="pl-7 text-xs text-red-600 dark:text-red-400">{error}</p>
+  )}
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll("input[type='checkbox'][data-indeterminate='true']").forEach((el) => {
+      if (el instanceof HTMLInputElement) el.indeterminate = true;
+    });
+  })();
+</script>

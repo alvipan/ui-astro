@@ -1,0 +1,108 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  type?: "text" | "email" | "password" | "search" | "url" | "number" | "tel";
+  label?: string;
+  placeholder?: string;
+  value?: string | number;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  autocomplete?: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+  inputClass?: string;
+}
+
+const {
+  id,
+  name,
+  type = "text",
+  label,
+  placeholder,
+  value,
+  hint,
+  error,
+  required = false,
+  disabled = false,
+  readonly = false,
+  autocomplete,
+  size = "md",
+  class: className = "",
+  inputClass = "",
+} = Astro.props;
+
+const inputId = id ?? `ui-input-${Math.random().toString(36).slice(2, 8)}`;
+const messageId = `${inputId}-message`;
+const hasStart = Astro.slots.has("start");
+const hasEnd = Astro.slots.has("end");
+
+const sizes: Record<NonNullable<Props["size"]>, string> = {
+  sm: "h-8 text-xs px-2.5",
+  md: "h-10 text-sm px-3",
+  lg: "h-11 text-sm px-3.5",
+};
+---
+
+<div class:list={["space-y-1.5", className]}>
+  {label && (
+    <label for={inputId} class="block text-sm font-medium text-ink">
+      {label}
+      {required && <span class="ml-0.5 text-red-500" aria-hidden="true">*</span>}
+    </label>
+  )}
+
+  <div
+    class:list={[
+      "flex items-center gap-2 rounded-lg border bg-surface transition-colors",
+      sizes[size],
+      error
+        ? "border-red-500/70 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/20"
+        : "border-border focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20",
+      disabled && "opacity-60 cursor-not-allowed bg-bg",
+    ]}
+  >
+    {hasStart && (
+      <span class="shrink-0 text-muted flex items-center">
+        <slot name="start" />
+      </span>
+    )}
+
+    <input
+      id={inputId}
+      name={name}
+      type={type}
+      value={value}
+      placeholder={placeholder}
+      required={required}
+      disabled={disabled}
+      readonly={readonly}
+      autocomplete={autocomplete}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={error || hint ? messageId : undefined}
+      class:list={[
+        "w-full min-w-0 bg-transparent text-ink placeholder:text-muted focus:outline-none disabled:cursor-not-allowed",
+        inputClass,
+      ]}
+    />
+
+    {hasEnd && (
+      <span class="shrink-0 text-muted flex items-center">
+        <slot name="end" />
+      </span>
+    )}
+  </div>
+
+  {error ? (
+    <p id={messageId} class="text-xs text-red-600 dark:text-red-400">
+      {error}
+    </p>
+  ) : hint ? (
+    <p id={messageId} class="text-xs text-muted">
+      {hint}
+    </p>
+  ) : null}
+</div>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id = "ui-sidebar", class: className = "" } = Astro.props;
+---
+
+<div
+  data-sidebar-backdrop
+  class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-[1px] md:hidden"
+  aria-hidden="true"
+></div>
+
+<aside
+  id={id}
+  data-sidebar
+  class:list={[
+    "fixed md:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-72 md:w-64 shrink-0",
+    "border-r border-border bg-surface flex flex-col justify-between",
+    "-translate-x-full md:translate-x-0 transition-[transform,width] duration-200 ease-out",
+    "group-data-[collapsed=true]/shell:md:w-0 group-data-[collapsed=true]/shell:md:overflow-hidden group-data-[collapsed=true]/shell:md:border-r-0",
+    className,
+  ]}
+>
+  {Astro.slots.has("header") && (
+    <div class="shrink-0 p-3">
+      <slot name="header" />
+    </div>
+  )}
+
+  <div class="flex-1 overflow-y-auto p-3">
+    <slot />
+  </div>
+
+  {Astro.slots.has("footer") && (
+    <div class="shrink-0 p-3">
+      <slot name="footer" />
+    </div>
+  )}
+</aside>

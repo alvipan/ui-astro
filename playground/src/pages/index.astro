@@ -1,0 +1,695 @@
+---
+import "ui-astro/styles/tokens.css";
+import "../styles/theme.css";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Blocks from "@lucide/astro/icons/blocks";
+import BookOpen from "@lucide/astro/icons/book-open";
+import CodeXml from "@lucide/astro/icons/code-xml";
+import Layers from "@lucide/astro/icons/layers";
+import LayoutDashboard from "@lucide/astro/icons/layout-dashboard";
+import Moon from "@lucide/astro/icons/moon";
+import Package from "@lucide/astro/icons/package";
+import Palette from "@lucide/astro/icons/palette";
+import Search from "@lucide/astro/icons/search";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import Sun from "@lucide/astro/icons/sun";
+import Zap from "@lucide/astro/icons/zap";
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Breadcrumb,
+  Button,
+  Card,
+  Chart,
+  Checkbox,
+  Code,
+  Divider,
+  File,
+  FileInput,
+  Header,
+  Icon,
+  Input,
+  Navbar,
+  Section,
+  Select,
+  Shell,
+  Surface,
+  Switch,
+  Table,
+  Tabs,
+  Timeline,
+  type ChartDatum,
+  type SelectOption,
+  type TabItem,
+  type TimelineItem,
+} from "ui-astro";
+import { DOC_GROUPS, DOCS_META } from "../lib/docs-nav";
+
+const componentGroups = DOC_GROUPS.filter((g) => g !== "Getting Started");
+const componentCount = DOCS_META.filter((item) => item.group !== "Getting Started").length;
+
+const quickStartCode = `---
+import "ui-astro/styles/tokens.css";
+import { Button, Card, Chart, Shell, Navbar } from "ui-astro";
+---
+
+<Shell maxWidthClass="max-w-6xl">
+  <Navbar slot="navbar" brandName="MyApp" />
+  <Card title="Ringkasan" description="Siap dipakai di Astro 5 + Tailwind v4.">
+    <Button variant="primary">Mulai Sekarang</Button>
+  </Card>
+</Shell>`;
+
+const heroChartData: ChartDatum[] = [
+  { label: "Sen", value: 38 },
+  { label: "Sel", value: 54 },
+  { label: "Rab", value: 49 },
+  { label: "Kam", value: 78 },
+  { label: "Jum", value: 92 },
+  { label: "Sab", value: 84 },
+];
+
+const donutData: ChartDatum[] = [
+  { label: "Layout & Shell", value: DOCS_META.filter((i) => i.group === "Layout & Shell").length },
+  { label: "Primitives", value: DOCS_META.filter((i) => i.group === "Primitives").length },
+  { label: "Forms & Data", value: DOCS_META.filter((i) => i.group === "Forms & Data").length },
+  {
+    label: "Nav & Lainnya",
+    value: DOCS_META.filter((i) =>
+      ["Navigation", "Actions & Feedback", "Overlays & Views"].includes(i.group)
+    ).length,
+  },
+];
+
+const showcaseTabs: TabItem[] = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "forms", label: "Formulir" },
+  { id: "content", label: "Konten & Docs" },
+];
+
+const roleOptions: SelectOption[] = [
+  { value: "owner", label: "Owner", description: "Akses penuh ke pengaturan" },
+  { value: "editor", label: "Editor", description: "Kelola konten & rilis" },
+  { value: "viewer", label: "Viewer", description: "Hanya melihat data" },
+];
+
+const timelineItems: TimelineItem[] = [
+  {
+    title: "Token CSS & Tema Dual",
+    time: "Selesai",
+    status: "done",
+    description: "Light & Dark adaptif dengan Shiki dual-theme dan scrollbar tipis.",
+  },
+  {
+    title: `${componentCount} Komponen Siap Pakai`,
+    time: "Aktif",
+    status: "current",
+    description: "Layout, navigasi, formulir, tabel, grafik SVG, hingga overlay.",
+  },
+  {
+    title: "Integrasi ke Proyek Kamu",
+    time: "Berikutnya",
+    status: "pending",
+    description: "Impor terpusat dari ui-astro tanpa konfigurasi rumit.",
+  },
+];
+
+const features = [
+  {
+    icon: Zap,
+    title: "Ringan & Tanpa Runtime Berat",
+    description:
+      "Dibangun murni sebagai komponen Astro dengan skrip inline terdelegasi seperlunya—tanpa dependensi framework JS di sisi klien.",
+    badge: "Astro 5",
+  },
+  {
+    icon: Palette,
+    title: "Token Tema Light & Dark",
+    description:
+      "Seluruh warna merujuk pada enam variabel CSS (--ui-bg hingga --ui-border). Cukup timpa sekali untuk menyesuaikan identitas visual proyek.",
+    badge: "Tailwind v4",
+  },
+  {
+    icon: CodeXml,
+    title: "Syntax Highlighting Bawaan",
+    description:
+      "Komponen Code terintegrasi dengan Shiki dual-theme, nomor baris CSS yang bersih saat disalin, dan tombol copy satu klik.",
+    badge: "Shiki",
+  },
+  {
+    icon: Blocks,
+    title: "Komposisi Berbasis Slot",
+    description:
+      "Shell, Navbar, Sidebar, Card, Section, dan Header terpisah rapi sehingga mudah dirakit ulang untuk dashboard, docs, maupun landing page.",
+    badge: "Modular",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Aksesibel Secara Bawaan",
+    description:
+      "Role ARIA, label terhubung, status focus-visible, Escape untuk modal/popover, serta navigasi keyboard pada Select dan Tabs.",
+    badge: "A11y",
+  },
+  {
+    icon: Package,
+    title: "Ikon Lucide Tree-Shakeable",
+    description:
+      "Terintegrasi dengan @lucide/astro lewat wrapper Icon agar hanya ikon yang benar-benar dipakai yang masuk ke hasil build.",
+    badge: "Lucide",
+  },
+];
+---
+
+<!doctype html>
+<html lang="id" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ui-astro — Komponen UI Astro &amp; Tailwind CSS v4</title>
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta
+      name="description"
+      content="Kumpulan komponen Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme."
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ui-astro-theme");
+          const dark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="ui-body antialiased selection:bg-accent/25 selection:text-accent">
+    <Shell maxWidthClass="max-w-6xl" class="relative overflow-x-clip">
+      <!-- Top Landing Navbar (no sidebar) -->
+      <Navbar
+        slot="navbar"
+        brandName="Ui-astro"
+        brandHref="/"
+        showMenuButton={false}
+        showCollapseButton={false}
+        showThemeToggle={false}
+        class="bg-bg/80 backdrop-blur-md"
+      >
+        <span
+          slot="brand-icon"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-accent text-xs font-bold"
+        >
+          <img src="/favicon.png" class="w-8 h-8" title=""Ui-astro/>
+        </span>
+
+        <div slot="end" class="flex items-center gap-1.5 sm:gap-2">
+          <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 mr-1">
+            <a
+              href="/docs/introduction"
+              class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
+            >
+              Docs
+            </a>
+            <a
+              href="#fitur"
+              class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
+            >
+              Fitur
+            </a>
+            <a
+              href="#showcase"
+              class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
+            >
+              Showcase
+            </a>
+            <a
+              href="#katalog"
+              class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
+            >
+              Komponen
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Ganti tema gelap atau terang"
+            class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium text-muted hover:border-accent/50 hover:text-ink transition-colors cursor-pointer"
+          >
+            <span class="inline-flex items-center gap-1.5 dark:hidden">
+              <Icon icon={Moon} size="xs" />
+              <span class="hidden sm:inline">Dark</span>
+            </span>
+            <span class="hidden items-center gap-1.5 dark:inline-flex">
+              <Icon icon={Sun} size="xs" />
+              <span class="hidden sm:inline">Light</span>
+            </span>
+          </button>
+
+          <Button href="/docs/get-started" size="sm" variant="primary" class="hidden sm:inline-flex">
+            Get Started
+            <Icon slot="icon-end" icon={ArrowRight} size="xs" />
+          </Button>
+        </div>
+      </Navbar>
+
+      <!-- Subtle decorative background glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-14 -z-10 h-[520px] overflow-hidden"
+      >
+        <div class="mx-auto h-full max-w-5xl rounded-full bg-accent/8 blur-3xl -translate-y-1/2"></div>
+      </div>
+
+      <div class="space-y-20 md:space-y-28 py-6 md:py-12">
+        <!-- 1. Hero Section (Split Asymmetric Layout) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+              <Icon icon={Sparkles} size="xs" />
+              <span>Astro 5 · Tailwind CSS v4 · {componentCount} Komponen</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.1]">
+                Bangun antarmuka Astro yang{" "}
+                <span class="text-accent">rapi, cepat, dan siap pakai.</span>
+              </h1>
+              <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+                Kumpulan komponen UI modular yang netral dan bebas lock-in framework klien. Cocok
+                untuk dashboard, dokumentasi, portal konten, hingga aplikasi web produksi.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <Button href="/docs/get-started" size="lg" variant="primary">
+                Mulai Sekarang
+                <Icon slot="icon-end" icon={ArrowRight} size="sm" />
+              </Button>
+              <Button href="#katalog" size="lg" variant="secondary">
+                <Icon slot="icon-start" icon={LayoutDashboard} size="sm" />
+                Jelajahi {componentCount} Komponen
+              </Button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                Single barrel export
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                Light &amp; Dark anti-FOUC
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                LTR / RTL ready
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Live Bento Component Preview -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="rounded-3xl border border-border bg-surface/60 p-4 sm:p-5 shadow-xl space-y-4 backdrop-blur-sm">
+              <Chart
+                type="area"
+                data={heroChartData}
+                title="Aktivitas Mingguan"
+                subtitle="Preview live komponen Chart"
+                unit="k"
+                height={180}
+                class="bg-bg/70"
+              />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Surface class="p-4 space-y-3 bg-bg/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-ink">Tim Aktif</span>
+                    <Badge tone="accent">Live</Badge>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex -space-x-2">
+                      <Avatar name="Rina Wijaya" size="sm" class="rounded-full ring-2 ring-surface" />
+                      <Avatar name="Budi Santoso" size="sm" class="rounded-full ring-2 ring-surface" />
+                      <Avatar name="Adi Pratama" size="sm" class="rounded-full ring-2 ring-surface" />
+                    </div>
+                    <Switch size="sm" checked label="Aktif" />
+                  </div>
+                </Surface>
+
+                <Surface class="p-4 flex flex-col justify-between gap-2.5 bg-bg/70">
+                  <Input
+                    size="sm"
+                    placeholder="Cari fitur..."
+                  >
+                    <Icon slot="start" icon={Search} size="xs" />
+                  </Input>
+                  <div class="flex items-center gap-2">
+                    <Button size="sm" variant="primary" fullWidth>Simpan</Button>
+                    <Button size="sm" variant="secondary">Batal</Button>
+                  </div>
+                </Surface>
+              </div>
+
+              <Alert tone="success" title="Tema adaptif aktif">
+                Coba klik tombol Light/Dark di kanan atas untuk melihat seluruh komponen dan syntax
+                highlighting ikut berubah.
+              </Alert>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Metrics Strip -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Surface class="p-5 space-y-1 text-center sm:text-left">
+            <p class="text-3xl font-bold tracking-tight text-ink">{componentCount}</p>
+            <p class="text-xs font-medium text-muted">Komponen modular siap pakai</p>
+          </Surface>
+          <Surface class="p-5 space-y-1 text-center sm:text-left">
+            <p class="text-3xl font-bold tracking-tight text-accent">0 KB</p>
+            <p class="text-xs font-medium text-muted">Runtime framework JS klien</p>
+          </Surface>
+          <Surface class="p-5 space-y-1 text-center sm:text-left">
+            <p class="text-3xl font-bold tracking-tight text-ink">6</p>
+            <p class="text-xs font-medium text-muted">Token warna CSS utama</p>
+          </Surface>
+          <Surface class="p-5 space-y-1 text-center sm:text-left">
+            <p class="text-3xl font-bold tracking-tight text-ink">2 Mode</p>
+            <p class="text-xs font-medium text-muted">Light &amp; Dark + Shiki dual-theme</p>
+          </Surface>
+        </section>
+
+        <!-- 3. Feature Bento Grid -->
+        <Section id="fitur" spacing="lg">
+          <Header
+            eyebrow="Mengapa ui-astro"
+            title="Dirancang untuk kejelasan, bukan kerumitan"
+            subtitle="Satu pustaka kecil yang konsisten sehingga tim bisa fokus membangun fitur produk tanpa mengulang markup dasar."
+            bordered={false}
+          />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {features.map((feat) => (
+              <Surface class="p-5 space-y-3 hover:border-accent/40 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+                    <Icon icon={feat.icon} size="md" />
+                  </span>
+                  <Badge tone="subtle">{feat.badge}</Badge>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="font-semibold text-ink">{feat.title}</h3>
+                  <p class="text-sm text-muted leading-relaxed">{feat.description}</p>
+                </div>
+              </Surface>
+            ))}
+          </div>
+        </Section>
+
+        <!-- 4. Interactive Composition Showcase -->
+        <Section id="showcase" spacing="lg">
+          <Header
+            eyebrow="Live Showcase"
+            title="Lihat bagaimana komponen bekerja bersama"
+            subtitle="Berpindah antar tab untuk mencoba komposisi dashboard, formulir, dan halaman konten secara langsung."
+            bordered={false}
+          />
+
+          <Tabs items={showcaseTabs} variant="pill" ariaLabel="Contoh komposisi UI">
+            <Fragment slot="dashboard">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-5">
+                  <Chart
+                    type="donut"
+                    data={donutData}
+                    title="Distribusi Komponen"
+                    subtitle="Berdasarkan kategori"
+                    showLegend
+                  />
+                </div>
+                <div class="lg:col-span-7">
+                  <Table caption="Aktivitas rilis terbaru">
+                    <thead>
+                      <tr>
+                        <th>Anggota</th>
+                        <th>Pembaruan</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="flex items-center gap-2.5">
+                            <Avatar name="Rina Wijaya" size="sm" status="online" />
+                            <span class="font-medium text-ink whitespace-nowrap">Rina Wijaya</span>
+                          </div>
+                        </td>
+                        <td class="text-muted">Menambah komponen Chart &amp; FileInput</td>
+                        <td><Badge tone="accent">Selesai</Badge></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="flex items-center gap-2.5">
+                            <Avatar name="Budi Santoso" size="sm" status="away" />
+                            <span class="font-medium text-ink whitespace-nowrap">Budi Santoso</span>
+                          </div>
+                        </td>
+                        <td class="text-muted">Integrasi Shiki dual-theme pada Code</td>
+                        <td><Badge tone="accent">Selesai</Badge></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="flex items-center gap-2.5">
+                            <Avatar name="Siti Nur" size="sm" status="online" />
+                            <span class="font-medium text-ink whitespace-nowrap">Siti Nur</span>
+                          </div>
+                        </td>
+                        <td class="text-muted">Validasi kontras Light &amp; Dark</td>
+                        <td><Badge tone="neutral">Review</Badge></td>
+                      </tr>
+                    </tbody>
+                  </Table>
+                </div>
+              </div>
+            </Fragment>
+
+            <Fragment slot="forms">
+              <Surface class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="space-y-4">
+                    <Input label="Nama Proyek" placeholder="mis. Portal Dokumentasi" required />
+                    <Select
+                      label="Peran Default"
+                      options={roleOptions}
+                      value="editor"
+                      hint="Dapat diubah kapan saja di pengaturan tim."
+                    />
+                    <div class="pt-1 space-y-3">
+                      <Switch
+                        label="Publikasikan otomatis"
+                        description="Bangun ulang situs setiap kali ada perubahan."
+                        checked
+                      />
+                      <Checkbox
+                        label="Aktifkan notifikasi email"
+                        checked
+                      />
+                    </div>
+                  </div>
+                  <div class="space-y-4 flex flex-col justify-between">
+                    <FileInput
+                      label="Aset Brand"
+                      accept="image/*,.svg"
+                      maxSizeMb={2}
+                      hint="Seret logo atau klik untuk memilih berkas."
+                    />
+                    <div class="flex items-center justify-end gap-2 pt-2">
+                      <Button variant="secondary">Reset</Button>
+                      <Button variant="primary">Simpan Konfigurasi</Button>
+                    </div>
+                  </div>
+                </div>
+              </Surface>
+            </Fragment>
+
+            <Fragment slot="content">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <Surface class="lg:col-span-7 p-6 space-y-4">
+                  <Breadcrumb
+                    items={[
+                      { label: "Docs", href: "/docs/introduction" },
+                      { label: "Primitives" },
+                      { label: "Code", current: true },
+                    ]}
+                  />
+                  <Code
+                    code={quickStartCode}
+                    lang="astro"
+                    filename="src/pages/index.astro"
+                    showLineNumbers
+                  />
+                  <div class="space-y-2 pt-1">
+                    <File name="tokens.css" meta="Tema Light/Dark + scrollbar" type="code" />
+                    <File name="panduan-setup.pdf" meta="2.1 MB · Dokumentasi" type="doc" href="/docs/get-started" />
+                  </div>
+                </Surface>
+                <Surface class="lg:col-span-5 p-6">
+                  <Timeline items={timelineItems} />
+                </Surface>
+              </div>
+            </Fragment>
+          </Tabs>
+        </Section>
+
+        <!-- 5. Component Catalog Directory -->
+        <Section id="katalog" spacing="lg">
+          <Header
+            eyebrow="Katalog Lengkap"
+            title="Jelajahi semua komponen"
+            subtitle="Setiap halaman dilengkapi preview interaktif, contoh kode, slot, serta tabel props."
+            bordered={false}
+          >
+            <div slot="actions" class="w-full sm:w-64">
+              <Input
+                id="landing-catalog-search"
+                type="search"
+                size="sm"
+                placeholder="Filter komponen..."
+              >
+                <Icon slot="start" icon={Search} size="xs" />
+              </Input>
+            </div>
+          </Header>
+
+          <div id="landing-catalog" class="space-y-8">
+            {componentGroups.map((group) => {
+              const items = DOCS_META.filter((item) => item.group === group);
+              return (
+                <div data-catalog-group class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
+                      {group}
+                    </h3>
+                    <Divider class="flex-1" />
+                    <span class="font-mono text-[11px] text-muted">{items.length}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {items.map((item) => (
+                      <a
+                        href={item.href}
+                        data-catalog-item
+                        data-search={`${item.name} ${item.summary} ${item.group}`.toLowerCase()}
+                        class="group block"
+                      >
+                        <Card
+                          padding="sm"
+                          hoverable
+                          class="h-full"
+                        >
+                          <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-semibold text-sm text-ink group-hover:text-accent transition-colors">
+                                {item.name}
+                              </span>
+                              <Icon
+                                icon={ArrowRight}
+                                size="xs"
+                                class="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                              />
+                            </div>
+                            <p class="text-xs text-muted leading-relaxed line-clamp-2">
+                              {item.summary}
+                            </p>
+                          </div>
+                        </Card>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+            <p id="landing-catalog-empty" hidden class="py-8 text-center text-sm text-muted">
+              Tidak ada komponen yang cocok dengan kata kunci tersebut.
+            </p>
+          </div>
+        </Section>
+
+        <!-- 6. Bottom CTA Banner -->
+        <section class="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 sm:p-12 text-center space-y-5">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-accent/5"
+          ></div>
+          <div class="relative mx-auto max-w-2xl space-y-4">
+            <Badge tone="accent">
+              <Icon icon={Layers} size="xs" class="mr-1" />
+              Siap digunakan
+            </Badge>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+              Mulai membangun dengan ui-astro hari ini
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Pelajari arsitektur token tema pada halaman Introduction atau ikuti panduan instalasi
+              langkah demi langkah di Get Started.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Button href="/docs/get-started" size="lg" variant="primary">
+                Baca Get Started
+                <Icon slot="icon-end" icon={ArrowRight} size="sm" />
+              </Button>
+              <Button href="/docs/introduction" size="lg" variant="secondary">
+                <Icon slot="icon-start" icon={BookOpen} size="sm" />
+                Introduction
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <Fragment slot="footer">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-ink">ui-astro</span>
+          <span>·</span>
+          <span>Astro 5 &amp; Tailwind CSS v4</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="/docs/introduction" class="hover:text-ink transition-colors">Introduction</a>
+          <a href="/docs/get-started" class="hover:text-ink transition-colors">Get Started</a>
+          <a href="/docs/components/shell" class="hover:text-ink transition-colors">Komponen</a>
+        </div>
+      </Fragment>
+    </Shell>
+
+    <script is:inline>
+      (() => {
+        const input = document.getElementById("landing-catalog-search");
+        const catalog = document.getElementById("landing-catalog");
+        const empty = document.getElementById("landing-catalog-empty");
+        if (!input || !catalog) return;
+
+        input.addEventListener("input", () => {
+          const q = input.value.trim().toLowerCase();
+          let totalVisible = 0;
+
+          catalog.querySelectorAll("[data-catalog-group]").forEach((groupEl) => {
+            let groupVisible = 0;
+            groupEl.querySelectorAll("[data-catalog-item]").forEach((item) => {
+              const hay = item.getAttribute("data-search") || "";
+              const match = !q || hay.includes(q);
+              item.classList.toggle("hidden", !match);
+              if (match) {
+                groupVisible++;
+                totalVisible++;
+              }
+            });
+            groupEl.classList.toggle("hidden", groupVisible === 0);
+          });
+
+          if (empty) empty.hidden = totalVisible > 0;
+        });
+      })();
+    </script>
+  </body>
+</html>

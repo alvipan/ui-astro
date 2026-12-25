@@ -1,0 +1,150 @@
+﻿---
+import { Badge, ProseBlock, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Surface } from "ui-astro";
+---
+
+<Surface>
+  <h3 class="font-semibold text-ink">Ringkasan</h3>
+  <p class="mt-1 text-sm text-muted">
+    Wadah kartu serbaguna dengan sudut membulat, border halus, dan warna adaptif Light/Dark.
+  </p>
+</Surface>`;
+
+const gridCode = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <Surface class="space-y-1">
+    <p class="text-xs text-muted">Pengguna Aktif</p>
+    <p class="text-2xl font-bold text-ink">1.248</p>
+  </Surface>
+  <Surface class="space-y-1">
+    <p class="text-xs text-muted">Proyek</p>
+    <p class="text-2xl font-bold text-ink">32</p>
+  </Surface>
+  <Surface class="space-y-1">
+    <p class="text-xs text-muted">Uptime</p>
+    <p class="text-2xl font-bold text-accent">99.9%</p>
+  </Surface>
+</div>`;
+
+const customCode = `<Surface class="p-6 border-accent/40 bg-accent/5 space-y-2">
+  <h3 class="font-semibold text-ink">Highlight Panel</h3>
+  <p class="text-sm text-muted">
+    Timpa padding, border, atau latar belakang langsung melalui prop class.
+  </p>
+</Surface>`;
+
+const composedCode = `<Surface class="space-y-4">
+  <Header eyebrow="Artikel" title="Memulai Desain Sistem">
+    <Badge slot="actions" tone="accent">Baru</Badge>
+  </Header>
+  <ProseBlock class="text-sm text-muted">
+    Surface nyaman dipadukan dengan Header, Badge, dan ProseBlock untuk membangun panel
+    informasi yang konsisten.
+  </ProseBlock>
+</Surface>`;
+---
+
+<DocsLayout
+  title="Surface"
+  description="Wadah kartu atau panel ber-border dengan sudut membulat dan bayangan lembut yang otomatis mengikuti token tema Light/Dark."
+  activeSlug="surface"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Permukaan Kartu & Panel"
+    subtitle="Elemen dasar untuk mengelompokkan konten, metrik, formulir, atau kartu interaktif."
+  >
+    <Fragment slot="actions">
+      <Badge tone="subtle">Container</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Penggunaan Dasar"
+    description="Secara default, Surface memakai kelas rounded-2xl, border border-border, bg-surface, p-5, dan shadow-xs."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface>
+      <h3 class="font-semibold text-ink">Ringkasan</h3>
+      <p class="mt-1 text-sm text-muted">
+        Wadah kartu serbaguna dengan sudut membulat, border halus, dan warna adaptif Light/Dark.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Grid Kartu Metrik"
+    description="Susun beberapa Surface di dalam CSS Grid responsif untuk menampilkan ringkasan angka atau fitur."
+    lang="astro"
+    code={gridCode}
+  >
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <Surface class="space-y-1">
+        <p class="text-xs text-muted">Pengguna Aktif</p>
+        <p class="text-2xl font-bold text-ink">1.248</p>
+      </Surface>
+      <Surface class="space-y-1">
+        <p class="text-xs text-muted">Proyek</p>
+        <p class="text-2xl font-bold text-ink">32</p>
+      </Surface>
+      <Surface class="space-y-1">
+        <p class="text-xs text-muted">Uptime</p>
+        <p class="text-2xl font-bold text-accent">99.9%</p>
+      </Surface>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Kustomisasi Gaya (class)"
+    description="Gunakan prop class untuk membuat varian panel sorotan, kartu interaktif (hover), atau mengubah jarak padding."
+    lang="astro"
+    code={customCode}
+  >
+    <Surface class="p-6 border-accent/40 bg-accent/5 space-y-2">
+      <h3 class="font-semibold text-ink">Highlight Panel</h3>
+      <p class="text-sm text-muted">
+        Timpa padding, border, atau latar belakang langsung melalui prop <code>class</code>.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Komposisi dengan Komponen Lain"
+    description="Gabungkan Surface dengan Header, Badge, dan ProseBlock untuk membentuk kartu konten yang utuh."
+    lang="astro"
+    code={composedCode}
+  >
+    <Surface class="space-y-4">
+      <Header eyebrow="Artikel" title="Memulai Desain Sistem">
+        <Badge slot="actions" tone="accent">Baru</Badge>
+      </Header>
+      <ProseBlock class="text-sm text-muted">
+        Surface nyaman dipadukan dengan Header, Badge, dan ProseBlock untuk membangun panel
+        informasi yang konsisten di seluruh aplikasi.
+      </ProseBlock>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Isi atau elemen apa pun yang dibungkus oleh permukaan kartu." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan atau override gaya pada elemen <div>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

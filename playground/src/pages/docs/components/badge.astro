@@ -1,0 +1,124 @@
+---
+import { Badge, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const tonesCode = `---
+import { Badge } from "ui-astro";
+---
+
+<Badge tone="neutral">Neutral</Badge>
+<Badge tone="accent">Accent</Badge>
+<Badge tone="subtle">Subtle</Badge>`;
+
+const usageCode = `<div class="flex items-center justify-between gap-3">
+  <div>
+    <h3 class="font-semibold text-ink">API Gateway</h3>
+    <p class="text-sm text-muted">Endpoint publik versi terbaru</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <Badge tone="accent">Stable</Badge>
+    <Badge tone="neutral">v2.4</Badge>
+    <Badge tone="subtle">REST</Badge>
+  </div>
+</div>`;
+
+const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
+  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+  Aktif
+</Badge>
+<Badge tone="neutral" class="uppercase tracking-wider text-[10px]">
+  Beta
+</Badge>
+<Badge tone="subtle" class="rounded-md font-mono">
+  ⌘K
+</Badge>`;
+---
+
+<DocsLayout
+  title="Badge"
+  description="Label status atau metadata ringkas berbentuk pill dengan tiga pilihan warna: neutral, accent, dan subtle."
+  activeSlug="badge"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Varian Tone & Pemakaian"
+    subtitle="Cocok untuk menandai versi, status rilis, kategori, penghitung, atau pintasan keyboard."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">3 Tones</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Varian Tone"
+    description="Pilih tone sesuai tingkat penekanan informasi. Nilai default adalah neutral."
+    lang="astro"
+    code={tonesCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Badge tone="neutral">Neutral</Badge>
+      <Badge tone="accent">Accent</Badge>
+      <Badge tone="subtle">Subtle</Badge>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Dalam Konteks Kartu"
+    description="Pasangkan beberapa Badge di samping judul atau deskripsi untuk menampilkan status dan metadata secara ringkas."
+    lang="astro"
+    code={usageCode}
+  >
+    <Surface class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 class="font-semibold text-ink">API Gateway</h3>
+        <p class="text-sm text-muted">Endpoint publik versi terbaru</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge tone="accent">Stable</Badge>
+        <Badge tone="neutral">v2.4</Badge>
+        <Badge tone="subtle">REST</Badge>
+      </div>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Indikator & Kustomisasi (class)"
+    description="Tambahkan titik status, ikon kecil, atau ubah radius sudut dan ukuran teks melalui prop class."
+    lang="astro"
+    code={customCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Badge tone="accent" class="gap-1.5 px-3 py-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        Aktif
+      </Badge>
+      <Badge tone="neutral" class="uppercase tracking-wider text-[10px]">
+        Beta
+      </Badge>
+      <Badge tone="subtle" class="rounded-md font-mono">
+        ⌘K
+      </Badge>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Teks, angka, atau kombinasi ikon dan teks di dalam badge." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "tone", type: '"neutral" | "accent" | "subtle"', defaultValue: '"neutral"', description: "Gaya warna latar, teks, dan border badge." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <span>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

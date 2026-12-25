@@ -1,0 +1,103 @@
+﻿---
+import { Badge, Button, Header, Surface, Tooltip } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const positionsCode = `---
+import { Button, Tooltip } from "ui-astro";
+---
+
+<Tooltip text="Tampil di atas" position="top">
+  <Button variant="secondary" size="sm">Top</Button>
+</Tooltip>
+<Tooltip text="Tampil di bawah" position="bottom">
+  <Button variant="secondary" size="sm">Bottom</Button>
+</Tooltip>
+<Tooltip text="Tampil di kiri" position="left">
+  <Button variant="secondary" size="sm">Left</Button>
+</Tooltip>
+<Tooltip text="Tampil di kanan" position="right">
+  <Button variant="secondary" size="sm">Right</Button>
+</Tooltip>`;
+
+const textCode = `<Tooltip text="Salin tautan ke papan klip">
+  <span class="border-b border-dashed border-muted text-sm text-ink cursor-help">
+    Arahkan kursor atau fokus ke sini
+  </span>
+</Tooltip>`;
+---
+
+<DocsLayout
+  title="Tooltip"
+  description="Petunjuk kontekstual singkat murni CSS yang muncul saat elemen di-hover atau difokus lewat keyboard."
+  activeSlug="tooltip"
+>
+  <Header
+    eyebrow="Overlays & Views"
+    title="Petunjuk Cepat Tanpa JavaScript"
+    subtitle="Menggunakan named group (group/tooltip), role='tooltip', dan aria-describedby secara otomatis."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Zero JS</Badge>
+      <Badge tone="subtle">4 Positions</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Empat Arah Posisi"
+    description="Pilih posisi top (default), bottom, left, atau right agar tidak terpotong tepi layar."
+    lang="astro"
+    code={positionsCode}
+  >
+    <Surface class="flex flex-wrap items-center justify-center gap-4 py-10">
+      <Tooltip text="Tampil di atas" position="top">
+        <Button variant="secondary" size="sm">Top</Button>
+      </Tooltip>
+      <Tooltip text="Tampil di bawah" position="bottom">
+        <Button variant="secondary" size="sm">Bottom</Button>
+      </Tooltip>
+      <Tooltip text="Tampil di kiri" position="left">
+        <Button variant="secondary" size="sm">Left</Button>
+      </Tooltip>
+      <Tooltip text="Tampil di kanan" position="right">
+        <Button variant="secondary" size="sm">Right</Button>
+      </Tooltip>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Pada Teks atau Elemen Inline"
+    description="Cocok untuk menjelaskan istilah teknis, singkatan, atau tombol ikon."
+    lang="astro"
+    code={textCode}
+  >
+    <Surface class="py-8 text-center">
+      <Tooltip text="Salin tautan ke papan klip">
+        <span class="border-b border-dashed border-muted text-sm text-ink cursor-help">
+          Arahkan kursor atau fokus ke sini
+        </span>
+      </Tooltip>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Elemen pemicu tooltip (tombol, ikon, atau teks)." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "text", type: "string", description: "Isi teks petunjuk yang ditampilkan." },
+        { name: "position", type: '"top" | "bottom" | "left" | "right"', defaultValue: '"top"', description: "Arah kemunculan tooltip terhadap elemen pemicu." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+      ]}
+    />
+  </section>
+</DocsLayout>

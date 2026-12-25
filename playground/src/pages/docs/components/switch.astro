@@ -1,0 +1,124 @@
+﻿---
+import { Badge, Header, Surface, Switch } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Switch } from "ui-astro";
+---
+
+<Switch
+  name="notifications"
+  label="Notifikasi email"
+  description="Terima ringkasan aktivitas mingguan langsung ke kotak masuk Anda."
+  checked
+/>`;
+
+const sizesCode = `<Switch size="sm" label="Ukuran kecil (sm)" checked />
+<Switch size="md" label="Ukuran sedang (md)" checked />
+<Switch label="Nonaktif (off)" disabled />
+<Switch label="Nonaktif (on)" checked disabled />`;
+
+const leftLabelCode = `<Switch
+  labelPosition="left"
+  label="Autentikasi dua faktor"
+  description="Tambahkan lapisan keamanan ekstra saat masuk."
+  checked
+/>
+<Switch
+  labelPosition="left"
+  label="Mode pemeliharaan"
+  description="Batasi akses pengguna selama pembaruan sistem."
+/>`;
+---
+
+<DocsLayout
+  title="Switch"
+  description="Toggle switch aksesibel berbasis <input type='checkbox' role='switch'> murni CSS tanpa JavaScript."
+  activeSlug="switch"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Sakelar Pengaturan"
+    subtitle="Ideal untuk mengaktifkan atau menonaktifkan preferensi secara langsung."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Zero JS</Badge>
+      <Badge tone="subtle">role=&quot;switch&quot;</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Standar dengan Label & Deskripsi"
+    description="Seluruh area label dapat diklik dan fokus keyboard ditandai ring aksen yang jelas."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="max-w-md">
+      <Switch
+        name="notifications"
+        label="Notifikasi email"
+        description="Terima ringkasan aktivitas mingguan langsung ke kotak masuk Anda."
+        checked
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Ukuran & Status Disabled"
+    description="Tersedia ukuran sm dan md (default) beserta tampilan status nonaktif."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="max-w-md space-y-4">
+      <Switch size="sm" label="Ukuran kecil (sm)" checked />
+      <Switch size="md" label="Ukuran sedang (md)" checked />
+      <Switch label="Nonaktif (off)" disabled />
+      <Switch label="Nonaktif (on)" checked disabled />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Label di Sisi Kiri (labelPosition='left')"
+    description="Cocok untuk baris daftar pengaturan agar seluruh sakelar sejajar rata kanan."
+    lang="astro"
+    code={leftLabelCode}
+  >
+    <Surface class="max-w-md divide-y divide-border">
+      <div class="pb-3.5">
+        <Switch
+          labelPosition="left"
+          label="Autentikasi dua faktor"
+          description="Tambahkan lapisan keamanan ekstra saat masuk."
+          checked
+        />
+      </div>
+      <div class="pt-3.5">
+        <Switch
+          labelPosition="left"
+          label="Mode pemeliharaan"
+          description="Batasi akses pengguna selama pembaruan sistem."
+        />
+      </div>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "ID elemen input (acak bila tidak diisi)." },
+        { name: "name", type: "string", description: "Atribut name untuk formulir." },
+        { name: "value", type: "string", defaultValue: '"on"', description: "Nilai saat sakelar aktif." },
+        { name: "label", type: "string", description: "Teks label utama." },
+        { name: "description", type: "string", description: "Keterangan pendukung di bawah label." },
+        { name: "checked", type: "boolean", defaultValue: "false", description: "Status aktif awal." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan sakelar." },
+        { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Ukuran track dan knob." },
+        { name: "labelPosition", type: '"left" | "right"', defaultValue: '"right"', description: "Posisi label relatif terhadap sakelar." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

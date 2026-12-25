@@ -1,0 +1,22 @@
+---
+import type { AlignMode } from "../index";
+
+interface Props {
+  dir?: AlignMode;
+  serif?: boolean;
+  class?: string;
+}
+
+const { dir = "auto", serif = false, class: className = "" } = Astro.props;
+---
+
+<div
+  dir={dir === "auto" ? undefined : dir}
+  class:list={[
+    "leading-relaxed text-ink",
+    serif && "font-serif text-xl leading-[2.1]",
+    className,
+  ]}
+>
+  <slot />
+</div>

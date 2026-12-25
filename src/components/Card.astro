@@ -1,0 +1,123 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  href?: string;
+  hoverable?: boolean;
+  padding?: "none" | "sm" | "md" | "lg";
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  href,
+  hoverable = Boolean(href),
+  padding = "md",
+  class: className = "",
+} = Astro.props;
+
+const bodyPadding: Record<NonNullable<Props["padding"]>, string> = {
+  none: "",
+  sm: "p-3.5",
+  md: "p-5",
+  lg: "p-6",
+};
+
+const headerPadding: Record<NonNullable<Props["padding"]>, string> = {
+  none: "px-5 pt-5 pb-3",
+  sm: "px-3.5 py-3",
+  md: "px-5 py-4",
+  lg: "px-6 py-4",
+};
+
+const hasMedia = Astro.slots.has("media");
+const hasHeader = Astro.slots.has("header") || Boolean(title) || Boolean(description);
+const hasDefault = Astro.slots.has("default");
+const hasFooter = Astro.slots.has("footer");
+
+const classes = [
+  "group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-ink shadow-xs",
+  hoverable && "transition-all hover:border-accent/50 hover:shadow-sm",
+  href && "cursor-pointer",
+  className,
+];
+---
+
+{href ? (
+  <a href={href} class:list={classes}>
+    {hasMedia && (
+      <div class="overflow-hidden border-b border-border bg-bg">
+        <slot name="media" />
+      </div>
+    )}
+
+    {hasHeader && (
+      <div class:list={[hasDefault && "border-b border-border", headerPadding[padding]]}>
+        {Astro.slots.has("header") ? (
+          <slot name="header" />
+        ) : (
+          <div class="space-y-1">
+            {title && (
+              <h3 class="font-semibold tracking-tight text-ink group-hover/card:text-accent transition-colors">
+                {title}
+              </h3>
+            )}
+            {description && (
+              <p class="text-sm text-muted leading-relaxed">{description}</p>
+            )}
+          </div>
+        )}
+      </div>
+    )}
+
+    {hasDefault && (
+      <div class:list={["flex-1", bodyPadding[padding]]}>
+        <slot />
+      </div>
+    )}
+
+    {hasFooter && (
+      <div class:list={["border-t border-border bg-bg/40 text-xs text-muted", headerPadding[padding]]}>
+        <slot name="footer" />
+      </div>
+    )}
+  </a>
+) : (
+  <div class:list={classes}>
+    {hasMedia && (
+      <div class="overflow-hidden border-b border-border bg-bg">
+        <slot name="media" />
+      </div>
+    )}
+
+    {hasHeader && (
+      <div class:list={[hasDefault && "border-b border-border", headerPadding[padding]]}>
+        {Astro.slots.has("header") ? (
+          <slot name="header" />
+        ) : (
+          <div class="space-y-1">
+            {title && (
+              <h3 class="font-semibold tracking-tight text-ink">{title}</h3>
+            )}
+            {description && (
+              <p class="text-sm text-muted leading-relaxed">{description}</p>
+            )}
+          </div>
+        )}
+      </div>
+    )}
+
+    {hasDefault && (
+      <div class:list={["flex-1", bodyPadding[padding]]}>
+        <slot />
+      </div>
+    )}
+
+    {hasFooter && (
+      <div class:list={["border-t border-border bg-bg/40 text-xs text-muted", headerPadding[padding]]}>
+        <slot name="footer" />
+      </div>
+    )}
+  </div>
+)}

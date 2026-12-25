@@ -1,0 +1,132 @@
+﻿---
+import { Badge, PageNav, Header } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const bothCode = `---
+import { PageNav } from "ui-astro";
+---
+
+<PageNav
+  prev={{
+    label: "Introduction",
+    href: "/docs/introduction",
+    description: "Gambaran arsitektur dan token tema.",
+  }}
+  next={{
+    label: "Breadcrumb",
+    href: "/docs/components/breadcrumb",
+    description: "Jejak navigasi hierarki halaman.",
+  }}
+/>`;
+
+const nextOnlyCode = `<PageNav
+  prevLabel="Bab Sebelumnya"
+  nextLabel="Bab Berikutnya"
+  next={{
+    label: "Instalasi & Setup",
+    href: "/docs/get-started",
+    description: "Langkah menyiapkan proyek pertama Anda.",
+  }}
+/>`;
+
+const prevOnlyCode = `<PageNav
+  prev={{
+    label: "Panduan Awal",
+    href: "/docs/get-started",
+  }}
+/>`;
+---
+
+<DocsLayout
+  title="PageNav"
+  description="Navigasi kartu Sebelumnya/Berikutnya untuk berpindah antar halaman dokumentasi, artikel, bab, atau langkah wizard."
+  activeSlug="page-nav"
+>
+  <Header
+    eyebrow="Navigation"
+    title="Navigasi Antar Halaman"
+    subtitle="Otomatis menyertakan rel='prev' / rel='next' dan ikon panah Lucide dengan animasi geser halus saat hover."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Prev / Next</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Sebelumnya & Berikutnya"
+    description="Tampilan penuh dua kolom pada layar tablet/desktop dan menumpuk rapi satu kolom pada mobile."
+    lang="astro"
+    code={bothCode}
+  >
+    <PageNav
+      prev={{
+        label: "Introduction",
+        href: "/docs/introduction",
+        description: "Gambaran arsitektur dan token tema.",
+      }}
+      next={{
+        label: "Breadcrumb",
+        href: "/docs/components/breadcrumb",
+        description: "Jejak navigasi hierarki halaman.",
+      }}
+    />
+  </DocSection>
+
+  <DocSection
+    title="Hanya Berikutnya & Label Kustom"
+    description="Saat hanya next yang diberikan, kartu otomatis tetap berada di kolom kanan pada desktop."
+    lang="astro"
+    code={nextOnlyCode}
+  >
+    <PageNav
+      prevLabel="Bab Sebelumnya"
+      nextLabel="Bab Berikutnya"
+      next={{
+        label: "Instalasi & Setup",
+        href: "/docs/get-started",
+        description: "Langkah menyiapkan proyek pertama Anda.",
+      }}
+    />
+  </DocSection>
+
+  <DocSection
+    title="Hanya Sebelumnya (Tanpa Deskripsi)"
+    description="Deskripsi bersifat opsional untuk kartu navigasi yang lebih ringkas."
+    lang="astro"
+    code={prevOnlyCode}
+  >
+    <PageNav
+      prev={{
+        label: "Panduan Awal",
+        href: "/docs/get-started",
+      }}
+    />
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (PageNavLink)</h2>
+    <PropsTable
+      rows={[
+        { name: "label", type: "string", description: "Judul halaman tujuan." },
+        { name: "href", type: "string", description: "URL halaman tujuan." },
+        { name: "description", type: "string?", description: "Ringkasan satu baris opsional di bawah judul." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "prev", type: "PageNavLink", description: "Tautan halaman sebelumnya (rel='prev')." },
+        { name: "next", type: "PageNavLink", description: "Tautan halaman berikutnya (rel='next')." },
+        { name: "prevLabel", type: "string", defaultValue: '"Sebelumnya"', description: "Label kecil di atas judul tautan kiri." },
+        { name: "nextLabel", type: "string", defaultValue: '"Berikutnya"', description: "Label kecil di atas judul tautan kanan." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Navigasi halaman"', description: "Label aksesibilitas pada elemen <nav>." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

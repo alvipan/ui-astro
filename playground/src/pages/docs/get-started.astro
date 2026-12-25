@@ -1,0 +1,228 @@
+---
+import { Badge, Header, Surface } from "ui-astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocSection from "../../components/DocSection.astro";
+
+const installCode = `pnpm install
+pnpm approve-builds
+pnpm --filter playground exec astro sync
+pnpm --filter playground dev`;
+
+const usageCode = `---
+import "ui-astro/styles/tokens.css";
+import { Shell, Navbar, Sidebar, Nav, Surface, type NavGroup } from "ui-astro";
+
+const navGroups: NavGroup[] = [
+  {
+    title: "Menu Utama",
+    items: [
+      { label: "Ringkasan", href: "/", active: true },
+      { label: "Panduan", href: "/guide", badge: "Baru" },
+    ],
+  },
+];
+---
+
+<body class="ui-body antialiased">
+  <Shell>
+    <Navbar slot="navbar" brandName="MyApp" />
+    <Sidebar slot="sidebar">
+      <Nav groups={navGroups} />
+    </Sidebar>
+    <Surface class="p-5">Konten utama aplikasi</Surface>
+    <Fragment slot="footer">
+      <span>MyApp</span>
+      <span>Dibangun dengan ui-astro</span>
+    </Fragment>
+  </Shell>
+</body>`;
+
+const tokensSourceCode = `@import "tailwindcss";
+@source "../components/**/*.astro";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));`;
+
+const themeOverrideCode = `:root {
+  --ui-bg: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-ink: #0f172a;
+  --ui-muted: #64748b;
+  --ui-accent: #2563eb;
+  --ui-border: #e2e8f0;
+}
+
+.dark,
+[data-theme="dark"] {
+  --ui-bg: #0b1120;
+  --ui-surface: #111827;
+  --ui-ink: #f8fafc;
+  --ui-muted: #94a3b8;
+  --ui-accent: #60a5fa;
+  --ui-border: #1e293b;
+}`;
+
+const antiFoucCode = `<script is:inline>
+  (() => {
+    try {
+      const saved = localStorage.getItem("ui-astro-theme");
+      const dark = saved
+        ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch {}
+  })();
+</script>`;
+
+const checkCode = `pnpm --filter playground exec astro sync
+pnpm exec astro check
+pnpm build`;
+---
+
+<DocsLayout
+  title="Get Started"
+  description="Langkah instalasi, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama ui-astro."
+  activeSlug="get-started"
+>
+  <Header
+    eyebrow="Onboarding"
+    title="Menyiapkan ui-astro"
+    subtitle="Ikuti urutan ini agar impor komponen, tipe Astro, dan utility Tailwind v4 terbaca dengan benar."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Astro 5 + Tailwind v4</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Instalasi & Menjalankan"
+    description="Instal dependensi workspace, sinkronkan tipe Astro, lalu jalankan dev server dokumentasi."
+    lang="powershell"
+    filename="terminal"
+    code={installCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
+      <p>
+        <strong class="text-ink">Kenapa perlu <code>astro sync</code>?</strong> Astro menghasilkan
+        definisi tipe rute dan komponen di folder <code>.astro/</code> sehingga autocomplete dan
+        pemeriksaan tipe bekerja akurat.
+      </p>
+      <p>
+        Jalankan <code class="font-mono text-ink">astro check</code> untuk memvalidasi ekspor dan
+        tipe komponen sebelum membangun proyek.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Impor di Halaman"
+    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari root paket ui-astro."
+    lang="astro"
+    filename="src/pages/index.astro"
+    code={usageCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
+      <p>
+        Gunakan selalu impor terpusat dari <code class="font-mono text-ink">ui-astro</code> agar
+        struktur internal folder paket tetap rapi dan aman saat diperbarui.
+      </p>
+      <p>
+        Tambahkan kelas <code class="font-mono text-ink">ui-body</code> pada{" "}
+        <code class="font-mono text-ink">&lt;body&gt;</code> untuk menerapkan warna latar, warna
+        teks, dan font dasar dari token tema.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Konfigurasi @source Tailwind v4"
+    description="Pastikan utility class di dalam komponen ui-astro ikut dipindai oleh compiler Tailwind v4."
+    lang="css"
+    filename="src/styles/tokens.css"
+    code={tokensSourceCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
+      <p>
+        Saat paket dikonsumsi lewat <code class="font-mono text-ink">node_modules</code> atau
+        workspace monorepo, direktif <code class="font-mono text-ink">@source</code> memastikan
+        seluruh utility seperti <code class="font-mono text-ink">px-*</code>,{" "}
+        <code class="font-mono text-ink">py-*</code>, dan varian responsif tetap ikut terkompilasi.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Kustomisasi Token Warna"
+    description="Timpa variabel CSS setelah mengimpor ui-astro/styles/tokens.css untuk menyesuaikan palet warna brand kamu."
+    lang="css"
+    filename="src/styles/theme.css"
+    code={themeOverrideCode}
+    defaultTab="code"
+  >
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-bg p-3">
+        <span class="h-5 w-5 rounded border border-border bg-bg shrink-0"></span>
+        <span class="font-mono text-ink">--ui-bg</span>
+      </div>
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-surface p-3">
+        <span class="h-5 w-5 rounded border border-border bg-surface shrink-0"></span>
+        <span class="font-mono text-ink">--ui-surface</span>
+      </div>
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-surface p-3">
+        <span class="h-5 w-5 rounded bg-ink shrink-0"></span>
+        <span class="font-mono text-ink">--ui-ink</span>
+      </div>
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-surface p-3">
+        <span class="h-5 w-5 rounded bg-muted shrink-0"></span>
+        <span class="font-mono text-ink">--ui-muted</span>
+      </div>
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-surface p-3">
+        <span class="h-5 w-5 rounded bg-accent shrink-0"></span>
+        <span class="font-mono text-ink">--ui-accent</span>
+      </div>
+      <div class="flex items-center gap-2 rounded-lg border border-border bg-surface p-3">
+        <span class="h-5 w-5 rounded bg-border shrink-0"></span>
+        <span class="font-mono text-ink">--ui-border</span>
+      </div>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Mencegah Kedipan Tema (Anti-FOUC)"
+    description="Letakkan skrip singkat ini di dalam tag head agar tema yang tersimpan di localStorage aktif sebelum konten dirender."
+    lang="astro"
+    filename="src/layouts/BaseLayout.astro"
+    code={antiFoucCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      <code class="font-mono text-ink">Shell</code> membaca dan menyimpan preferensi tema pada
+      kunci <code class="font-mono text-ink">localStorage</code> bernama{" "}
+      <code class="font-mono text-ink">ui-astro-theme</code>. Dengan menambahkan skrip yang sama di{" "}
+      <code class="font-mono text-ink">&lt;head&gt;</code>, pengguna tidak akan melihat kilatan
+      tema yang salah saat berpindah halaman.
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Verifikasi Tipe & Build"
+    description="Jalankan pemeriksaan tipe dan build produksi sebelum merilis perubahan atau mengintegrasikan paket ke aplikasi."
+    lang="powershell"
+    filename="verify"
+    code={checkCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
+      <p>
+        Pastikan ketiga perintah berjalan tanpa error sebelum paket digunakan di aplikasi produksi.
+      </p>
+      <p>
+        Untuk panduan lengkap mengenai setiap variabel warna, tipografi, scrollbar modern, sub-tema
+        lokal, dan aturan Shiki, baca halaman{" "}
+        <a href="/docs/tokens" class="text-accent hover:underline">Theme Tokens</a>.
+      </p>
+    </Surface>
+  </DocSection>
+</DocsLayout>

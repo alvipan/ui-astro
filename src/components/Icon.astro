@@ -1,0 +1,63 @@
+---
+type IconComponentType = (_props: {
+  size?: number | string;
+  "stroke-width"?: number | string;
+  title?: string;
+  "aria-label"?: string;
+  "aria-hidden"?: "true" | "false" | undefined;
+  role?: "img" | undefined;
+  class?: string;
+}) => unknown;
+
+interface Props {
+  icon?: IconComponentType;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | number;
+  strokeWidth?: number;
+  title?: string;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  icon: IconComponent,
+  size = "md",
+  strokeWidth = 2,
+  title,
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
+
+const sizeMap: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {
+  xs: 14,
+  sm: 16,
+  md: 18,
+  lg: 20,
+  xl: 24,
+};
+
+const resolvedSize = typeof size === "number" ? size : sizeMap[size];
+const isDecorative = !ariaLabel && !title;
+---
+
+{IconComponent ? (
+  <IconComponent
+    size={resolvedSize}
+    stroke-width={strokeWidth}
+    title={title}
+    aria-label={ariaLabel}
+    aria-hidden={isDecorative ? "true" : undefined}
+    role={ariaLabel ? "img" : undefined}
+    class={`shrink-0 ${className}`.trim()}
+  />
+) : (
+  <span
+    style={`width:${resolvedSize}px;height:${resolvedSize}px`}
+    title={title}
+    aria-label={ariaLabel}
+    aria-hidden={isDecorative ? "true" : undefined}
+    role={ariaLabel ? "img" : undefined}
+    class:list={["inline-flex shrink-0 items-center justify-center [&>svg]:h-full [&>svg]:w-full", className]}
+  >
+    <slot />
+  </span>
+)}

@@ -1,0 +1,65 @@
+---
+interface Props {
+  orientation?: "horizontal" | "vertical";
+  label?: string;
+  labelAlign?: "start" | "center" | "end";
+  variant?: "solid" | "dashed" | "dotted";
+  class?: string;
+}
+
+const {
+  orientation = "horizontal",
+  label,
+  labelAlign = "center",
+  variant = "solid",
+  class: className = "",
+} = Astro.props;
+
+const lineStyles: Record<NonNullable<Props["variant"]>, string> = {
+  solid: "border-solid",
+  dashed: "border-dashed",
+  dotted: "border-dotted",
+};
+---
+
+{orientation === "vertical" ? (
+  <div
+    role="separator"
+    aria-orientation="vertical"
+    class:list={[
+      "inline-block self-stretch border-l border-border",
+      lineStyles[variant],
+      className,
+    ]}
+  />
+) : label ? (
+  <div
+    role="separator"
+    aria-orientation="horizontal"
+    class:list={["flex items-center gap-3 w-full", className]}
+  >
+    {labelAlign !== "start" && (
+      <span
+        class:list={["flex-1 border-t border-border", lineStyles[variant]]}
+        aria-hidden="true"
+      />
+    )}
+    <span class="shrink-0 text-xs font-medium text-muted">{label}</span>
+    {labelAlign !== "end" && (
+      <span
+        class:list={["flex-1 border-t border-border", lineStyles[variant]]}
+        aria-hidden="true"
+      />
+    )}
+  </div>
+) : (
+  <hr
+    role="separator"
+    aria-orientation="horizontal"
+    class:list={[
+      "w-full border-0 border-t border-border",
+      lineStyles[variant],
+      className,
+    ]}
+  />
+)}

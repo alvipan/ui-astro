@@ -1,0 +1,55 @@
+---
+interface Props {
+  text: string;
+  position?: "top" | "bottom" | "left" | "right";
+  class?: string;
+}
+
+const {
+  text,
+  position = "top",
+  class: className = "",
+} = Astro.props;
+
+const tooltipId = `ui-tooltip-${Math.random().toString(36).slice(2, 8)}`;
+
+const positions: Record<NonNullable<Props["position"]>, string> = {
+  top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
+  bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
+  left: "right-full top-1/2 -translate-y-1/2 mr-2",
+  right: "left-full top-1/2 -translate-y-1/2 ml-2",
+};
+
+const arrows: Record<NonNullable<Props["position"]>, string> = {
+  top: "top-full left-1/2 -translate-x-1/2 -mt-1 border-b border-r",
+  bottom: "bottom-full left-1/2 -translate-x-1/2 -mb-1 border-t border-l",
+  left: "left-full top-1/2 -translate-y-1/2 -ml-1 border-t border-r",
+  right: "right-full top-1/2 -translate-y-1/2 -mr-1 border-b border-l",
+};
+---
+
+<span class:list={["group/tooltip relative inline-flex", className]}>
+  <span class="inline-flex" aria-describedby={tooltipId}>
+    <slot />
+  </span>
+  <span
+    id={tooltipId}
+    role="tooltip"
+    class:list={[
+      "pointer-events-none absolute z-50 w-max max-w-xs rounded-lg border border-border bg-ink px-2.5 py-1.5 text-xs font-medium text-bg shadow-lg",
+      "opacity-0 invisible transition-all duration-150",
+      "group-hover/tooltip:opacity-100 group-hover/tooltip:visible",
+      "group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:visible",
+      positions[position],
+    ]}
+  >
+    {text}
+    <span
+      aria-hidden="true"
+      class:list={[
+        "absolute h-2 w-2 rotate-45 border-border bg-ink",
+        arrows[position],
+      ]}
+    />
+  </span>
+</span>

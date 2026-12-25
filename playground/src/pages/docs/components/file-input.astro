@@ -1,0 +1,143 @@
+﻿---
+import { Badge, FileInput, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const dropzoneCode = `---
+import { FileInput } from "ui-astro";
+---
+
+<FileInput
+  name="attachments"
+  label="Lampiran Dokumen"
+  accept=".pdf,.png,.jpg,.jpeg"
+  multiple
+  maxSizeMb={5}
+  hint="Unggah hingga beberapa berkas sekaligus."
+  required
+/>`;
+
+const compactCode = `<FileInput
+  variant="compact"
+  name="avatar"
+  label="Foto Profil"
+  accept="image/*"
+  buttonLabel="Pilih Gambar"
+  hint="Format PNG, JPG, atau WebP."
+/>`;
+
+const statesCode = `<FileInput
+  label="Berkas Wajib"
+  error="Harap unggah minimal 1 berkas PDF."
+/>
+<FileInput
+  variant="compact"
+  label="Upload Dinonaktifkan"
+  disabled
+/>`;
+---
+
+<DocsLayout
+  title="FileInput"
+  description="Komponen input unggah berkas dengan mode dropzone (drag & drop) dan compact, pratinjau daftar file terpilih, hapus per-item via DataTransfer, serta validasi batas ukuran."
+  activeSlug="file-input"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Unggah Berkas"
+    subtitle="Otomatis menampilkan nama, ukuran terformat (B/KB/MB), peringatan batas ukuran, dan memancarkan event ui-file-change."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Drag &amp; Drop</Badge>
+      <Badge tone="subtle">Dropzone / Compact</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Mode Dropzone (Multi-file & Batas Ukuran)"
+    description="Coba pilih atau seret beberapa berkas ke area di bawah. Setiap berkas dapat dihapus satu per satu sebelum formulir dikirim."
+    lang="astro"
+    code={dropzoneCode}
+  >
+    <Surface class="max-w-lg">
+      <FileInput
+        name="attachments"
+        label="Lampiran Dokumen"
+        accept=".pdf,.png,.jpg,.jpeg"
+        multiple
+        maxSizeMb={5}
+        hint="Unggah hingga beberapa berkas sekaligus."
+        required
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Mode Compact"
+    description="Alternatif satu baris yang selaras dengan tinggi komponen Input."
+    lang="astro"
+    code={compactCode}
+  >
+    <Surface class="max-w-lg">
+      <FileInput
+        variant="compact"
+        name="avatar"
+        label="Foto Profil"
+        accept="image/*"
+        buttonLabel="Pilih Gambar"
+        hint="Format PNG, JPG, atau WebP."
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Status Error & Disabled"
+    description="Menampilkan validasi sisi server lewat prop error atau menonaktifkan unggahan dengan disabled."
+    lang="astro"
+    code={statesCode}
+  >
+    <Surface class="max-w-lg space-y-4">
+      <FileInput
+        label="Berkas Wajib"
+        error="Harap unggah minimal 1 berkas PDF."
+      />
+      <FileInput
+        variant="compact"
+        label="Upload Dinonaktifkan"
+        disabled
+      />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Perilaku &amp; Event</h2>
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      Menggunakan satu listener terdelegasi (<code>window.__uiFileInputBound</code>). Ketika berkas
+      dipilih, diseret, atau dihapus, komponen memperbarui <code>input.files</code> menggunakan{" "}
+      <code>DataTransfer</code> dan memancarkan event <code>ui-file-change</code> dengan{" "}
+      <code>detail: &#123; files &#125;</code>.
+    </Surface>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "ID elemen <input type='file'> (acak bila kosong)." },
+        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir multipart." },
+        { name: "label", type: "string", description: "Label di atas area unggah." },
+        { name: "accept", type: "string", description: "Filter tipe/ekstensi berkas (misalnya 'image/*' atau '.pdf,.csv')." },
+        { name: "multiple", type: "boolean", defaultValue: "false", description: "Mengizinkan pemilihan lebih dari satu berkas." },
+        { name: "maxSizeMb", type: "number", description: "Batas ukuran per berkas (MB) untuk peringatan klien otomatis." },
+        { name: "variant", type: '"dropzone" | "compact"', defaultValue: '"dropzone"', description: "Tampilan area seret & lepas atau baris tunggal ringkas." },
+        { name: "buttonLabel", type: "string", defaultValue: '"Pilih berkas"', description: "Teks tombol/pemicu pemilihan berkas." },
+        { name: "hint", type: "string", description: "Teks bantuan di bawah input." },
+        { name: "error", type: "string", description: "Pesan error validasi." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai input wajib diisi." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan klik dan drag & drop." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+      ]}
+    />
+  </section>
+</DocsLayout>

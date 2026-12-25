@@ -1,0 +1,72 @@
+---
+import type { PageNavLink } from "../index";
+
+interface Props {
+  prev?: PageNavLink;
+  next?: PageNavLink;
+  prevLabel?: string;
+  nextLabel?: string;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  prev,
+  next,
+  prevLabel = "Sebelumnya",
+  nextLabel = "Berikutnya",
+  ariaLabel = "Navigasi halaman",
+  class: className = "",
+} = Astro.props;
+---
+
+{(prev || next) && (
+  <nav
+    aria-label={ariaLabel}
+    class:list={["grid grid-cols-1 sm:grid-cols-2 gap-3", className]}
+  >
+    {prev ? (
+      <a
+        href={prev.href}
+        rel="prev"
+        class="group flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/50"
+      >
+        <span class="inline-flex items-center gap-1 text-xs font-medium text-muted">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          {prevLabel}
+        </span>
+        <span class="font-semibold text-ink group-hover:text-accent transition-colors">
+          {prev.label}
+        </span>
+        {prev.description && (
+          <span class="text-xs text-muted line-clamp-1">{prev.description}</span>
+        )}
+      </a>
+    ) : (
+      <div class="hidden sm:block" aria-hidden="true"></div>
+    )}
+
+    {next && (
+      <a
+        href={next.href}
+        rel="next"
+        class="group flex flex-col items-end gap-1 rounded-xl border border-border bg-surface p-4 text-right transition-colors hover:border-accent/50 sm:col-start-2"
+      >
+        <span class="inline-flex items-center gap-1 text-xs font-medium text-muted">
+          {nextLabel}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </span>
+        <span class="font-semibold text-ink group-hover:text-accent transition-colors">
+          {next.label}
+        </span>
+        {next.description && (
+          <span class="text-xs text-muted line-clamp-1">{next.description}</span>
+        )}
+      </a>
+    )}
+  </nav>
+)}

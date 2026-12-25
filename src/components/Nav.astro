@@ -1,0 +1,50 @@
+---
+import type { NavGroup } from "../index";
+
+interface Props {
+  groups: NavGroup[];
+  ariaLabel?: string;
+  class?: string;
+}
+
+const { groups, ariaLabel = "Navigasi", class: className = "" } = Astro.props;
+---
+
+<nav class:list={["space-y-5", className]} aria-label={ariaLabel}>
+  <slot name="top" />
+
+  {groups.map((group) => (
+    <div class="space-y-1">
+      {group.title && (
+        <p class="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
+          {group.title}
+        </p>
+      )}
+      <ul class="space-y-1">
+        {group.items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              class:list={[
+                "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors",
+                item.active
+                  ? "bg-accent/12 font-semibold text-accent"
+                  : "text-ink/80 hover:bg-surface hover:text-ink",
+              ]}
+            >
+              <span class="truncate">{item.label}</span>
+              {item.badge && (
+                <span class="rounded-full border border-border bg-bg px-2 py-0.5 text-[11px] font-medium text-muted">
+                  {item.badge}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <slot name="bottom" />
+</nav>

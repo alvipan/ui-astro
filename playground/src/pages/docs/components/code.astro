@@ -1,0 +1,127 @@
+﻿---
+import { Badge, Code, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicSample = `---
+import { Badge } from "ui-astro";
+---
+
+<Badge tone="accent">Hello World</Badge>`;
+
+const filenameSample = `export interface NavItem {
+  label: string;
+  href: string;
+  badge?: string;
+  active?: boolean;
+}`;
+
+const lineNumbersSample = `import "ui-astro/styles/tokens.css";
+import { Shell, Navbar, Surface } from "ui-astro";
+
+export const title = "Dokumentasi";
+const greeting = "Selamat datang";`;
+
+const shellSample = `pnpm install
+pnpm --filter playground dev
+pnpm build`;
+
+const basicUsageCode = `<Code code={sample} />`;
+const filenameUsageCode = `<Code code={sample} lang="ts" filename="src/types.ts" />`;
+const lineNumbersUsageCode = `<Code code={sample} lang="ts" filename="src/index.ts" showLineNumbers />`;
+const shellUsageCode = `<Code code={sample} lang="bash" filename="terminal" class="border-accent/40" />`;
+---
+
+<DocsLayout
+  title="Code"
+  description="Blok penampil kode dengan syntax highlighting Shiki dual-theme (Light & Dark), header nama file/bahasa, nomor baris CSS yang tidak ikut tersalin, scroll horizontal, dan tombol salin bawaan."
+  activeSlug="code"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Snippet Kode Siap Salin"
+    subtitle="Cocok untuk dokumentasi teknis, panduan instalasi, maupun tampilan konfigurasi di dalam aplikasi."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Shiki Highlight</Badge>
+      <Badge tone="subtle">Copy Button</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Blok Kode Dasar"
+    description="Cukup kirim prop code. Secara default lang bernilai 'astro' dan spasi/baris kosong di akhir otomatis dipangkas dengan trimEnd()."
+    lang="astro"
+    code={basicUsageCode}
+  >
+    <Code code={basicSample} />
+  </DocSection>
+
+  <DocSection
+    title="Dengan Nama File & Bahasa"
+    description="Saat prop filename diisi, nama file ditampilkan di kiri header dan label lang berubah menjadi chip kecil di sampingnya."
+    lang="astro"
+    code={filenameUsageCode}
+  >
+    <Code code={filenameSample} lang="ts" filename="src/types.ts" />
+  </DocSection>
+
+  <DocSection
+    title="Dengan Nomor Baris (showLineNumbers)"
+    description="Nomor baris dirender memakai CSS counter (.ui-code-lines) dengan user-select: none sehingga tidak ikut terseleksi maupun tersalin."
+    lang="astro"
+    code={lineNumbersUsageCode}
+  >
+    <Code code={lineNumbersSample} lang="ts" filename="src/index.ts" showLineNumbers />
+  </DocSection>
+
+  <DocSection
+    title="Perintah Terminal & Kustomisasi (class)"
+    description="Dapat menampilkan bahasa apa pun (bash, powershell, json, css, dll.) dan menerima kelas Tailwind tambahan pada kontainer luar."
+    lang="astro"
+    code={shellUsageCode}
+  >
+    <Code code={shellSample} lang="bash" filename="terminal" class="border-accent/40" />
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Perilaku Tombol Salin (Copy)</h2>
+    <Surface class="p-5 text-sm text-muted leading-relaxed space-y-2">
+      <ul class="list-disc pl-5 space-y-1">
+        <li>
+          <strong class="text-ink">Delegasi event tunggal:</strong> skrip inline memasang satu
+          listener klik global (<code>window.__uiCodeCopyBound</code>), sehingga aman menampilkan
+          banyak komponen <code>Code</code> dalam satu halaman tanpa duplikasi event handler.
+        </li>
+        <li>
+          <strong class="text-ink">Salin kode bersih:</strong> konten yang disalin diambil dari
+          atribut <code>data-raw-code</code> menggunakan <code>navigator.clipboard.writeText</code>,
+          bebas dari angka nomor baris.
+        </li>
+        <li>
+          <strong class="text-ink">Umpan balik instan:</strong> teks tombol berubah dari{" "}
+          <strong>Copy</strong> menjadi <strong>Copied</strong> selama 1,5 detik setelah berhasil
+          disalin.
+        </li>
+        <li>
+          <strong class="text-ink">Scroll horizontal:</strong> baris panjang otomatis dapat digeser
+          ke samping (<code>overflow-x-auto</code>) agar tidak merusak lebar layout.
+        </li>
+      </ul>
+    </Surface>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "code", type: "string", description: "Isi kode mentah yang akan ditampilkan dan disalin." },
+        { name: "lang", type: "string", defaultValue: '"astro"', description: "Label bahasa pada header blok kode." },
+        { name: "filename", type: "string", description: "Nama file opsional yang ditampilkan di header bersama badge bahasa." },
+        { name: "showLineNumbers", type: "boolean", defaultValue: "false", description: "Menampilkan kolom nomor baris yang tidak ikut terseleksi maupun tersalin." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar komponen." },
+      ]}
+    />
+  </section>
+</DocsLayout>

@@ -1,0 +1,81 @@
+---
+interface Props {
+  placement?: "bottom-start" | "bottom-end" | "top-start" | "top-end";
+  widthClass?: string;
+  class?: string;
+}
+
+const {
+  placement = "bottom-start",
+  widthClass = "w-72",
+  class: className = "",
+} = Astro.props;
+
+const placements: Record<NonNullable<Props["placement"]>, string> = {
+  "bottom-start": "top-full left-0 mt-2",
+  "bottom-end": "top-full right-0 mt-2",
+  "top-start": "bottom-full left-0 mb-2",
+  "top-end": "bottom-full right-0 mb-2",
+};
+---
+
+<div data-ui-popover class:list={["relative inline-flex", className]}>
+  <span data-popover-trigger class="inline-flex">
+    <slot name="trigger" />
+  </span>
+
+  <div
+    data-popover-panel
+    hidden
+    class:list={[
+      "absolute z-50 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface p-4 text-sm text-ink shadow-xl",
+      widthClass,
+      placements[placement],
+    ]}
+  >
+    <slot />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiPopoverBound) return;
+    window.__uiPopoverBound = true;
+
+    const closePopover = (root) => {
+      const panel = root.querySelector("[data-popover-panel]");
+      const triggerBtn = root.querySelector("[data-popover-trigger] button, [data-popover-trigger] a");
+      if (panel) panel.hidden = true;
+      triggerBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    const closeAll = (except) => {
+      document.querySelectorAll("[data-ui-popover]").forEach((el) => {
+        if (el !== except) closePopover(el);
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-popover-trigger]");
+      if (trigger) {
+        const root = trigger.closest("[data-ui-popover]");
+        const panel = root?.querySelector("[data-popover-panel]");
+        if (!root || !panel) return;
+        const willOpen = panel.hidden;
+        closeAll(root);
+        panel.hidden = !willOpen;
+        const triggerBtn = trigger.querySelector("button, a");
+        triggerBtn?.setAttribute("aria-expanded", String(willOpen));
+        return;
+      }
+
+      if (!e.target.closest("[data-ui-popover]")) {
+        closeAll();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
+  })();
+</script>

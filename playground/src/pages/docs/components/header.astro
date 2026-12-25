@@ -1,0 +1,105 @@
+---
+import { Badge, Button, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const fullCode = `---
+import { Badge, Button, Header } from "ui-astro";
+---
+
+<Header
+  eyebrow="Analytics"
+  title="Ringkasan Performa"
+  subtitle="Pantau trafik, konversi, dan aktivitas pengguna dalam satu tampilan."
+  level={2}
+  size="md"
+>
+  <span slot="meta">Diperbarui 5 menit lalu</span>
+  <Fragment slot="actions">
+    <Badge tone="accent">Live</Badge>
+    <Button size="sm" variant="secondary">Ekspor CSV</Button>
+  </Fragment>
+</Header>`;
+
+const sizesCode = `<Header title="Ukuran Kecil (sm)" size="sm" level={3} bordered={false} />
+<Header title="Ukuran Sedang (md)" size="md" level={2} bordered={false} />
+<Header title="Ukuran Besar (lg)" size="lg" level={1} bordered={false} />`;
+---
+
+<DocsLayout
+  title="Header"
+  description="Kepala halaman atau bagian (hasil pemisahan dari SectionHeader). Menangani eyebrow, slot meta, level heading semantik h1–h3, subjudul, border bawah opsional, dan slot actions."
+  activeSlug="header"
+>
+  <Header
+    eyebrow="Layout & Shell"
+    title="Tipografi Judul & Aksi"
+    subtitle="Dapat digunakan baik sebagai judul utama halaman (level={1}) maupun kepala blok bagian (level={2} atau level={3})."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">h1 / h2 / h3</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Komposisi Lengkap"
+    description="Kombinasikan meta, eyebrow, title, subtitle, dan beberapa tombol/badge di dalam slot actions."
+    lang="astro"
+    code={fullCode}
+  >
+    <Surface class="p-5">
+      <Header
+        eyebrow="Analytics"
+        title="Ringkasan Performa"
+        subtitle="Pantau trafik, konversi, dan aktivitas pengguna dalam satu tampilan."
+        level={2}
+        size="md"
+      >
+        <span slot="meta">Diperbarui 5 menit lalu</span>
+        <Fragment slot="actions">
+          <Badge tone="accent">Live</Badge>
+          <Button size="sm" variant="secondary">Ekspor CSV</Button>
+        </Fragment>
+      </Header>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Skala Ukuran, Level & Tanpa Border"
+    description="Pilih size (sm, md, lg) secara terpisah dari level heading HTML (1, 2, 3) sesuai hierarki aksesibilitas halaman."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="space-y-4 p-5">
+      <Header title="Ukuran Kecil (sm)" size="sm" level={3} bordered={false} />
+      <Header title="Ukuran Sedang (md)" size="md" level={2} bordered={false} />
+      <Header title="Ukuran Besar (lg)" size="lg" level={1} bordered={false} />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "meta", type: "slot", description: "Informasi kecil di paling atas seperti breadcrumb atau waktu pembaruan." },
+        { name: "actions", type: "slot", description: "Badge, tombol, atau tautan di sisi kanan header." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "title", type: "string", description: "Teks judul utama." },
+        { name: "subtitle", type: "string", description: "Deskripsi singkat di bawah judul." },
+        { name: "eyebrow", type: "string", description: "Label kategori kecil huruf kapital berwarna aksen." },
+        { name: "level", type: "1 | 2 | 3", defaultValue: "2", description: "Level tag HTML heading (<h1>, <h2>, atau <h3>)." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran visual judul dan subjudul." },
+        { name: "bordered", type: "boolean", defaultValue: "true", description: "Menampilkan garis bawah pemisah." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <header>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

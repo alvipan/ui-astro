@@ -1,0 +1,85 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  value?: string;
+  label?: string;
+  description?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  size?: "sm" | "md";
+  labelPosition?: "left" | "right";
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  value = "on",
+  label,
+  description,
+  checked = false,
+  disabled = false,
+  size = "md",
+  labelPosition = "right",
+  class: className = "",
+} = Astro.props;
+
+const switchId = id ?? `ui-switch-${Math.random().toString(36).slice(2, 8)}`;
+
+const trackSize =
+  size === "sm"
+    ? "h-[18px] w-8 peer-checked:[&_[data-switch-thumb]]:translate-x-4"
+    : "h-[22px] w-10 peer-checked:[&_[data-switch-thumb]]:translate-x-[21px]";
+
+const thumbSize =
+  size === "sm"
+    ? "h-3.5 w-3.5 translate-x-0.5"
+    : "h-4 w-4 translate-x-[3px]";
+---
+
+<label
+  for={switchId}
+  class:list={[
+    "inline-flex items-start gap-3 select-none",
+    disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
+    labelPosition === "left" && "w-full justify-between flex-row-reverse",
+    className,
+  ]}
+>
+  <span class="relative mt-0.5 inline-flex shrink-0 items-center">
+    <input
+      id={switchId}
+      type="checkbox"
+      role="switch"
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      class="peer sr-only"
+    />
+    <span
+      class:list={[
+        "inline-flex items-center rounded-full bg-border transition-colors duration-150",
+        "peer-checked:bg-accent",
+        "peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg",
+        trackSize,
+      ]}
+    >
+      <span
+        data-switch-thumb
+        class:list={[
+          "rounded-full bg-surface shadow-xs transition-transform duration-150",
+          thumbSize,
+        ]}
+      />
+    </span>
+  </span>
+
+  {(label || description) && (
+    <span class="space-y-0.5">
+      {label && <span class="block text-sm font-medium text-ink leading-snug">{label}</span>}
+      {description && <span class="block text-xs text-muted leading-relaxed">{description}</span>}
+    </span>
+  )}
+</label>

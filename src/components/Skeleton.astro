@@ -1,0 +1,56 @@
+---
+interface Props {
+  variant?: "text" | "rect" | "circle" | "lines";
+  lines?: number;
+  width?: string;
+  height?: string;
+  animate?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "text",
+  lines = 3,
+  width,
+  height,
+  animate = true,
+  class: className = "",
+} = Astro.props;
+
+const styleParts = [
+  width && `width: ${width}`,
+  height && `height: ${height}`,
+].filter(Boolean);
+const inlineStyle = styleParts.length > 0 ? styleParts.join("; ") : undefined;
+
+const baseBlock = [
+  "bg-border/75 dark:bg-border/90",
+  animate && "animate-pulse",
+];
+---
+
+{variant === "lines" ? (
+  <div class:list={["space-y-2.5", className]} aria-hidden="true">
+    {Array.from({ length: Math.max(1, lines) }).map((_, i, arr) => (
+      <div
+        class:list={[
+          baseBlock,
+          "h-3.5 rounded-md",
+          i === arr.length - 1 && arr.length > 1 ? "w-2/3" : "w-full",
+        ]}
+      />
+    ))}
+  </div>
+) : (
+  <div
+    aria-hidden="true"
+    style={inlineStyle}
+    class:list={[
+      baseBlock,
+      variant === "circle" && "h-10 w-10 rounded-full",
+      variant === "rect" && "h-24 w-full rounded-xl",
+      variant === "text" && "h-4 w-full rounded-md",
+      className,
+    ]}
+  />
+)}

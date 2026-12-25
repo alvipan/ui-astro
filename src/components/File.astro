@@ -1,0 +1,122 @@
+---
+interface Props {
+  name: string;
+  meta?: string;
+  type?: "file" | "folder" | "code" | "image" | "doc" | "archive";
+  href?: string;
+  download?: boolean | string;
+  class?: string;
+}
+
+const {
+  name,
+  meta,
+  type = "file",
+  href,
+  download,
+  class: className = "",
+} = Astro.props;
+
+const hasCustomIcon = Astro.slots.has("icon");
+const hasActions = Astro.slots.has("actions");
+const isFolder = type === "folder";
+---
+
+<div
+  class:list={[
+    "flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3.5 py-2.5 transition-colors hover:border-accent/40",
+    className,
+  ]}
+>
+  <div class="flex items-center gap-3 min-w-0">
+    <span
+      class:list={[
+        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border",
+        isFolder ? "bg-accent/10 text-accent" : "bg-bg text-muted",
+      ]}
+      aria-hidden="true"
+    >
+      {hasCustomIcon ? (
+        <slot name="icon" />
+      ) : type === "folder" ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+        </svg>
+      ) : type === "code" ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+          <path d="M10 12.5 8 15l2 2.5" />
+          <path d="m14 12.5 2 2.5-2 2.5" />
+        </svg>
+      ) : type === "image" ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+          <circle cx="10" cy="12" r="2" />
+          <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" />
+        </svg>
+      ) : type === "doc" ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+          <path d="M10 9H8" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+        </svg>
+      ) : type === "archive" ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+          <path d="M8 12v-1" />
+          <path d="M8 18v-2" />
+          <path d="M8 7V6" />
+          <circle cx="8" cy="20" r="2" />
+        </svg>
+      ) : (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+        </svg>
+      )}
+    </span>
+
+    <div class="min-w-0">
+      {href ? (
+        <a
+          href={href}
+          download={download}
+          class="block truncate text-sm font-medium text-ink hover:text-accent transition-colors"
+        >
+          {name}
+        </a>
+      ) : (
+        <p class="truncate text-sm font-medium text-ink">{name}</p>
+      )}
+      {meta && (
+        <p class="truncate text-xs text-muted">{meta}</p>
+      )}
+    </div>
+  </div>
+
+  {(hasActions || (href && download)) && (
+    <div class="flex items-center gap-1.5 shrink-0">
+      {hasActions ? (
+        <slot name="actions" />
+      ) : (
+        <a
+          href={href}
+          download={download}
+          aria-label={`Unduh ${name}`}
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-bg text-muted hover:border-accent/50 hover:text-ink transition-colors"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15V3" />
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+          </svg>
+        </a>
+      )}
+    </div>
+  )}
+</div>

@@ -1,0 +1,109 @@
+﻿---
+import { Badge, Button, Empty, Header } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Button, Empty } from "ui-astro";
+---
+
+<Empty
+  title="Belum ada proyek"
+  description="Buat proyek pertama Anda untuk mulai mengatur tugas dan berkolaborasi bersama tim."
+>
+  <svg slot="icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+  </svg>
+  <Fragment slot="actions">
+    <Button variant="primary">Buat Proyek</Button>
+    <Button variant="secondary">Pelajari Lebih Lanjut</Button>
+  </Fragment>
+</Empty>`;
+
+const compactCode = `<Empty
+  compact
+  title="Tidak ada hasil"
+  description="Coba ubah kata kunci pencarian atau hapus filter yang sedang aktif."
+>
+  <Button slot="actions" size="sm" variant="outline">
+    Reset Filter
+  </Button>
+</Empty>`;
+---
+
+<DocsLayout
+  title="Empty"
+  description="Tampilan keadaan kosong (sebelumnya EmptyState) untuk daftar, tabel, folder, atau hasil pencarian yang belum memiliki data."
+  activeSlug="empty"
+>
+  <Header
+    eyebrow="Actions & Feedback"
+    title="Keadaan Kosong yang Informatif"
+    subtitle="Memberikan penjelasan jelas dan tindakan lanjutan agar pengguna tidak menemui layar kosong tanpa arah."
+  >
+    <Fragment slot="actions">
+      <Badge tone="subtle">Dashed Surface</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Standar dengan Ikon & Actions"
+    description="Ideal untuk halaman utama daftar proyek, dasbor kosong, atau modul yang belum dikonfigurasi."
+    lang="astro"
+    code={basicCode}
+  >
+    <Empty
+      title="Belum ada proyek"
+      description="Buat proyek pertama Anda untuk mulai mengatur tugas dan berkolaborasi bersama tim."
+    >
+      <svg slot="icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+      </svg>
+      <Fragment slot="actions">
+        <Button variant="primary">Buat Proyek</Button>
+        <Button variant="secondary">Pelajari Lebih Lanjut</Button>
+      </Fragment>
+    </Empty>
+  </DocSection>
+
+  <DocSection
+    title="Mode Ringkas (compact)"
+    description="Gunakan prop compact untuk ruang yang lebih sempit seperti hasil pencarian di dalam panel atau kartu kecil."
+    lang="astro"
+    code={compactCode}
+  >
+    <Empty
+      compact
+      title="Tidak ada hasil"
+      description="Coba ubah kata kunci pencarian atau hapus filter yang sedang aktif."
+    >
+      <Button slot="actions" size="sm" variant="outline">
+        Reset Filter
+      </Button>
+    </Empty>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "icon", type: "slot", description: "Ikon atau ilustrasi kecil di bagian atas." },
+        { name: "default", type: "slot", description: "Konten tambahan opsional di antara deskripsi dan tombol aksi." },
+        { name: "actions", type: "slot", description: "Tombol tindakan utama/sekunder yang diratakan ke tengah." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "title", type: "string", description: "Judul utama keadaan kosong." },
+        { name: "description", type: "string", description: "Penjelasan singkat mengenai mengapa area ini kosong." },
+        { name: "compact", type: "boolean", defaultValue: "false", description: "Mengurangi padding vertikal dan ukuran judul untuk panel sempit." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada kontainer luar." },
+      ]}
+    />
+  </section>
+</DocsLayout>

@@ -1,0 +1,176 @@
+﻿---
+import { Badge, Nav, Header, Surface, type NavGroup } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const groupedNav: NavGroup[] = [
+  {
+    title: "Umum",
+    items: [
+      { label: "Ringkasan", href: "#ringkasan" },
+      { label: "Analitik", href: "#analitik", active: true, badge: "24" },
+      { label: "Notifikasi", href: "#notifikasi", badge: "6" },
+    ],
+  },
+  {
+    title: "Konfigurasi",
+    items: [
+      { label: "Profil & Akun", href: "#profil" },
+      { label: "Integrasi API", href: "#api" },
+    ],
+  },
+];
+
+const flatNav: NavGroup[] = [
+  {
+    items: [
+      { label: "Beranda", href: "#beranda", active: true },
+      { label: "Artikel", href: "#artikel" },
+      { label: "Tentang", href: "#tentang" },
+    ],
+  },
+];
+
+const groupedCode = `---
+import { Nav, type NavGroup } from "ui-astro";
+
+const groups: NavGroup[] = [
+  {
+    title: "Umum",
+    items: [
+      { label: "Ringkasan", href: "#ringkasan" },
+      { label: "Analitik", href: "#analitik", active: true, badge: "24" },
+      { label: "Notifikasi", href: "#notifikasi", badge: "6" },
+    ],
+  },
+  {
+    title: "Konfigurasi",
+    items: [
+      { label: "Profil & Akun", href: "#profil" },
+      { label: "Integrasi API", href: "#api" },
+    ],
+  },
+];
+---
+
+<Nav groups={groups} ariaLabel="Menu dashboard" />`;
+
+const flatCode = `const groups: NavGroup[] = [
+  {
+    items: [
+      { label: "Beranda", href: "/", active: true },
+      { label: "Artikel", href: "/articles" },
+      { label: "Tentang", href: "/about" },
+    ],
+  },
+];
+
+<Nav groups={groups} ariaLabel="Navigasi utama" />`;
+
+const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
+  <div slot="top" class="rounded-lg border border-border bg-bg px-3 py-2 text-xs text-muted">
+    Workspace: Personal
+  </div>
+  <div slot="bottom" class="border-t border-border pt-3 px-2.5 text-xs text-muted">
+    Butuh bantuan? <a href="#support" class="text-accent hover:underline">Hubungi kami</a>
+  </div>
+</Nav>`;
+---
+
+<DocsLayout
+  title="Nav"
+  description="Daftar tautan navigasi berkelompok dengan judul grup opsional, penanda halaman aktif, badge, dan slot atas/bawah."
+  activeSlug="nav"
+>
+  <Header
+    eyebrow="Layout & Shell"
+    title="Navigasi Berkelompok"
+    subtitle="Dirancang agar rapi di dalam Sidebar maupun di dalam Surface mandiri, lengkap dengan penanda aksesibilitas aria-current."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Accessible</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Beberapa Grup dengan Active & Badge"
+    description="Setiap grup dapat memiliki judul opsional. Item aktif diberi warna aksen serta atribut aria-current='page'."
+    lang="astro"
+    code={groupedCode}
+  >
+    <Surface class="max-w-xs p-3">
+      <Nav groups={groupedNav} ariaLabel="Menu dashboard" />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Tanpa Judul Grup"
+    description="Kosongkan properti title pada NavGroup untuk menampilkan daftar tautan datar yang ringkas."
+    lang="astro"
+    code={flatCode}
+  >
+    <Surface class="max-w-xs p-3">
+      <Nav groups={flatNav} ariaLabel="Navigasi utama" />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Menggunakan Slot Top & Bottom"
+    description="Sisipkan informasi workspace, kotak pencarian, atau tautan pendukung di atas dan di bawah daftar navigasi."
+    lang="astro"
+    code={slotsCode}
+  >
+    <Surface class="max-w-xs p-3">
+      <Nav groups={flatNav} ariaLabel="Menu samping">
+        <div
+          slot="top"
+          class="rounded-lg border border-border bg-bg px-3 py-2 text-xs text-muted"
+        >
+          Workspace: Personal
+        </div>
+        <div slot="bottom" class="border-t border-border pt-3 px-2.5 text-xs text-muted">
+          Butuh bantuan?{" "}
+          <a href="#support" class="text-accent hover:underline">
+            Hubungi kami
+          </a>
+        </div>
+      </Nav>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (NavGroup &amp; NavItem)</h2>
+    <PropsTable
+      rows={[
+        { name: "NavGroup.title", type: "string?", description: "Judul kecil huruf kapital di atas daftar item grup." },
+        { name: "NavGroup.items", type: "NavItem[]", description: "Array tautan yang ditampilkan di dalam grup." },
+        { name: "NavItem.label", type: "string", description: "Teks tautan (otomatis terpotong dengan truncate jika terlalu panjang)." },
+        { name: "NavItem.href", type: "string", description: "URL tujuan tautan." },
+        { name: "NavItem.badge", type: "string?", description: "Label pill ringkas di sisi kanan tautan (misalnya jumlah item atau status)." },
+        { name: "NavItem.active", type: "boolean?", description: "Menandai tautan aktif dengan gaya aksen dan aria-current='page'." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "top", type: "slot", description: "Konten tambahan yang dirender di atas seluruh grup navigasi." },
+        { name: "bottom", type: "slot", description: "Konten tambahan yang dirender di bawah seluruh grup navigasi." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "groups", type: "NavGroup[]", description: "Daftar grup dan item navigasi." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Navigasi"', description: "Nilai atribut aria-label pada elemen <nav>." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <nav>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

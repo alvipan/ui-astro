@@ -1,0 +1,37 @@
+---
+export interface PropRow {
+  name: string;
+  type: string;
+  defaultValue?: string;
+  description: string;
+}
+
+interface Props {
+  rows: PropRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto rounded-xl border border-border bg-surface">
+  <table class="w-full text-left text-sm">
+    <thead class="border-b border-border bg-bg/70 text-xs uppercase tracking-wider text-muted">
+      <tr>
+        <th class="px-4 py-2.5 font-semibold">Prop</th>
+        <th class="px-4 py-2.5 font-semibold">Type</th>
+        <th class="px-4 py-2.5 font-semibold">Default</th>
+        <th class="px-4 py-2.5 font-semibold">Deskripsi</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-border">
+      {rows.map((row) => (
+        <tr>
+          <td class="px-4 py-2.5 font-mono text-xs text-accent">{row.name}</td>
+          <td class="px-4 py-2.5 font-mono text-xs text-ink">{row.type}</td>
+          <td class="px-4 py-2.5 font-mono text-xs text-muted">{row.defaultValue ?? "—"}</td>
+          <td class="px-4 py-2.5 text-muted">{row.description}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,125 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  rows?: number;
+  maxlength?: number;
+  showCount?: boolean;
+  resize?: "none" | "vertical" | "both";
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  class?: string;
+  textareaClass?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  placeholder,
+  value = "",
+  rows = 4,
+  maxlength,
+  showCount = false,
+  resize = "vertical",
+  hint,
+  error,
+  required = false,
+  disabled = false,
+  readonly = false,
+  class: className = "",
+  textareaClass = "",
+} = Astro.props;
+
+const textareaId = id ?? `ui-textarea-${Math.random().toString(36).slice(2, 8)}`;
+const messageId = `${textareaId}-message`;
+const resizeClasses: Record<NonNullable<Props["resize"]>, string> = {
+  none: "resize-none",
+  vertical: "resize-y",
+  both: "resize",
+};
+const initialLength = value.length;
+const displayCount = showCount && typeof maxlength === "number";
+---
+
+<div class:list={["space-y-1.5", className]} data-ui-textarea>
+  {(label || displayCount) && (
+    <div class="flex items-center justify-between gap-2">
+      {label ? (
+        <label for={textareaId} class="block text-sm font-medium text-ink">
+          {label}
+          {required && <span class="ml-0.5 text-red-500" aria-hidden="true">*</span>}
+        </label>
+      ) : (
+        <span></span>
+      )}
+
+      {displayCount && (
+        <span data-textarea-count class="font-mono text-[11px] text-muted">
+          {initialLength}/{maxlength}
+        </span>
+      )}
+    </div>
+  )}
+
+  <textarea
+    id={textareaId}
+    name={name}
+    rows={rows}
+    maxlength={maxlength}
+    placeholder={placeholder}
+    required={required}
+    disabled={disabled}
+    readonly={readonly}
+    aria-invalid={error ? "true" : undefined}
+    aria-describedby={error || hint ? messageId : undefined}
+    data-textarea-input={displayCount ? "true" : undefined}
+    data-textarea-max={displayCount ? String(maxlength) : undefined}
+    class:list={[
+      "w-full rounded-lg border bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted leading-relaxed transition-colors",
+      "focus:outline-none focus:ring-2",
+      "disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-bg",
+      resizeClasses[resize],
+      error
+        ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/20"
+        : "border-border focus:border-accent focus:ring-accent/20",
+      textareaClass,
+    ]}
+  >{value}</textarea>
+
+  {error ? (
+    <p id={messageId} class="text-xs text-red-600 dark:text-red-400">
+      {error}
+    </p>
+  ) : hint ? (
+    <p id={messageId} class="text-xs text-muted">
+      {hint}
+    </p>
+  ) : null}
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiTextareaCountBound) return;
+    window.__uiTextareaCountBound = true;
+
+    document.addEventListener("input", (e) => {
+      const input = e.target;
+      if (!(input instanceof HTMLTextAreaElement) || !input.hasAttribute("data-textarea-input")) {
+        return;
+      }
+      const root = input.closest("[data-ui-textarea]");
+      const counter = root?.querySelector("[data-textarea-count]");
+      const max = input.getAttribute("data-textarea-max");
+      if (counter && max) {
+        counter.textContent = `${input.value.length}/${max}`;
+      }
+    });
+  })();
+</script>

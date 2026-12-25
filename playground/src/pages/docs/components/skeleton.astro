@@ -1,0 +1,115 @@
+﻿---
+import { Badge, Header, Skeleton, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const variantsCode = `---
+import { Skeleton } from "ui-astro";
+---
+
+<Skeleton variant="text" />
+<Skeleton variant="lines" lines={3} />
+<Skeleton variant="circle" />
+<Skeleton variant="rect" height="80px" />`;
+
+const cardCode = `<Surface class="space-y-4">
+  <div class="flex items-center gap-3">
+    <Skeleton variant="circle" class="h-11 w-11 shrink-0" />
+    <div class="flex-1 space-y-2">
+      <Skeleton variant="text" width="45%" />
+      <Skeleton variant="text" width="70%" class="h-3" />
+    </div>
+  </div>
+  <Skeleton variant="rect" height="120px" />
+  <Skeleton variant="lines" lines={3} />
+</Surface>`;
+
+const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
+---
+
+<DocsLayout
+  title="Skeleton"
+  description="Placeholder pemuatan (loading state) dengan animasi pulse lembut untuk teks, multi-baris, lingkaran avatar, maupun kartu konten."
+  activeSlug="skeleton"
+>
+  <Header
+    eyebrow="Actions & Feedback"
+    title="Placeholder Loading"
+    subtitle="Selalu diberi aria-hidden='true' agar screen reader melewati elemen dekoratif saat konten dimuat."
+  >
+    <Fragment slot="actions">
+      <Badge tone="subtle">4 Variants</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Varian Dasar"
+    description="Tersedia text, lines (baris terakhir otomatis 2/3 lebar), circle, dan rect."
+    lang="astro"
+    code={variantsCode}
+  >
+    <Surface class="space-y-5">
+      <div class="space-y-2">
+        <p class="text-xs font-medium text-muted">text</p>
+        <Skeleton variant="text" />
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-medium text-muted">lines (3 baris)</p>
+        <Skeleton variant="lines" lines={3} />
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-medium text-muted">circle</p>
+        <Skeleton variant="circle" />
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-medium text-muted">rect (height='80px')</p>
+        <Skeleton variant="rect" height="80px" />
+      </div>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Komposisi Kartu Loading"
+    description="Rakit beberapa Skeleton untuk menyerupai struktur kartu artikel atau profil sebelum data selesai dimuat."
+    lang="astro"
+    code={cardCode}
+  >
+    <Surface class="max-w-md space-y-4">
+      <div class="flex items-center gap-3">
+        <Skeleton variant="circle" class="h-11 w-11 shrink-0" />
+        <div class="flex-1 space-y-2">
+          <Skeleton variant="text" width="45%" />
+          <Skeleton variant="text" width="70%" class="h-3" />
+        </div>
+      </div>
+      <Skeleton variant="rect" height="120px" />
+      <Skeleton variant="lines" lines={3} />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Tanpa Animasi (animate={false})"
+    description="Berguna untuk mockup statis atau preferensi tampilan minim gerak."
+    lang="astro"
+    code={staticCode}
+  >
+    <Surface>
+      <Skeleton variant="lines" lines={2} animate={false} />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "variant", type: '"text" | "rect" | "circle" | "lines"', defaultValue: '"text"', description: "Bentuk placeholder yang ditampilkan." },
+        { name: "lines", type: "number", defaultValue: "3", description: "Jumlah baris saat variant='lines'." },
+        { name: "width", type: "string", description: "Lebar CSS inline opsional (misalnya '45%' atau '160px')." },
+        { name: "height", type: "string", description: "Tinggi CSS inline opsional (misalnya '80px')." },
+        { name: "animate", type: "boolean", defaultValue: "true", description: "Mengaktifkan animasi Tailwind animate-pulse." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

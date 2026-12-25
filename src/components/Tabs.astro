@@ -1,0 +1,177 @@
+---
+import type { TabItem } from "../index";
+
+interface Props {
+  items: TabItem[];
+  defaultTab?: string;
+  variant?: "underline" | "pill";
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  items,
+  defaultTab,
+  variant = "underline",
+  ariaLabel = "Tab navigasi",
+  class: className = "",
+} = Astro.props;
+
+const firstEnabled = items.find((item) => !item.disabled)?.id ?? items[0]?.id;
+const activeId =
+  defaultTab && items.some((item) => item.id === defaultTab && !item.disabled)
+    ? defaultTab
+    : firstEnabled;
+
+const groupId = `ui-tabs-${Math.random().toString(36).slice(2, 8)}`;
+
+const renderedPanels = await Promise.all(
+  items.map(async (item) => ({
+    id: item.id,
+    html: Astro.slots.has(item.id) ? await Astro.slots.render(item.id) : "",
+  }))
+);
+---
+
+<div
+  id={groupId}
+  data-ui-tabs
+  data-variant={variant}
+  class:list={["space-y-4", className]}
+>
+  <div
+    role="tablist"
+    aria-label={ariaLabel}
+    class:list={[
+      variant === "underline"
+        ? "flex items-center gap-1 overflow-x-auto border-b border-border"
+        : "inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-surface p-1",
+    ]}
+  >
+    {items.map((item) => {
+      const isActive = item.id === activeId;
+      return (
+        <button
+          id={`${groupId}-tab-${item.id}`}
+          type="button"
+          role="tab"
+          data-ui-tab={item.id}
+          aria-selected={isActive ? "true" : "false"}
+          aria-controls={`${groupId}-panel-${item.id}`}
+          tabindex={isActive ? 0 : -1}
+          disabled={item.disabled}
+          class:list={[
+            "inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors cursor-pointer",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+            "disabled:opacity-45 disabled:cursor-not-allowed",
+            variant === "underline"
+              ? [
+                  "border-b-2 px-3.5 py-2.5 -mb-px",
+                  isActive
+                    ? "border-accent text-accent"
+                    : "border-transparent text-muted hover:text-ink hover:border-border",
+                ]
+              : [
+                  "rounded-lg px-3 py-1.5",
+                  isActive
+                    ? "bg-accent/15 text-accent"
+                    : "text-muted hover:text-ink hover:bg-bg",
+                ],
+          ]}
+        >
+          <span>{item.label}</span>
+          {item.badge && (
+            <span class="rounded-full border border-border bg-bg px-1.5 py-0.5 text-[10px] font-medium text-muted">
+              {item.badge}
+            </span>
+          )}
+        </button>
+      );
+    })}
+  </div>
+
+  <div>
+    {renderedPanels.map((panel) => {
+      const isActive = panel.id === activeId;
+      return (
+        <div
+          id={`${groupId}-panel-${panel.id}`}
+          role="tabpanel"
+          data-ui-panel={panel.id}
+          aria-labelledby={`${groupId}-tab-${panel.id}`}
+          hidden={!isActive}
+          set:html={panel.html}
+        />
+      );
+    })}
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__uiTabsBound) return;
+    window.__uiTabsBound = true;
+
+    const activateTab = (root, tabId, focusTab = false) => {
+      const variant = root.getAttribute("data-variant") || "underline";
+      const tabs = [...root.querySelectorAll("[data-ui-tab]")];
+      const panels = [...root.querySelectorAll("[data-ui-panel]")];
+
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-ui-tab") === tabId;
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+
+        if (variant === "underline") {
+          tab.classList.toggle("border-accent", active);
+          tab.classList.toggle("text-accent", active);
+          tab.classList.toggle("border-transparent", !active);
+          tab.classList.toggle("text-muted", !active);
+        } else {
+          tab.classList.toggle("bg-accent/15", active);
+          tab.classList.toggle("text-accent", active);
+          tab.classList.toggle("text-muted", !active);
+          tab.classList.toggle("hover:text-ink", !active);
+          tab.classList.toggle("hover:bg-bg", !active);
+        }
+
+        if (active && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.getAttribute("data-ui-panel") === tabId;
+        panel.hidden = !active;
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-ui-tabs] [data-ui-tab]");
+      if (!tab || tab.disabled) return;
+      const root = tab.closest("[data-ui-tabs]");
+      const tabId = tab.getAttribute("data-ui-tab");
+      if (root && tabId) activateTab(root, tabId);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const current = e.target.closest("[data-ui-tabs] [data-ui-tab]");
+      if (!current) return;
+      const root = current.closest("[data-ui-tabs]");
+      if (!root) return;
+
+      const enabledTabs = [...root.querySelectorAll("[data-ui-tab]:not([disabled])")];
+      const idx = enabledTabs.indexOf(current);
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % enabledTabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + enabledTabs.length) % enabledTabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = enabledTabs.length - 1;
+      else return;
+
+      e.preventDefault();
+      const nextId = enabledTabs[nextIdx]?.getAttribute("data-ui-tab");
+      if (nextId) activateTab(root, nextId, true);
+    });
+  })();
+</script>

@@ -1,0 +1,249 @@
+---
+import "ui-astro/styles/tokens.css";
+import "../styles/theme.css";
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import {
+  Badge,
+  Breadcrumb,
+  Header,
+  Icon,
+  Nav,
+  Navbar,
+  PageNav,
+  Shell,
+  Surface,
+  Sidebar,
+  Toc,
+  type BreadcrumbItem,
+  type PageNavLink,
+} from "ui-astro";
+import { buildDocsNavGroups, DOCS_META } from "../lib/docs-nav";
+
+interface Props {
+  title: string;
+  description?: string;
+  activeSlug?: string;
+}
+
+const { title, description, activeSlug } = Astro.props;
+const navGroups = buildDocsNavGroups(activeSlug);
+
+const currentIdx = activeSlug
+  ? DOCS_META.findIndex((item) => item.slug === activeSlug)
+  : -1;
+const currentDoc = currentIdx >= 0 ? DOCS_META[currentIdx] : undefined;
+
+const breadcrumbItems: BreadcrumbItem[] = currentDoc
+  ? [
+      { label: "Docs", href: "/" },
+      { label: currentDoc.group },
+      { label: currentDoc.name, current: true },
+    ]
+  : [
+      { label: "Docs", href: "/" },
+      { label: title, current: true },
+    ];
+
+const prevDoc: PageNavLink | undefined =
+  currentIdx > 0
+    ? {
+        label: DOCS_META[currentIdx - 1].name,
+        href: DOCS_META[currentIdx - 1].href,
+        description: DOCS_META[currentIdx - 1].summary,
+      }
+    : undefined;
+
+const nextDoc: PageNavLink | undefined =
+  currentIdx >= 0 && currentIdx < DOCS_META.length - 1
+    ? {
+        label: DOCS_META[currentIdx + 1].name,
+        href: DOCS_META[currentIdx + 1].href,
+        description: DOCS_META[currentIdx + 1].summary,
+      }
+    : undefined;
+---
+
+<!doctype html>
+<html lang="id" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Ui-astro</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ui-astro-theme");
+          const dark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="ui-body antialiased selection:bg-accent/25 selection:text-accent">
+    <Shell
+      maxWidthClass="max-w-none"
+      bodyMaxWidthClass="max-w-[86rem]"
+      class="min-h-screen"
+    >
+      <!-- Mobile-only top bar -->
+      <Navbar
+        slot="navbar"
+        brandName="ui-astro"
+        brandHref="/"
+        showCollapseButton={false}
+        class="md:hidden"
+      >
+        <Badge slot="end" tone="accent">docs</Badge>
+      </Navbar>
+
+      <!-- Left Sidebar hugging content -->
+      <Sidebar
+        slot="sidebar"
+        class="md:top-0 md:h-screen md:w-64 lg:w-68 bg-surface/90 md:bg-bg md:border-r border-border"
+      >
+        <div slot="header" class="space-y-4">
+          <div class="hidden md:flex items-center justify-between px-1 pt-1">
+            <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-ink text-lg">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-accent/15 text-accent text-xs font-bold">
+                Ui
+              </span>
+              <span>Ui-astro</span>
+            </a>
+            <Badge tone="subtle">v0.1</Badge>
+          </div>
+
+          <!-- Quick Search (Ctrl K) -->
+          <div class="relative">
+            <input
+              id="docs-search"
+              type="search"
+              placeholder="Search"
+              aria-label="Cari komponen"
+              class="w-full rounded-lg border border-border bg-surface/80 px-3 py-1.5 pr-14 text-sm text-ink placeholder:text-muted focus:border-accent/60 focus:outline-none"
+            />
+            <kbd class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              Ctrl K
+            </kbd>
+            <div
+              id="docs-search-results"
+              class="hidden absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-xl"
+            ></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <Nav groups={navGroups} ariaLabel="Dokumentasi komponen" />
+        </div>
+
+        <div slot="footer">
+          <Surface class="flex items-center justify-between gap-2 !p-2 rounded-lg">
+            <span class="text-sm text-muted">ui-astro docs</span>
+            <button
+              type="button"
+              data-theme-toggle
+              aria-label="Ganti tema gelap atau terang"
+              class="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1 text-[11px] font-medium text-muted hover:border-accent/50 hover:text-ink transition-colors cursor-pointer"
+            >
+              <span class="inline-flex items-center gap-1 dark:hidden">
+                <Icon icon={Moon} size="xs" />
+                Dark
+              </span>
+              <span class="hidden items-center gap-1 dark:inline-flex">
+                <Icon icon={Sun} size="xs" />
+                Light
+              </span>
+            </button>
+          </Surface>
+        </div>
+      </Sidebar>
+
+      <!-- Center Content + Right Toc -->
+      <div class="flex w-full gap-8 lg:gap-10">
+        <article class="min-w-0 flex-1 space-y-8 pb-16">
+          <Header
+            title={title}
+            subtitle={description}
+            level={1}
+            size="lg"
+          >
+            <Breadcrumb slot="meta" items={breadcrumbItems} class="text-xs" />
+          </Header>
+
+          <div data-docs-content class="space-y-10">
+            <slot />
+          </div>
+
+          {(prevDoc || nextDoc) && (
+            <div class="border-t border-border pt-6">
+              <PageNav prev={prevDoc} next={nextDoc} />
+            </div>
+          )}
+        </article>
+
+        <!-- Right Rail: reusable Toc component -->
+        <aside class="hidden xl:block w-52 shrink-0">
+          <div class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pr-1">
+            <Toc containerSelector="[data-docs-content]" />
+          </div>
+        </aside>
+      </div>
+
+      <Fragment slot="footer">
+        <span>ui-astro · Astro 5 + Tailwind CSS v4</span>
+        <span>Light &amp; Dark</span>
+      </Fragment>
+    </Shell>
+
+    <script is:inline define:vars={{ docsItems: DOCS_META }}>
+      (() => {
+        const input = document.getElementById("docs-search");
+        const results = document.getElementById("docs-search-results");
+        if (!input || !results) return;
+
+        const render = (q) => {
+          const query = q.trim().toLowerCase();
+          if (!query) {
+            results.classList.add("hidden");
+            results.innerHTML = "";
+            return;
+          }
+          const matches = docsItems.filter(
+            (item) =>
+              item.name.toLowerCase().includes(query) ||
+              item.summary.toLowerCase().includes(query)
+          );
+          results.innerHTML = matches.length
+            ? matches
+                .map(
+                  (m) =>
+                    `<a href="${m.href}" class="block rounded-lg px-3 py-2 hover:bg-bg">
+                      <div class="text-sm font-medium text-ink">${m.name}</div>
+                      <div class="text-xs text-muted line-clamp-1">${m.summary}</div>
+                    </a>`
+                )
+                .join("")
+            : `<div class="px-3 py-2 text-xs text-muted">Tidak ditemukan</div>`;
+          results.classList.remove("hidden");
+        };
+
+        input.addEventListener("input", (e) => render(e.target.value));
+        document.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            input.focus();
+          } else if (e.key === "Escape") {
+            results.classList.add("hidden");
+            input.blur();
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (!results.contains(e.target) && e.target !== input) {
+            results.classList.add("hidden");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

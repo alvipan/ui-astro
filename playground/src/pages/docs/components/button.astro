@@ -1,0 +1,175 @@
+﻿---
+import { Badge, Button, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const variantsCode = `---
+import { Button } from "ui-astro";
+---
+
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="danger">Danger</Button>`;
+
+const sizesCode = `<Button size="sm">Kecil</Button>
+<Button size="md">Sedang</Button>
+<Button size="lg">Besar</Button>`;
+
+const iconsCode = `<Button variant="primary">
+  <svg slot="icon-start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+  </svg>
+  Tambah Item
+</Button>
+
+<Button variant="secondary">
+  Lanjutkan
+  <svg slot="icon-end" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+  </svg>
+</Button>`;
+
+const linkCode = `<Button href="/docs/get-started" variant="primary">
+  Mulai Sekarang
+</Button>
+<Button href="https://astro.build" target="_blank" variant="outline">
+  Dokumentasi Astro
+</Button>`;
+
+const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
+<Button href="#disabled" variant="secondary" disabled>Disabled Link</Button>
+<Button variant="primary" fullWidth>Lebar Penuh (fullWidth)</Button>`;
+---
+
+<DocsLayout
+  title="Button"
+  description="Tombol dan tautan aksi polimorfik dengan lima varian visual, tiga ukuran, slot ikon awal/akhir, serta status nonaktif yang aksesibel."
+  activeSlug="button"
+>
+  <Header
+    eyebrow="Actions & Feedback"
+    title="Aksi & Tautan"
+    subtitle="Otomatis dirender sebagai <a> saat prop href diberikan, atau <button> untuk aksi interaktif dan formulir."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Polymorphic</Badge>
+      <Badge tone="subtle">5 Variants</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Varian Gaya"
+    description="Pilih varian sesuai tingkat prioritas aksi. Varian primary memakai pasangan warna bg-accent dan text-bg agar kontras tetap terjaga pada tema Light maupun Dark."
+    lang="astro"
+    code={variantsCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Ukuran (size)"
+    description="Tersedia ukuran sm, md (default), dan lg untuk menyesuaikan kepadatan antarmuka."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Button size="sm">Kecil</Button>
+      <Button size="md">Sedang</Button>
+      <Button size="lg">Besar</Button>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Dengan Slot Ikon"
+    description="Tambahkan ikon SVG atau indikator di depan (icon-start) maupun di belakang label (icon-end)."
+    lang="astro"
+    code={iconsCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Button variant="primary">
+        <svg slot="icon-start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        Tambah Item
+      </Button>
+
+      <Button variant="secondary">
+        Lanjutkan
+        <svg slot="icon-end" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </Button>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Sebagai Tautan (href)"
+    description="Bila target='_blank' digunakan tanpa prop rel, atribut rel='noopener noreferrer' ditambahkan secara otomatis."
+    lang="astro"
+    code={linkCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-3">
+      <Button href="/docs/get-started" variant="primary">
+        Mulai Sekarang
+      </Button>
+      <Button href="https://astro.build" target="_blank" variant="outline">
+        Dokumentasi Astro
+      </Button>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Disabled & Lebar Penuh"
+    description="Pada tautan nonaktif, href dihapus dan atribut aria-disabled='true' serta tabindex='-1' diterapkan agar tidak bisa difokus atau diklik."
+    lang="astro"
+    code={statesCode}
+  >
+    <Surface class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary" disabled>Disabled Button</Button>
+        <Button href="#disabled" variant="secondary" disabled>Disabled Link</Button>
+      </div>
+      <Button variant="primary" fullWidth>Lebar Penuh (fullWidth)</Button>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Teks label utama tombol atau tautan." },
+        { name: "icon-start", type: "slot", description: "Ikon atau elemen kecil sebelum label." },
+        { name: "icon-end", type: "slot", description: "Ikon atau elemen kecil setelah label." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "variant", type: '"primary" | "secondary" | "outline" | "ghost" | "danger"', defaultValue: '"primary"', description: "Gaya visual tombol." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran tinggi, padding, dan font." },
+        { name: "type", type: '"button" | "submit" | "reset"', defaultValue: '"button"', description: "Tipe tombol HTML saat dirender sebagai <button>." },
+        { name: "href", type: "string", description: "Jika diisi, komponen dirender sebagai elemen <a>." },
+        { name: "target", type: "string", description: "Atribut target untuk elemen <a>." },
+        { name: "rel", type: "string", description: "Atribut rel untuk elemen <a> (otomatis 'noopener noreferrer' jika target='_blank')." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan interaksi tombol atau tautan." },
+        { name: "fullWidth", type: "boolean", defaultValue: "false", description: "Membuat lebar tombol mengisi 100% kontainer induk." },
+        { name: "id", type: "string", description: "Atribut id opsional." },
+        { name: "ariaLabel", type: "string", description: "Label aksesibilitas (aria-label), berguna untuk tombol berisi ikon saja." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "data-*", type: "string | boolean", description: "Atribut data kustom (misalnya data-dialog-open atau data-dialog-close) diteruskan langsung ke elemen." },
+      ]}
+    />
+  </section>
+</DocsLayout>

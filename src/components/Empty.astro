@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  compact = false,
+  class: className = "",
+} = Astro.props;
+
+const hasIcon = Astro.slots.has("icon");
+const hasDefault = Astro.slots.has("default");
+const hasActions = Astro.slots.has("actions");
+---
+
+<div
+  class:list={[
+    "flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface/50 text-center",
+    compact ? "px-5 py-7 gap-2.5" : "px-6 py-12 gap-3",
+    className,
+  ]}
+>
+  {hasIcon && (
+    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-bg text-muted">
+      <slot name="icon" />
+    </div>
+  )}
+
+  <div class="space-y-1 max-w-md">
+    <h3 class:list={["font-semibold text-ink", compact ? "text-sm" : "text-base"]}>
+      {title}
+    </h3>
+    {description && (
+      <p class="text-sm text-muted leading-relaxed">
+        {description}
+      </p>
+    )}
+  </div>
+
+  {hasDefault && (
+    <div class="text-sm text-muted max-w-md">
+      <slot />
+    </div>
+  )}
+
+  {hasActions && (
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+      <slot name="actions" />
+    </div>
+  )}
+</div>

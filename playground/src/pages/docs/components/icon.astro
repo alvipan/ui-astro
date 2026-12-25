@@ -1,0 +1,200 @@
+---
+import Bell from "@lucide/astro/icons/bell";
+import CircleCheck from "@lucide/astro/icons/circle-check";
+import Folder from "@lucide/astro/icons/folder";
+import Globe from "@lucide/astro/icons/globe";
+import House from "@lucide/astro/icons/house";
+import Mail from "@lucide/astro/icons/mail";
+import Moon from "@lucide/astro/icons/moon";
+import Plus from "@lucide/astro/icons/plus";
+import Search from "@lucide/astro/icons/search";
+import Settings from "@lucide/astro/icons/settings";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import Trash from "@lucide/astro/icons/trash";
+import { Badge, Button, Icon, Input, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const gallery = [
+  { name: "House", icon: House },
+  { name: "Search", icon: Search },
+  { name: "Settings", icon: Settings },
+  { name: "Bell", icon: Bell },
+  { name: "Folder", icon: Folder },
+  { name: "Mail", icon: Mail },
+  { name: "Plus", icon: Plus },
+  { name: "Trash", icon: Trash },
+  { name: "Globe", icon: Globe },
+  { name: "Moon", icon: Moon },
+  { name: "CircleCheck", icon: CircleCheck },
+  { name: "Sparkles", icon: Sparkles },
+];
+
+const usageCode = `---
+import Search from "@lucide/astro/icons/search";
+import Settings from "@lucide/astro/icons/settings";
+import { Icon } from "ui-astro";
+---
+
+<Icon icon={Search} size="sm" />
+<Icon icon={Settings} size="md" class="text-accent" />
+<Icon icon={Search} size={28} strokeWidth={1.5} ariaLabel="Cari data" />`;
+
+const sizesCode = `<Icon icon={Sparkles} size="xs" /> <!-- 14px -->
+<Icon icon={Sparkles} size="sm" /> <!-- 16px -->
+<Icon icon={Sparkles} size="md" /> <!-- 18px -->
+<Icon icon={Sparkles} size="lg" /> <!-- 20px -->
+<Icon icon={Sparkles} size="xl" /> <!-- 24px -->
+<Icon icon={Sparkles} size={32} strokeWidth={1.5} />`;
+
+const composeCode = `<Button variant="primary">
+  <Icon slot="icon-start" icon={Plus} size="sm" />
+  Buat Baru
+</Button>
+
+<Button variant="danger" ariaLabel="Hapus">
+  <Icon slot="icon-start" icon={Trash} size="sm" />
+  Hapus
+</Button>
+
+<Input placeholder="Cari komponen...">
+  <Icon slot="start" icon={Search} size="sm" />
+</Input>`;
+
+const installCode = `pnpm add @lucide/astro`;
+---
+
+<DocsLayout
+  title="Icon (Lucide)"
+  description="Wrapper ikon serbaguna dengan skala ukuran standar dan aksesibilitas bawaan. Mendukung @lucide/astro secara opsional (install terpisah di aplikasimu) maupun inline SVG kustom lewat slot default."
+  activeSlug="icon"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Integrasi Ikon Opsional"
+    subtitle="ui-astro tidak mewajibkan @lucide/astro sebagai dependensi. Pasang secara terpisah bila ingin memakai ikon Lucide, atau kirim <svg> inline langsung melalui slot default."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Optional Peer</Badge>
+      <Badge tone="subtle">Zero Lock-in</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Instalasi Opsional (@lucide/astro)"
+    description="Komponen inti ui-astro memakai SVG inline tanpa dependensi eksternal. Instal @lucide/astro di level aplikasi konsumen hanya jika kamu ingin memakai ikon Lucide."
+    lang="bash"
+    filename="terminal"
+    code={installCode}
+    defaultTab="code"
+  >
+    <Surface class="text-sm text-muted leading-relaxed">
+      Seluruh ikon bawaan komponen (seperti panah pada <code>Breadcrumb</code>,{" "}
+      <code>PageNav</code>, <code>Pagination</code>, dan ikon tipe di <code>File</code>) sudah
+      memakai SVG inline sehingga paket tetap berjalan tanpa <code>@lucide/astro</code>. Daftar
+      ikon Lucide opsional dapat dicari di{" "}
+      <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+        lucide.dev/icons
+      </a>.
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Contoh Galeri Ikon"
+    description="Semua ikon mengikuti warna teks (currentColor) dan adaptif terhadap tema Light maupun Dark."
+    lang="astro"
+    code={usageCode}
+  >
+    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+      {gallery.map((item) => (
+        <Surface class="flex flex-col items-center justify-center gap-2 p-3 text-center">
+          <Icon icon={item.icon} size="lg" class="text-ink" />
+          <span class="font-mono text-[11px] text-muted">{item.name}</span>
+        </Surface>
+      ))}
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Skala Ukuran & strokeWidth"
+    description="Gunakan preset ukuran xs/sm/md/lg/xl atau angka piksel bebas sesuai kebutuhan."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-5 text-accent">
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size="xs" />
+        <span class="font-mono text-[10px] text-muted">xs</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size="sm" />
+        <span class="font-mono text-[10px] text-muted">sm</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size="md" />
+        <span class="font-mono text-[10px] text-muted">md</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size="lg" />
+        <span class="font-mono text-[10px] text-muted">lg</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size="xl" />
+        <span class="font-mono text-[10px] text-muted">xl</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <Icon icon={Sparkles} size={32} strokeWidth={1.5} />
+        <span class="font-mono text-[10px] text-muted">32px</span>
+      </div>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Komposisi di Dalam Komponen Lain"
+    description="Pasangkan Icon ke slot icon-start/icon-end pada Button, start/end pada Input, atau slot icon pada Alert dan Empty."
+    lang="astro"
+    code={composeCode}
+  >
+    <Surface class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary">
+          <Icon slot="icon-start" icon={Plus} size="sm" />
+          Buat Baru
+        </Button>
+        <Button variant="danger" ariaLabel="Hapus">
+          <Icon slot="icon-start" icon={Trash} size="sm" />
+          Hapus
+        </Button>
+      </div>
+      <div class="max-w-sm">
+        <Input placeholder="Cari komponen...">
+          <Icon slot="start" icon={Search} size="sm" />
+        </Input>
+      </div>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Alternatif SVG inline kustom bila tidak mengirim prop icon (misalnya tanpa menginstal @lucide/astro)." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "icon", type: "IconComponentType?", description: "Opsional. Komponen ikon yang kompatibel seperti @lucide/astro/icons/<nama>." },
+        { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | number', defaultValue: '"md"', description: "Ukuran ikon (xs: 14, sm: 16, md: 18, lg: 20, xl: 24, atau angka px)." },
+        { name: "strokeWidth", type: "number", defaultValue: "2", description: "Ketebalan garis SVG ikon." },
+        { name: "title", type: "string", description: "Elemen <title> opsional untuk tooltip bawaan browser." },
+        { name: "ariaLabel", type: "string", description: "Jika diisi, ikon diberi role='img' dan aria-label. Jika kosong (dekoratif), diberi aria-hidden='true'." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan (misalnya warna text-accent)." },
+      ]}
+    />
+  </section>
+</DocsLayout>

@@ -1,0 +1,95 @@
+﻿---
+import { Badge, Breadcrumb, Header, Surface, type BreadcrumbItem } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const items: BreadcrumbItem[] = [
+  { label: "Beranda", href: "/" },
+  { label: "Dokumentasi", href: "/docs/introduction" },
+  { label: "Navigation", href: "/#navigation" },
+  { label: "Breadcrumb" },
+];
+
+const shortItems: BreadcrumbItem[] = [
+  { label: "Proyek", href: "#proyek" },
+  { label: "Pengaturan", current: true },
+];
+
+const chevronCode = `---
+import { Breadcrumb, type BreadcrumbItem } from "ui-astro";
+
+const items: BreadcrumbItem[] = [
+  { label: "Beranda", href: "/" },
+  { label: "Dokumentasi", href: "/docs/introduction" },
+  { label: "Navigation", href: "/#navigation" },
+  { label: "Breadcrumb" },
+];
+---
+
+<Breadcrumb items={items} />`;
+
+const slashCode = `<Breadcrumb items={items} separator="slash" ariaLabel="Lokasi halaman" />`;
+---
+
+<DocsLayout
+  title="Breadcrumb"
+  description="Jejak navigasi hierarki halaman untuk memudahkan pengguna memahami posisi dan kembali ke tingkat induk."
+  activeSlug="breadcrumb"
+>
+  <Header
+    eyebrow="Navigation"
+    title="Jejak Hierarki Halaman"
+    subtitle="Item terakhir otomatis ditandai aria-current='page' dan dirender sebagai teks non-tautan."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Lucide Chevron</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Pemisah Chevron (Default)"
+    description="Secara bawaan menggunakan ikon ChevronRight dari @lucide/astro sebagai pemisah antar level."
+    lang="astro"
+    code={chevronCode}
+  >
+    <Surface>
+      <Breadcrumb items={items} />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Pemisah Slash & Label Pendek"
+    description="Gunakan separator='slash' untuk tampilan klasik berbasis teks garis miring."
+    lang="astro"
+    code={slashCode}
+  >
+    <Surface class="space-y-4">
+      <Breadcrumb items={items} separator="slash" ariaLabel="Lokasi halaman" />
+      <Breadcrumb items={shortItems} separator="slash" />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (BreadcrumbItem)</h2>
+    <PropsTable
+      rows={[
+        { name: "label", type: "string", description: "Teks yang tampil untuk level navigasi." },
+        { name: "href", type: "string?", description: "URL tujuan tautan. Bila kosong, item dirender sebagai teks biasa." },
+        { name: "current", type: "boolean?", description: "Menandai item aktif secara eksplisit (default otomatis aktif pada item terakhir)." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "items", type: "BreadcrumbItem[]", description: "Urutan jejak navigasi dari akar hingga halaman aktif." },
+        { name: "separator", type: '"chevron" | "slash"', defaultValue: '"chevron"', description: "Jenis pemisah antar item." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Breadcrumb"', description: "Label aksesibilitas pada elemen <nav>." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <nav>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

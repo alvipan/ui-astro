@@ -1,0 +1,128 @@
+﻿---
+import { Badge, Header, Surface, Textarea } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Textarea } from "ui-astro";
+---
+
+<Textarea
+  name="bio"
+  label="Bio Singkat"
+  placeholder="Ceritakan sedikit tentang Anda..."
+  hint="Ditampilkan pada halaman profil publik."
+  maxlength={160}
+  showCount
+  required
+/>`;
+
+const statesCode = `<Textarea
+  label="Catatan"
+  value="Isi terlalu pendek"
+  rows={3}
+  error="Minimal 20 karakter diperlukan."
+/>
+<Textarea
+  label="Teks Read-only"
+  value="Konten ini hanya dapat dibaca dan tidak dapat diubah."
+  rows={2}
+  resize="none"
+  readonly
+/>
+<Textarea
+  label="Nonaktif"
+  placeholder="Tidak dapat diisi..."
+  rows={2}
+  disabled
+/>`;
+---
+
+<DocsLayout
+  title="Textarea"
+  description="Input teks multi-baris dengan label terhubung, penghitung karakter otomatis, kontrol resize, hint, dan status error."
+  activeSlug="textarea"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Input Multi-Baris"
+    subtitle="Dirancang serasi dengan Input agar seluruh formulir aplikasi memiliki konsistensi visual dan aksesibilitas."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Live Counter</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Label, Hint & Penghitung Karakter"
+    description="Gabungkan maxlength dan showCount untuk menampilkan penghitung karakter real-time di kanan atas label."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="max-w-lg">
+      <Textarea
+        name="bio"
+        label="Bio Singkat"
+        placeholder="Ceritakan sedikit tentang Anda..."
+        hint="Ditampilkan pada halaman profil publik."
+        maxlength={160}
+        showCount
+        required
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Status Error, Readonly, Resize & Disabled"
+    description="Atur perilaku resize (none, vertical, both) serta tampilkan validasi dengan prop error."
+    lang="astro"
+    code={statesCode}
+  >
+    <Surface class="max-w-lg space-y-4">
+      <Textarea
+        label="Catatan"
+        value="Isi terlalu pendek"
+        rows={3}
+        error="Minimal 20 karakter diperlukan."
+      />
+      <Textarea
+        label="Teks Read-only"
+        value="Konten ini hanya dapat dibaca dan tidak dapat diubah."
+        rows={2}
+        resize="none"
+        readonly
+      />
+      <Textarea
+        label="Nonaktif"
+        placeholder="Tidak dapat diisi..."
+        rows={2}
+        disabled
+      />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "ID elemen <textarea> (otomatis dibuat acak bila kosong)." },
+        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir." },
+        { name: "label", type: "string", description: "Teks label di atas field." },
+        { name: "placeholder", type: "string", description: "Teks petunjuk saat kosong." },
+        { name: "value", type: "string", defaultValue: '""', description: "Isi teks awal." },
+        { name: "rows", type: "number", defaultValue: "4", description: "Jumlah baris awal tinggi textarea." },
+        { name: "maxlength", type: "number", description: "Batas maksimum karakter." },
+        { name: "showCount", type: "boolean", defaultValue: "false", description: "Menampilkan penghitung live (aktif bila maxlength diisi)." },
+        { name: "resize", type: '"none" | "vertical" | "both"', defaultValue: '"vertical"', description: "Arah pengubahan ukuran oleh pengguna." },
+        { name: "hint", type: "string", description: "Pesan bantuan di bawah field." },
+        { name: "error", type: "string", description: "Pesan validasi error (menggantikan hint)." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai field wajib diisi." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan interaksi." },
+        { name: "readonly", type: "boolean", defaultValue: "false", description: "Membuat teks hanya dapat dibaca." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "textareaClass", type: "string", description: "Kelas Tailwind tambahan khusus pada elemen <textarea>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

@@ -1,0 +1,73 @@
+---
+interface Props {
+  brandName?: string;
+  brandHref?: string;
+  showMenuButton?: boolean;
+  showCollapseButton?: boolean;
+  showThemeToggle?: boolean;
+  class?: string;
+}
+
+const {
+  brandName = "App",
+  brandHref = "/",
+  showMenuButton = true,
+  showCollapseButton = true,
+  showThemeToggle = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<header class:list={["sticky top-0 z-30 h-14 border-b border-border bg-surface/85 backdrop-blur", className]}>
+  <div class="h-full px-3 md:px-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      {showMenuButton && (
+        <button
+          type="button"
+          data-mobile-open
+          aria-label="Buka navigasi"
+          aria-expanded="false"
+          class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-ink hover:border-accent/50 transition-colors"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      )}
+
+      {showCollapseButton && (
+        <button
+          type="button"
+          data-desktop-toggle
+          aria-label="Lipat sidebar"
+          class="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-muted hover:text-ink hover:border-accent/50 transition-colors"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16" />
+          </svg>
+        </button>
+      )}
+
+      <a href={brandHref} class="flex items-center gap-2 font-semibold tracking-tight text-accent text-base md:text-lg truncate">
+        <slot name="brand-icon" />
+        <span class="truncate">{brandName}</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <slot name="end" />
+
+      {showThemeToggle && (
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Ganti tema gelap atau terang"
+          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-bg px-2.5 text-xs font-medium text-muted hover:text-ink hover:border-accent/50 transition-colors"
+        >
+          <span class="dark:hidden">Dark</span>
+          <span class="hidden dark:inline">Light</span>
+        </button>
+      )}
+    </div>
+  </div>
+</header>

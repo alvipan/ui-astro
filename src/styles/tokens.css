@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@source "../components/**/*.astro";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", "Georgia", serif;
+
+  --color-bg: var(--ui-bg);
+  --color-surface: var(--ui-surface);
+  --color-ink: var(--ui-ink);
+  --color-muted: var(--ui-muted);
+  --color-accent: var(--ui-accent);
+  --color-border: var(--ui-border);
+}
+
+:root {
+  color-scheme: light;
+  --ui-bg: #fcfaf5;
+  --ui-surface: #ffffff;
+  --ui-ink: #1c1917;
+  --ui-muted: #57534e;
+  --ui-accent: #0f766e;
+  --ui-border: #e7e5e4;
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-muted) 32%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-muted) 55%, transparent);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-bg: #0f1110;
+  --ui-surface: #171a19;
+  --ui-ink: #f5f5f4;
+  --ui-muted: #a8a29e;
+  --ui-accent: #2dd4bf;
+  --ui-border: #292524;
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-muted) 28%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-muted) 50%, transparent);
+}
+
+@layer base {
+  .ui-body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Modern thin scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--ui-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ui-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* Shiki dual-theme integration (light / dark) */
+.astro-code {
+  background-color: transparent !important;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.astro-code code {
+  display: block;
+  min-width: max-content;
+}
+
+.dark .astro-code,
+[data-theme="dark"] .astro-code,
+.dark .astro-code span,
+[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Optional CSS line numbers for Code component */
+.ui-code-lines code {
+  counter-reset: ui-code-line;
+}
+
+.ui-code-lines .line::before {
+  counter-increment: ui-code-line;
+  content: counter(ui-code-line);
+  display: inline-block;
+  width: 2.25rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--ui-muted);
+  opacity: 0.55;
+  user-select: none;
+}

@@ -1,0 +1,94 @@
+﻿---
+import { Badge, Header, Section, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Header, Section, Surface } from "ui-astro";
+---
+
+<Section id="overview" spacing="md">
+  <Header title="Ringkasan" subtitle="Bagian terpisah secara semantik." />
+  <Surface>Konten di dalam Section.</Surface>
+</Section>`;
+
+const variantsCode = `<Section spacing="sm" bordered>
+  <Header title="Dengan Garis Atas (bordered)" bordered={false} size="sm" />
+  <p class="text-sm text-muted">Menambahkan border-t dan padding atas secara rapi.</p>
+</Section>
+
+<Section spacing="sm" surface>
+  <Header title="Mode Kartu (surface)" bordered={false} size="sm" />
+  <p class="text-sm text-muted">Membungkus seluruh isi section dalam wadah ber-border.</p>
+</Section>`;
+---
+
+<DocsLayout
+  title="Section"
+  description="Pembungkus semantik <section> hasil pemisahan dari SectionHeader. Bertanggung jawab atas ritme jarak vertikal, garis pemisah antar bagian, dan opsional wadah surface."
+  activeSlug="section"
+>
+  <Header
+    eyebrow="Layout & Shell"
+    title="Wadah Bagian Semantik"
+    subtitle="Gunakan Section untuk mengelompokkan blok konten dan padukan dengan Header di dalamnya."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Semantic &lt;section&gt;</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Komposisi Section + Header"
+    description="Tanggung jawab jarak dan struktur berada di Section, sedangkan tipografi judul dan aksi berada di Header."
+    lang="astro"
+    code={basicCode}
+  >
+    <Section id="overview-demo" spacing="md">
+      <Header title="Ringkasan" subtitle="Bagian terpisah secara semantik." />
+      <Surface>Konten di dalam Section.</Surface>
+    </Section>
+  </DocSection>
+
+  <DocSection
+    title="Bordered & Surface Mode"
+    description="Aktifkan bordered untuk garis pemisah di atas section, atau surface untuk membungkusnya seperti panel."
+    lang="astro"
+    code={variantsCode}
+  >
+    <div class="space-y-6">
+      <Section spacing="sm" bordered>
+        <Header title="Dengan Garis Atas (bordered)" bordered={false} size="sm" />
+        <p class="text-sm text-muted">Menambahkan border-t dan padding atas secara rapi.</p>
+      </Section>
+
+      <Section spacing="sm" surface>
+        <Header title="Mode Kartu (surface)" bordered={false} size="sm" />
+        <p class="text-sm text-muted">Membungkus seluruh isi section dalam wadah ber-border.</p>
+      </Section>
+    </div>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Seluruh konten di dalam elemen <section>." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "Atribut id untuk anchor tautan atau navigasi Toc." },
+        { name: "spacing", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Jarak vertikal antar elemen anak (space-y-3, space-y-5, space-y-8)." },
+        { name: "bordered", type: "boolean", defaultValue: "false", description: "Menambahkan border atas dan padding atas." },
+        { name: "surface", type: "boolean", defaultValue: "false", description: "Membungkus section dengan gaya kartu rounded ber-border." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <section>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

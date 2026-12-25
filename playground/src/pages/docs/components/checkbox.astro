@@ -1,0 +1,92 @@
+﻿---
+import { Badge, Checkbox, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Checkbox } from "ui-astro";
+---
+
+<Checkbox
+  name="terms"
+  label="Saya menyetujui syarat dan ketentuan"
+  description="Anda dapat membaca ringkasan kebijakan privasi kapan saja."
+  required
+/>`;
+
+const statesCode = `<Checkbox label="Tercentang" checked />
+<Checkbox label="Belum dipilih" />
+<Checkbox label="Sebagian terpilih (indeterminate)" indeterminate />
+<Checkbox label="Nonaktif (kosong)" disabled />
+<Checkbox label="Nonaktif (tercentang)" checked disabled />
+<Checkbox label="Wajib dicentang" error="Harap setujui pilihan ini untuk melanjutkan." />`;
+---
+
+<DocsLayout
+  title="Checkbox"
+  description="Kotak centang kustom aksesibel dengan ikon Check dan Minus (indeterminate) dari @lucide/astro, dukungan deskripsi, serta pesan error."
+  activeSlug="checkbox"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Pilihan Ganda & Status Indeterminate"
+    subtitle="Tetap memakai elemen native <input type='checkbox'> agar keyboard, form submission, dan screen reader bekerja sempurna."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Lucide Check</Badge>
+      <Badge tone="subtle">Indeterminate</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Standar dengan Label & Deskripsi"
+    description="Prop required menambahkan indikator bintang merah dan atribut required pada input."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="max-w-md">
+      <Checkbox
+        name="terms"
+        label="Saya menyetujui syarat dan ketentuan"
+        description="Anda dapat membaca ringkasan kebijakan privasi kapan saja."
+        required
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Semua Status (Checked, Indeterminate, Disabled, Error)"
+    description="Status indeterminate berguna untuk checkbox 'Pilih semua' pada tabel atau daftar bertingkat."
+    lang="astro"
+    code={statesCode}
+  >
+    <Surface class="max-w-md space-y-3.5">
+      <Checkbox label="Tercentang" checked />
+      <Checkbox label="Belum dipilih" />
+      <Checkbox label="Sebagian terpilih (indeterminate)" indeterminate />
+      <Checkbox label="Nonaktif (kosong)" disabled />
+      <Checkbox label="Nonaktif (tercentang)" checked disabled />
+      <Checkbox label="Wajib dicentang" error="Harap setujui pilihan ini untuk melanjutkan." />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "ID elemen input (acak bila kosong)." },
+        { name: "name", type: "string", description: "Atribut name untuk formulir." },
+        { name: "value", type: "string", defaultValue: '"on"', description: "Nilai saat kotak tercentang." },
+        { name: "label", type: "string", description: "Teks label utama." },
+        { name: "description", type: "string", description: "Keterangan tambahan di bawah label." },
+        { name: "checked", type: "boolean", defaultValue: "false", description: "Status tercentang awal." },
+        { name: "indeterminate", type: "boolean", defaultValue: "false", description: "Mengaktifkan status sebagian terpilih dengan ikon Minus." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan kotak centang." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai pilihan wajib." },
+        { name: "error", type: "string", description: "Pesan error validasi dan border merah." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

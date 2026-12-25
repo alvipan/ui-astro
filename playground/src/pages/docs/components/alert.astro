@@ -1,0 +1,149 @@
+---
+import { Alert, Badge, Button, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const tonesCode = `---
+import { Alert } from "ui-astro";
+---
+
+<Alert tone="info" title="Informasi">
+  Pembaruan sistem dijadwalkan pada akhir pekan ini.
+</Alert>
+<Alert tone="success" title="Berhasil disimpan">
+  Perubahan konfigurasi Anda sudah aktif.
+</Alert>
+<Alert tone="warning" title="Perhatian">
+  Kuota penyimpanan hampir mencapai batas maksimum.
+</Alert>
+<Alert tone="danger" title="Gagal memuat data">
+  Koneksi ke server terputus. Silakan coba kembali.
+</Alert>`;
+
+const dismissibleCode = `<Alert tone="info" title="Tips" dismissible>
+  Klik tombol silang di kanan atas untuk menutup pemberitahuan ini.
+</Alert>`;
+
+const actionsCode = `<Alert tone="warning" title="Verifikasi diperlukan">
+  Konfirmasi alamat email Anda agar dapat mengundang anggota tim baru.
+  <Fragment slot="actions">
+    <Button size="sm" variant="primary">Kirim Ulang Email</Button>
+    <Button size="sm" variant="ghost">Nanti Saja</Button>
+  </Fragment>
+</Alert>`;
+
+const customIconCode = `<Alert tone="info" title="Catatan Rilis">
+  <span slot="icon" class="font-mono text-xs font-bold">★</span>
+  Versi terbaru membawa peningkatan aksesibilitas dan performa build.
+</Alert>`;
+---
+
+<DocsLayout
+  title="Alert"
+  description="Banner informasi dan umpan balik status dengan empat tone semantik, ikon bawaan, slot aksi, dan opsi dapat ditutup."
+  activeSlug="alert"
+>
+  <Header
+    eyebrow="Actions & Feedback"
+    title="Pemberitahuan & Status"
+    subtitle="Otomatis menggunakan role='status' untuk info/success dan role='alert' untuk warning/danger agar ramah screen reader."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">4 Tones</Badge>
+      <Badge tone="subtle">Dismissible</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Empat Tone Semantik"
+    description="Setiap tone membawa palet border/latar yang adaptif terhadap Light & Dark mode serta ikon SVG bawaan."
+    lang="astro"
+    code={tonesCode}
+  >
+    <div class="space-y-3">
+      <Alert tone="info" title="Informasi">
+        Pembaruan sistem dijadwalkan pada akhir pekan ini.
+      </Alert>
+      <Alert tone="success" title="Berhasil disimpan">
+        Perubahan konfigurasi Anda sudah aktif.
+      </Alert>
+      <Alert tone="warning" title="Perhatian">
+        Kuota penyimpanan hampir mencapai batas maksimum.
+      </Alert>
+      <Alert tone="danger" title="Gagal memuat data">
+        Koneksi ke server terputus. Silakan coba kembali.
+      </Alert>
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Dapat Ditutup (dismissible)"
+    description="Aktifkan dismissible untuk menampilkan tombol tutup di sisi kanan. Klik tombol × untuk mencoba (muat ulang halaman untuk memunculkannya lagi)."
+    lang="astro"
+    code={dismissibleCode}
+  >
+    <Alert tone="info" title="Tips" dismissible>
+      Klik tombol silang di kanan atas untuk menutup pemberitahuan ini.
+    </Alert>
+  </DocSection>
+
+  <DocSection
+    title="Dengan Slot Actions"
+    description="Sertakan tombol tindak lanjut di bawah pesan menggunakan slot actions."
+    lang="astro"
+    code={actionsCode}
+  >
+    <Alert tone="warning" title="Verifikasi diperlukan">
+      Konfirmasi alamat email Anda agar dapat mengundang anggota tim baru.
+      <Fragment slot="actions">
+        <Button size="sm" variant="primary">Kirim Ulang Email</Button>
+        <Button size="sm" variant="ghost">Nanti Saja</Button>
+      </Fragment>
+    </Alert>
+  </DocSection>
+
+  <DocSection
+    title="Ikon Kustom"
+    description="Isi slot icon untuk mengganti ikon SVG bawaan sesuai kebutuhan."
+    lang="astro"
+    code={customIconCode}
+  >
+    <Alert tone="info" title="Catatan Rilis">
+      <span slot="icon" class="font-mono text-xs font-bold">★</span>
+      Versi terbaru membawa peningkatan aksesibilitas dan performa build.
+    </Alert>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Perilaku Bawaan</h2>
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      Fitur tutup (<code>dismissible</code>) menggunakan satu event listener klik terdelegasi (
+      <code>window.__uiAlertDismissBound</code>) sehingga aman menampilkan banyak komponen{" "}
+      <code>Alert</code> dalam satu halaman tanpa duplikasi listener.
+    </Surface>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "default", type: "slot", description: "Isi pesan utama pemberitahuan." },
+        { name: "icon", type: "slot", description: "Mengganti ikon SVG bawaan di sisi kiri." },
+        { name: "actions", type: "slot", description: "Tombol atau tautan tindak lanjut di bawah isi pesan." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "tone", type: '"info" | "success" | "warning" | "danger"', defaultValue: '"info"', description: "Gaya semantik, warna ikon, dan atribut ARIA role." },
+        { name: "title", type: "string", description: "Judul singkat tebal di atas isi pesan." },
+        { name: "dismissible", type: "boolean", defaultValue: "false", description: "Menampilkan tombol tutup untuk menghapus alert dari DOM." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen pembungkus." },
+      ]}
+    />
+  </section>
+</DocsLayout>

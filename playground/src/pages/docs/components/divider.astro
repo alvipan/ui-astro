@@ -1,0 +1,98 @@
+﻿---
+import { Badge, Divider, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Divider } from "ui-astro";
+---
+
+<Divider />
+<Divider variant="dashed" />
+<Divider variant="dotted" />`;
+
+const labelCode = `<Divider label="ATAU" />
+<Divider label="Bagian Kiri" labelAlign="start" />
+<Divider label="Bagian Kanan" labelAlign="end" variant="dashed" />`;
+
+const verticalCode = `<div class="flex items-center gap-4 text-sm text-muted">
+  <span>Ringkasan</span>
+  <Divider orientation="vertical" class="h-4" />
+  <span>Aktivitas</span>
+  <Divider orientation="vertical" variant="dashed" class="h-4" />
+  <span>Pengaturan</span>
+</div>`;
+---
+
+<DocsLayout
+  title="Divider"
+  description="Garis pemisah horizontal atau vertikal yang aksesibel (role='separator') dengan gaya solid, dashed, dotted, dan label opsional."
+  activeSlug="divider"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Pemisah Konten"
+    subtitle="Ringan, konsisten dengan warna --ui-border, dan cocok untuk formulir, daftar, maupun toolbar."
+  >
+    <Fragment slot="actions">
+      <Badge tone="subtle">H / V</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Gaya Garis (variant)"
+    description="Pilih solid (default), dashed, atau dotted."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="space-y-5">
+      <Divider />
+      <Divider variant="dashed" />
+      <Divider variant="dotted" />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Dengan Label Teks"
+    description="Atur posisi teks pemisah dengan labelAlign (start, center, atau end)."
+    lang="astro"
+    code={labelCode}
+  >
+    <Surface class="space-y-5">
+      <Divider label="ATAU" />
+      <Divider label="Bagian Kiri" labelAlign="start" />
+      <Divider label="Bagian Kanan" labelAlign="end" variant="dashed" />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Orientasi Vertikal"
+    description="Gunakan orientation='vertical' di dalam kontainer flex untuk memisahkan item toolbar atau metadata."
+    lang="astro"
+    code={verticalCode}
+  >
+    <Surface>
+      <div class="flex items-center gap-4 text-sm text-muted">
+        <span>Ringkasan</span>
+        <Divider orientation="vertical" class="h-4" />
+        <span>Aktivitas</span>
+        <Divider orientation="vertical" variant="dashed" class="h-4" />
+        <span>Pengaturan</span>
+      </div>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "orientation", type: '"horizontal" | "vertical"', defaultValue: '"horizontal"', description: "Arah garis pemisah." },
+        { name: "label", type: "string", description: "Teks opsional di sepanjang divider horizontal." },
+        { name: "labelAlign", type: '"start" | "center" | "end"', defaultValue: '"center"', description: "Perataan teks label." },
+        { name: "variant", type: '"solid" | "dashed" | "dotted"', defaultValue: '"solid"', description: "Gaya garis CSS." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan (misalnya h-4 untuk divider vertikal)." },
+      ]}
+    />
+  </section>
+</DocsLayout>

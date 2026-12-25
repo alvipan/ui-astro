@@ -1,0 +1,198 @@
+---
+import { Badge, Input, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Input } from "ui-astro";
+---
+
+<Input
+  label="Alamat Email"
+  name="email"
+  type="email"
+  placeholder="nama@domain.com"
+  hint="Kami tidak akan membagikan email Anda ke pihak ketiga."
+  required
+/>`;
+
+const statesCode = `<Input
+  label="Username"
+  name="username"
+  value="a"
+  error="Username minimal terdiri dari 3 karakter."
+/>
+<Input
+  label="API Key"
+  name="api_key"
+  value="sk-example-readonly"
+  readonly
+  hint="Nilai ini hanya dapat dibaca."
+/>
+<Input
+  label="Domain Kustom"
+  name="domain"
+  placeholder="app.example.com"
+  disabled
+/>`;
+
+const slotsCode = `<Input
+  label="Cari Dokumentasi"
+  type="search"
+  placeholder="Ketik kata kunci..."
+>
+  <svg slot="start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+  </svg>
+  <kbd slot="end" class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
+    ⌘K
+  </kbd>
+</Input>
+
+<Input label="Subdomain" placeholder="proyek-saya">
+  <span slot="start" class="text-xs font-mono">https://</span>
+  <span slot="end" class="text-xs font-mono">.example.com</span>
+</Input>`;
+
+const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
+<Input size="md" placeholder="Ukuran sedang (md)" />
+<Input size="lg" placeholder="Ukuran besar (lg)" />`;
+---
+
+<DocsLayout
+  title="Input"
+  description="Field input formulir dengan label otomatis terhubung, indikator wajib, pesan hint/error, status disabled/readonly, dan slot start/end."
+  activeSlug="input"
+>
+  <Header
+    eyebrow="Forms & Overlays"
+    title="Input Formulir yang Aksesibel"
+    subtitle="Otomatis menghasilkan id unik bila tidak diisi, menghubungkan label via for/id, serta menyetel aria-invalid dan aria-describedby."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Accessible</Badge>
+      <Badge tone="subtle">3 Sizes</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Standar dengan Label & Hint"
+    description="Prop required menambahkan tanda bintang merah dan atribut required pada elemen input."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="max-w-md">
+      <Input
+        label="Alamat Email"
+        name="email"
+        type="email"
+        placeholder="nama@domain.com"
+        hint="Kami tidak akan membagikan email Anda ke pihak ketiga."
+        required
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Status Error, Readonly & Disabled"
+    description="Ketika prop error diisi, pesan error menggantikan hint, border berubah merah, dan aria-invalid='true' aktif."
+    lang="astro"
+    code={statesCode}
+  >
+    <Surface class="max-w-md space-y-4">
+      <Input
+        label="Username"
+        name="username"
+        value="a"
+        error="Username minimal terdiri dari 3 karakter."
+      />
+      <Input
+        label="API Key"
+        name="api_key"
+        value="sk-example-readonly"
+        readonly
+        hint="Nilai ini hanya dapat dibaca."
+      />
+      <Input
+        label="Domain Kustom"
+        name="domain"
+        placeholder="app.example.com"
+        disabled
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Slot Start & End"
+    description="Sisipkan ikon, shortcut keyboard, prefix protokol, atau suffix domain langsung di dalam bingkai input."
+    lang="astro"
+    code={slotsCode}
+  >
+    <Surface class="max-w-md space-y-4">
+      <Input
+        label="Cari Dokumentasi"
+        type="search"
+        placeholder="Ketik kata kunci..."
+      >
+        <svg slot="start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <kbd slot="end" class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
+          ⌘K
+        </kbd>
+      </Input>
+
+      <Input label="Subdomain" placeholder="proyek-saya">
+        <span slot="start" class="text-xs font-mono">https://</span>
+        <span slot="end" class="text-xs font-mono">.example.com</span>
+      </Input>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Ukuran (size)"
+    description="Sesuaikan tinggi dan ukuran teks input dengan sm, md (default), atau lg."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="max-w-md space-y-3">
+      <Input size="sm" placeholder="Ukuran kecil (sm)" />
+      <Input size="md" placeholder="Ukuran sedang (md)" />
+      <Input size="lg" placeholder="Ukuran besar (lg)" />
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Slots</h2>
+    <PropsTable
+      rows={[
+        { name: "start", type: "slot", description: "Elemen di sisi kiri dalam bingkai input (ikon atau teks prefix)." },
+        { name: "end", type: "slot", description: "Elemen di sisi kanan dalam bingkai input (ikon, badge, atau suffix)." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "ID elemen <input>. Dibuat acak bila tidak diberikan." },
+        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir." },
+        { name: "type", type: '"text" | "email" | "password" | "search" | "url" | "number" | "tel"', defaultValue: '"text"', description: "Tipe input HTML." },
+        { name: "label", type: "string", description: "Teks label di atas field input." },
+        { name: "placeholder", type: "string", description: "Teks petunjuk saat field kosong." },
+        { name: "value", type: "string | number", description: "Nilai awal field input." },
+        { name: "hint", type: "string", description: "Pesan bantuan di bawah input (disembunyikan saat error tampil)." },
+        { name: "error", type: "string", description: "Pesan validasi error dan memicu gaya serta ARIA invalid." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai field wajib diisi." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan field input." },
+        { name: "readonly", type: "boolean", defaultValue: "false", description: "Membuat nilai input hanya dapat dibaca." },
+        { name: "autocomplete", type: "string", description: "Atribut autocomplete bawaan browser." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran tinggi dan tipografi field." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "inputClass", type: "string", description: "Kelas Tailwind tambahan khusus pada elemen <input>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

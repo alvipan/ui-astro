@@ -1,0 +1,383 @@
+---
+import { Alert, Badge, Card, Code, Header, ProseBlock, Section, Surface, Table } from "ui-astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocSection from "../../components/DocSection.astro";
+
+const colorTokens = [
+  {
+    cssVar: "--ui-bg",
+    tailwind: "bg-bg / text-bg",
+    light: "#fcfaf5",
+    dark: "#0f1110",
+    swatchClass: "bg-bg",
+    usage: "Latar belakang utama halaman dan teks kontras di atas warna aksen.",
+  },
+  {
+    cssVar: "--ui-surface",
+    tailwind: "bg-surface",
+    light: "#ffffff",
+    dark: "#171a19",
+    swatchClass: "bg-surface",
+    usage: "Permukaan kartu, sidebar, input, modal, tabel, dan blok kode.",
+  },
+  {
+    cssVar: "--ui-ink",
+    tailwind: "text-ink / bg-ink",
+    light: "#1c1917",
+    dark: "#f5f5f4",
+    swatchClass: "bg-ink",
+    usage: "Teks utama ber-kontras tinggi dan latar tooltip.",
+  },
+  {
+    cssVar: "--ui-muted",
+    tailwind: "text-muted",
+    light: "#57534e",
+    dark: "#a8a29e",
+    swatchClass: "bg-muted",
+    usage: "Teks sekunder, keterangan, placeholder, dan ikon dekoratif.",
+  },
+  {
+    cssVar: "--ui-accent",
+    tailwind: "text-accent / bg-accent / border-accent",
+    light: "#0f766e",
+    dark: "#2dd4bf",
+    swatchClass: "bg-accent",
+    usage: "Warna sorotan utama, tombol primary, tautan aktif, dan focus ring.",
+  },
+  {
+    cssVar: "--ui-border",
+    tailwind: "border-border / bg-border",
+    light: "#e7e5e4",
+    dark: "#292524",
+    swatchClass: "bg-border",
+    usage: "Garis pembatas kartu, input, tabel, divider, dan track switch.",
+  },
+];
+
+const extraTokens = [
+  {
+    cssVar: "color-scheme",
+    light: "light",
+    dark: "dark",
+    usage: "Memberitahu browser untuk menyesuaikan kontrol native (scrollbar, input date, seleksi).",
+  },
+  {
+    cssVar: "--ui-scrollbar-thumb",
+    light: "color-mix(in srgb, var(--ui-muted) 32%, transparent)",
+    dark: "color-mix(in srgb, var(--ui-muted) 28%, transparent)",
+    usage: "Warna thumb scrollbar tipis modern (6px rounded pill).",
+  },
+  {
+    cssVar: "--ui-scrollbar-thumb-hover",
+    light: "color-mix(in srgb, var(--ui-muted) 55%, transparent)",
+    dark: "color-mix(in srgb, var(--ui-muted) 50%, transparent)",
+    usage: "Warna thumb scrollbar saat di-hover.",
+  },
+];
+
+const themeImportCode = `---
+import "ui-astro/styles/tokens.css";
+---
+
+<body class="ui-body antialiased">
+  <slot />
+</body>`;
+
+const tailwindThemeCode = `@import "tailwindcss";
+@source "../components/**/*.astro";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", "Georgia", serif;
+
+  --color-bg: var(--ui-bg);
+  --color-surface: var(--ui-surface);
+  --color-ink: var(--ui-ink);
+  --color-muted: var(--ui-muted);
+  --color-accent: var(--ui-accent);
+  --color-border: var(--ui-border);
+}`;
+
+const overrideCode = `/* src/styles/theme.css — impor setelah ui-astro/styles/tokens.css */
+:root {
+  --ui-bg: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-ink: #0f172a;
+  --ui-muted: #64748b;
+  --ui-accent: #2563eb;
+  --ui-border: #e2e8f0;
+}
+
+.dark,
+[data-theme="dark"] {
+  --ui-bg: #0b1120;
+  --ui-surface: #111827;
+  --ui-ink: #f8fafc;
+  --ui-muted: #94a3b8;
+  --ui-accent: #60a5fa;
+  --ui-border: #1e293b;
+}`;
+
+const scopedOverrideCode = `<div
+  style="--ui-bg: #f5f3ff; --ui-surface: #ffffff; --ui-ink: #1e1b4b; --ui-muted: #6366f1; --ui-accent: #7c3aed; --ui-border: #ddd6fe;"
+  class="rounded-2xl border border-border bg-bg p-5 text-ink"
+>
+  <p class="font-semibold">Sub-tema Lokal (Violet)</p>
+  <p class="text-sm text-muted">Cukup timpa variabel --ui-* pada pembungkus tertentu.</p>
+</div>`;
+
+const scrollbarCode = `:root {
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-accent) 35%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-accent) 60%, transparent);
+}`;
+
+const antiFoucCode = `<script is:inline>
+  (() => {
+    try {
+      const saved = localStorage.getItem("ui-astro-theme");
+      const dark = saved
+        ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch {}
+  })();
+</script>`;
+
+const shikiCssCode = `.astro-code {
+  background-color: transparent !important;
+  margin: 0;
+}
+
+.dark .astro-code,
+[data-theme="dark"] .astro-code,
+.dark .astro-code span,
+[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}`;
+---
+
+<DocsLayout
+  title="Theme Tokens"
+  description="Referensi lengkap variabel CSS, pemetaan @theme Tailwind v4, tipografi, scrollbar modern, dual-theme Shiki, dan cara menyesuaikan tema Light/Dark di ui-astro."
+  activeSlug="tokens"
+>
+  <Section spacing="md">
+    <Header
+      eyebrow="Getting Started"
+      title="Arsitektur Token Tema"
+      subtitle="Seluruh komponen ui-astro tidak menggunakan warna hard-coded untuk permukaan atau teks—semuanya merujuk pada token CSS di src/styles/tokens.css."
+    >
+      <Fragment slot="actions">
+        <Badge tone="accent">CSS Variables</Badge>
+        <Badge tone="subtle">Tailwind v4</Badge>
+      </Fragment>
+    </Header>
+
+    <Code code={themeImportCode} lang="astro" filename="src/layouts/BaseLayout.astro" />
+  </Section>
+
+  <Section spacing="md">
+    <h2>Palet Warna Aktif</h2>
+    <p class="text-sm text-muted leading-relaxed">
+      Swatch di bawah membaca nilai variabel CSS secara langsung—klik tombol toggle{" "}
+      <strong>Light/Dark</strong> untuk melihat perubahannya seketika.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {colorTokens.map((token) => (
+        <Card padding="sm" class="space-y-3">
+          <div
+            class:list={[
+              "h-16 w-full rounded-xl border border-border",
+              token.swatchClass,
+            ]}
+          />
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <code class="font-mono text-xs font-semibold text-accent">{token.cssVar}</code>
+              <Badge tone="subtle">{token.tailwind.split(" ")[0]}</Badge>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">{token.usage}</p>
+            <div class="flex items-center gap-3 pt-1 font-mono text-[10px] text-muted">
+              <span>Light: {token.light}</span>
+              <span>Dark: {token.dark}</span>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <Section spacing="md">
+    <h2>Referensi Nilai Light &amp; Dark</h2>
+    <Table caption="Token warna utama dan pemetaan utility Tailwind v4">
+      <Fragment slot="head">
+        <tr>
+          <th>Variabel CSS</th>
+          <th>Utility Tailwind</th>
+          <th>Light</th>
+          <th>Dark</th>
+          <th>Kegunaan</th>
+        </tr>
+      </Fragment>
+      <Fragment slot="body">
+        {colorTokens.map((t) => (
+          <tr>
+            <td class="font-mono text-xs text-accent whitespace-nowrap">{t.cssVar}</td>
+            <td class="font-mono text-xs text-ink whitespace-nowrap">{t.tailwind}</td>
+            <td class="font-mono text-xs text-muted whitespace-nowrap">{t.light}</td>
+            <td class="font-mono text-xs text-muted whitespace-nowrap">{t.dark}</td>
+            <td class="text-xs text-muted">{t.usage}</td>
+          </tr>
+        ))}
+      </Fragment>
+    </Table>
+
+    <Table caption="Token sistem tambahan (color-scheme & scrollbar)">
+      <Fragment slot="head">
+        <tr>
+          <th>Properti / Variabel</th>
+          <th>Light</th>
+          <th>Dark</th>
+          <th>Kegunaan</th>
+        </tr>
+      </Fragment>
+      <Fragment slot="body">
+        {extraTokens.map((t) => (
+          <tr>
+            <td class="font-mono text-xs text-accent whitespace-nowrap">{t.cssVar}</td>
+            <td class="font-mono text-[11px] text-muted">{t.light}</td>
+            <td class="font-mono text-[11px] text-muted">{t.dark}</td>
+            <td class="text-xs text-muted">{t.usage}</td>
+          </tr>
+        ))}
+      </Fragment>
+    </Table>
+  </Section>
+
+  <Section spacing="md">
+    <h2>Pemetaan Tailwind v4 (@theme) &amp; Tipografi</h2>
+    <p class="text-sm text-muted leading-relaxed">
+      Blok <code>@theme</code> mendaftarkan variabel CSS menjadi utility class Tailwind seperti{" "}
+      <code>bg-surface</code>, <code>text-ink</code>, <code>border-border</code>,{" "}
+      <code>font-sans</code>, dan <code>font-serif</code>. Direktif{" "}
+      <code>@custom-variant dark</code> mengaktifkan varian <code>dark:*</code> baik lewat kelas{" "}
+      <code>.dark</code> maupun atribut <code>[data-theme="dark"]</code>.
+    </p>
+    <Code code={tailwindThemeCode} lang="css" filename="src/styles/tokens.css" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <Surface class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <code class="font-mono text-xs text-accent">--font-sans</code>
+          <Badge tone="subtle">font-sans</Badge>
+        </div>
+        <p class="font-sans text-lg font-semibold text-ink leading-snug">Plus Jakarta Sans</p>
+        <p class="font-sans text-sm text-muted leading-relaxed">
+          Font default pada kelas <code>.ui-body</code> untuk antarmuka, navigasi, tabel, dan label.
+        </p>
+      </Surface>
+
+      <Surface class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <code class="font-mono text-xs text-accent">--font-serif</code>
+          <Badge tone="subtle">font-serif</Badge>
+        </div>
+        <ProseBlock serif class="text-lg font-semibold leading-snug text-ink">
+          Amiri / Georgia
+        </ProseBlock>
+        <p class="text-sm text-muted leading-relaxed">
+          Dipakai oleh <code>ProseBlock</code> saat prop <code>serif</code> aktif, ideal untuk
+          kutipan atau bacaan panjang (termasuk skrip Arab/RTL).
+        </p>
+      </Surface>
+    </div>
+  </Section>
+
+  <DocSection
+    title="Kustomisasi Tema Global"
+    description="Timpa variabel --ui-* setelah mengimpor tokens.css untuk mengganti palet warna seluruh aplikasi tanpa mengubah markup komponen."
+    lang="css"
+    filename="src/styles/theme.css"
+    code={overrideCode}
+    defaultTab="code"
+  >
+    <Surface class="text-sm text-muted leading-relaxed">
+      Cukup ubah keenam variabel warna pada <code>:root</code> dan{" "}
+      <code>.dark, [data-theme="dark"]</code>. Semua komponen—termasuk tombol, border, badge,
+      grafik <code>Chart</code>, dan scrollbar—akan langsung menyesuaikan.
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Sub-tema Lokal (Scoped Override)"
+    description="Kamu juga dapat menerapkan palet warna berbeda hanya pada satu bagian atau kartu tertentu menggunakan inline style atau kelas CSS lokal."
+    lang="astro"
+    code={scopedOverrideCode}
+  >
+    <div
+      style="--ui-bg: #f5f3ff; --ui-surface: #ffffff; --ui-ink: #1e1b4b; --ui-muted: #5b21b6; --ui-accent: #7c3aed; --ui-border: #ddd6fe;"
+      class="rounded-2xl border border-border bg-bg p-5 text-ink space-y-2"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-semibold">Sub-tema Lokal (Violet)</p>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+          Accent #7c3aed
+        </span>
+      </div>
+      <p class="text-sm text-muted leading-relaxed">
+        Blok ini menggunakan variabel <code>--ui-*</code> lokal tanpa memengaruhi warna halaman di
+        luarnya.
+      </p>
+    </div>
+  </DocSection>
+
+  <Section spacing="md">
+    <h2>Scrollbar Modern, Anti-FOUC &amp; Shiki</h2>
+
+    <div class="space-y-5">
+      <div class="space-y-2">
+        <h3 class="text-base font-semibold text-ink">Scrollbar Tipis</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Semua elemen ber-scroll otomatis memakai scrollbar tipis (<code>6px</code>, sudut pill,
+          track transparan) di Firefox maupun browser berbasis Chromium/WebKit. Kamu bisa mengubah
+          warnanya lewat dua token berikut:
+        </p>
+        <Code code={scrollbarCode} lang="css" filename="src/styles/theme.css" />
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-base font-semibold text-ink">Mencegah Kedipan Tema (Anti-FOUC)</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Komponen <code>Shell</code> menyimpan preferensi tema pada{" "}
+          <code>localStorage</code> dengan kunci <code>ui-astro-theme</code>. Letakkan skrip inline
+          berikut di dalam <code>&lt;head&gt;</code> agar tema aktif sebelum konten pertama digambar:
+        </p>
+        <Code code={antiFoucCode} lang="astro" filename="src/layouts/BaseLayout.astro" />
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-base font-semibold text-ink">Integrasi Shiki Dual-Theme</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Komponen <code>Code</code> merender warna tema terang dan variabel{" "}
+          <code>--shiki-dark</code> secara bersamaan. Aturan CSS berikut otomatis mengaktifkan warna
+          gelap saat <code>.dark</code> atau <code>[data-theme="dark"]</code> terpasang:
+        </p>
+        <Code code={shikiCssCode} lang="css" filename="src/styles/tokens.css" />
+      </div>
+
+      <Alert tone="info" title="Catatan Pemindaian Tailwind v4 (@source)">
+        Direktif <code>@source "../components/**/*.astro";</code> di dalam{" "}
+        <code>src/styles/tokens.css</code> memastikan seluruh utility class di dalam komponen{" "}
+        <code>ui-astro</code> tetap ikut terkompilasi saat dipakai lewat monorepo maupun{" "}
+        <code>node_modules</code>.
+      </Alert>
+    </div>
+  </Section>
+</DocsLayout>

@@ -1,0 +1,135 @@
+---
+import { Avatar, Badge, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const sizesCode = `---
+import { Avatar } from "ui-astro";
+---
+
+<Avatar name="Rina Wijaya" size="xs" />
+<Avatar name="Rina Wijaya" size="sm" />
+<Avatar name="Rina Wijaya" size="md" />
+<Avatar name="Rina Wijaya" size="lg" />
+<Avatar name="Rina Wijaya" size="xl" />`;
+
+const fallbackCode = `<Avatar name="Budi Santoso" />
+<Avatar name="Maya" shape="rounded" />
+<Avatar />`;
+
+const statusCode = `<Avatar name="Adi Pratama" status="online" />
+<Avatar name="Siti Nur" status="away" />
+<Avatar name="Dodi" status="busy" />
+<Avatar name="Eka" status="offline" />`;
+
+const stackCode = `<div class="flex -space-x-2.5">
+  <Avatar name="Andi" size="sm" class="ring-2 ring-surface rounded-full" />
+  <Avatar name="Bela" size="sm" class="ring-2 ring-surface rounded-full" />
+  <Avatar name="Candra" size="sm" class="ring-2 ring-surface rounded-full" />
+  <Avatar name="Dina" size="sm" class="ring-2 ring-surface rounded-full" />
+</div>`;
+---
+
+<DocsLayout
+  title="Avatar"
+  description="Foto profil atau identitas pengguna dengan fallback inisial otomatis, fallback ikon Lucide User, pilihan bentuk, dan indikator status."
+  activeSlug="avatar"
+>
+  <Header
+    eyebrow="Primitives"
+    title="Identitas Pengguna"
+    subtitle="Urutan tampilan: gambar src → hingga 2 inisial dari name → ikon User dari @lucide/astro."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">5 Sizes</Badge>
+      <Badge tone="subtle">Status Dot</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Ukuran (size)"
+    description="Tersedia lima skala proporsional: xs, sm, md (default), lg, dan xl."
+    lang="astro"
+    code={sizesCode}
+  >
+    <Surface class="flex flex-wrap items-end gap-4">
+      <Avatar name="Rina Wijaya" size="xs" />
+      <Avatar name="Rina Wijaya" size="sm" />
+      <Avatar name="Rina Wijaya" size="md" />
+      <Avatar name="Rina Wijaya" size="lg" />
+      <Avatar name="Rina Wijaya" size="xl" />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Fallback Inisial, Bentuk & Ikon"
+    description="Pilih shape='rounded' untuk avatar tim/workspace atau kosongkan name dan src untuk menampilkan ikon User."
+    lang="astro"
+    code={fallbackCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-4">
+      <Avatar name="Budi Santoso" />
+      <Avatar name="Maya" shape="rounded" />
+      <Avatar />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Indikator Status"
+    description="Tampilkan status kehadiran dengan prop status (online, away, busy, offline)."
+    lang="astro"
+    code={statusCode}
+  >
+    <Surface class="flex flex-wrap items-center gap-5">
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <Avatar name="Adi Pratama" status="online" />
+        <span>online</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <Avatar name="Siti Nur" status="away" />
+        <span>away</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <Avatar name="Dodi" status="busy" />
+        <span>busy</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <Avatar name="Eka" status="offline" />
+        <span>offline</span>
+      </div>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Tumpukan Anggota (Avatar Group)"
+    description="Gabungkan beberapa Avatar dengan margin negatif untuk menampilkan kolaborator."
+    lang="astro"
+    code={stackCode}
+  >
+    <Surface class="flex items-center gap-4">
+      <div class="flex -space-x-2.5">
+        <Avatar name="Andi" size="sm" class="rounded-full ring-2 ring-surface" />
+        <Avatar name="Bela" size="sm" class="rounded-full ring-2 ring-surface" />
+        <Avatar name="Candra" size="sm" class="rounded-full ring-2 ring-surface" />
+        <Avatar name="Dina" size="sm" class="rounded-full ring-2 ring-surface" />
+      </div>
+      <span class="text-xs text-muted">4 anggota aktif</span>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "src", type: "string", description: "URL gambar profil." },
+        { name: "alt", type: "string", description: "Teks alternatif gambar (fallback ke name atau 'Avatar')." },
+        { name: "name", type: "string", description: "Nama pengguna untuk membuat hingga 2 huruf inisial otomatis." },
+        { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', defaultValue: '"md"', description: "Ukuran avatar, font inisial, ikon, dan titik status." },
+        { name: "shape", type: '"circle" | "rounded"', defaultValue: '"circle"', description: "Bentuk sudut avatar." },
+        { name: "status", type: '"online" | "offline" | "busy" | "away"', description: "Menampilkan titik status di sudut kanan bawah." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+</DocsLayout>

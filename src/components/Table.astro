@@ -1,0 +1,68 @@
+---
+interface Props {
+  striped?: boolean;
+  hoverable?: boolean;
+  compact?: boolean;
+  bordered?: boolean;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  striped = false,
+  hoverable = true,
+  compact = false,
+  bordered = false,
+  caption,
+  class: className = "",
+} = Astro.props;
+
+const hasHead = Astro.slots.has("head");
+const hasBody = Astro.slots.has("body");
+const hasFoot = Astro.slots.has("foot");
+
+const cellPadding = compact
+  ? "[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2"
+  : "[&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3";
+---
+
+<div class:list={["overflow-x-auto rounded-xl border border-border bg-surface", className]}>
+  <table
+    class:list={[
+      "w-full border-collapse text-left text-sm text-ink",
+      "[&_thead]:border-b [&_thead]:border-border [&_thead]:bg-bg/70",
+      "[&_th]:text-xs [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-muted [&_th]:whitespace-nowrap",
+      "[&_tbody]:divide-y [&_tbody]:divide-border",
+      cellPadding,
+      striped && "[&_tbody_tr:nth-child(even)]:bg-bg/40",
+      hoverable && "[&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-bg/60",
+      bordered && "[&_th:not(:last-child)]:border-r [&_td:not(:last-child)]:border-r [&_th]:border-border [&_td]:border-border",
+    ]}
+  >
+    {caption && (
+      <caption class="border-b border-border bg-bg/40 px-4 py-2.5 text-left text-xs text-muted">
+        {caption}
+      </caption>
+    )}
+
+    {hasHead && (
+      <thead>
+        <slot name="head" />
+      </thead>
+    )}
+
+    {hasBody && (
+      <tbody>
+        <slot name="body" />
+      </tbody>
+    )}
+
+    {hasFoot && (
+      <tfoot>
+        <slot name="foot" />
+      </tfoot>
+    )}
+
+    {!hasHead && !hasBody && !hasFoot && <slot />}
+  </table>
+</div>

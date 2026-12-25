@@ -1,0 +1,140 @@
+---
+interface Props {
+  maxWidthClass?: string;
+  bodyMaxWidthClass?: string;
+  defaultCollapsed?: boolean;
+  class?: string;
+}
+
+const {
+  maxWidthClass = "max-w-6xl",
+  bodyMaxWidthClass = "",
+  defaultCollapsed = false,
+  class: className = "",
+} = Astro.props;
+
+const shellId = `ui-shell-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  id={shellId}
+  data-ui-shell
+  data-collapsed={defaultCollapsed ? "true" : "false"}
+  class:list={["group/shell min-h-screen flex flex-col bg-bg text-ink", className]}
+>
+  <slot name="navbar" />
+
+  <div class:list={["flex-1 flex min-w-0 relative w-full mx-auto", bodyMaxWidthClass]}>
+    <slot name="sidebar" />
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <main class:list={["flex-1 w-full mx-auto px-4 py-6 md:px-8 md:py-8", maxWidthClass]}>
+        <slot />
+      </main>
+
+      <footer class="py-4 text-xs text-muted">
+        <div
+          class:list={[
+            "w-full mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-2",
+            maxWidthClass,
+          ]}
+        >
+          <slot name="footer" />
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    if (!window.__uiThemeBound) {
+      window.__uiThemeBound = true;
+
+      const applyTheme = (mode) => {
+        const el = document.documentElement;
+        const isDark = mode === "dark";
+        el.classList.toggle("dark", isDark);
+        el.dataset.theme = mode;
+        try {
+          localStorage.setItem("ui-astro-theme", mode);
+        } catch {}
+      };
+
+      try {
+        const saved = localStorage.getItem("ui-astro-theme");
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else if (
+          !document.documentElement.hasAttribute("data-theme") &&
+          !document.documentElement.classList.contains("dark") &&
+          window.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ) {
+          applyTheme("dark");
+        }
+      } catch {}
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest?.("[data-theme-toggle]");
+        if (!btn) return;
+        const isDark =
+          document.documentElement.classList.contains("dark") ||
+          document.documentElement.dataset.theme === "dark";
+        applyTheme(isDark ? "light" : "dark");
+      });
+    }
+
+    if (!window.__uiShellBound) {
+      window.__uiShellBound = true;
+
+      const getOwnEl = (shell, selector) =>
+        [...shell.querySelectorAll(selector)].find(
+          (el) => el.closest("[data-ui-shell]") === shell
+        );
+
+      const setMobileOpen = (shell, open) => {
+        const sidebar = getOwnEl(shell, "[data-sidebar]");
+        const backdrop = getOwnEl(shell, "[data-sidebar-backdrop]");
+        const mobileBtn = getOwnEl(shell, "[data-mobile-open]");
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle("-translate-x-full", !open);
+        sidebar.classList.toggle("translate-x-0", open);
+        backdrop.classList.toggle("hidden", !open);
+        mobileBtn?.setAttribute("aria-expanded", String(open));
+      };
+
+      document.addEventListener("click", (e) => {
+        const mobileBtn = e.target.closest?.("[data-mobile-open]");
+        if (mobileBtn) {
+          const shell = mobileBtn.closest("[data-ui-shell]");
+          if (!shell) return;
+          const isOpen = mobileBtn.getAttribute("aria-expanded") === "true";
+          setMobileOpen(shell, !isOpen);
+          return;
+        }
+
+        const backdrop = e.target.closest?.("[data-sidebar-backdrop]");
+        if (backdrop) {
+          const shell = backdrop.closest("[data-ui-shell]");
+          if (shell) setMobileOpen(shell, false);
+          return;
+        }
+
+        const desktopBtn = e.target.closest?.("[data-desktop-toggle]");
+        if (desktopBtn) {
+          const shell = desktopBtn.closest("[data-ui-shell]");
+          if (!shell) return;
+          const next = shell.dataset.collapsed !== "true";
+          shell.dataset.collapsed = String(next);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        document.querySelectorAll("[data-ui-shell]").forEach((shell) => {
+          setMobileOpen(shell, false);
+        });
+      });
+    }
+  })();
+</script>

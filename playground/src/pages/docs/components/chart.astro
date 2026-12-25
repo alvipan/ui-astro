@@ -1,0 +1,152 @@
+﻿---
+import { Badge, Chart, Header, type ChartDatum } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const monthlyData: ChartDatum[] = [
+  { label: "Jan", value: 42 },
+  { label: "Feb", value: 68 },
+  { label: "Mar", value: 54 },
+  { label: "Apr", value: 89 },
+  { label: "Mei", value: 76 },
+  { label: "Jun", value: 112 },
+];
+
+const trafficData: ChartDatum[] = [
+  { label: "Organik", value: 520 },
+  { label: "Langsung", value: 280 },
+  { label: "Rujukan", value: 140 },
+  { label: "Sosial", value: 90 },
+];
+
+const barCode = `---
+import { Chart, type ChartDatum } from "ui-astro";
+
+const data: ChartDatum[] = [
+  { label: "Jan", value: 42 },
+  { label: "Feb", value: 68 },
+  { label: "Mar", value: 54 },
+  { label: "Apr", value: 89 },
+  { label: "Mei", value: 76 },
+  { label: "Jun", value: 112 },
+];
+---
+
+<Chart
+  type="bar"
+  data={data}
+  title="Kunjungan Bulanan"
+  subtitle="Jumlah sesi aktif sepanjang semester pertama"
+  unit="k"
+  showValues
+/>`;
+
+const lineAreaCode = `<Chart type="line" data={data} title="Tren Pertumbuhan (Line)" unit="k" />
+<Chart type="area" data={data} title="Tren Kumulatif (Area)" unit="k" showValues />`;
+
+const donutCode = `const trafficData: ChartDatum[] = [
+  { label: "Organik", value: 520 },
+  { label: "Langsung", value: 280 },
+  { label: "Rujukan", value: 140 },
+  { label: "Sosial", value: 90 },
+];
+
+<Chart
+  type="donut"
+  data={trafficData}
+  title="Sumber Trafik"
+  subtitle="Distribusi pengunjung bulan ini"
+  showLegend
+/>`;
+---
+
+<DocsLayout
+  title="Chart"
+  description="Visualisasi data SVG ringan tanpa pustaka eksternal. Mendukung tipe bar, line, area, dan donut dengan warna adaptif Light/Dark serta pembacaan nilai interaktif saat hover."
+  activeSlug="chart"
+>
+  <Header
+    eyebrow="Forms & Data"
+    title="Grafik SVG Ringan"
+    subtitle="Arahkan kursor ke batang, titik, atau irisan untuk melihat nilai langsung pada indikator kanan atas grafik."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Zero Dependency</Badge>
+      <Badge tone="subtle">4 Types</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Grafik Batang (bar)"
+    description="Ideal untuk membandingkan kategori atau metrik periodik. Aktifkan showValues untuk menampilkan label angka di atas batang."
+    lang="astro"
+    code={barCode}
+  >
+    <Chart
+      type="bar"
+      data={monthlyData}
+      title="Kunjungan Bulanan"
+      subtitle="Jumlah sesi aktif sepanjang semester pertama"
+      unit="k"
+      showValues
+    />
+  </DocSection>
+
+  <DocSection
+    title="Grafik Garis & Area (line / area)"
+    description="Gunakan line untuk tren bersih atau area untuk menekankan volume perubahan."
+    lang="astro"
+    code={lineAreaCode}
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <Chart type="line" data={monthlyData} title="Tren Pertumbuhan (Line)" unit="k" height={200} />
+      <Chart type="area" data={monthlyData} title="Tren Kumulatif (Area)" unit="k" height={200} showValues />
+    </div>
+  </DocSection>
+
+  <DocSection
+    title="Grafik Donat (donut)"
+    description="Menampilkan proporsi data dengan total di tengah cincin dan legenda interaktif di sampingnya."
+    lang="astro"
+    code={donutCode}
+  >
+    <Chart
+      type="donut"
+      data={trafficData}
+      title="Sumber Trafik"
+      subtitle="Distribusi pengunjung bulan ini"
+      showLegend
+    />
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (ChartDatum)</h2>
+    <PropsTable
+      rows={[
+        { name: "label", type: "string", description: "Label sumbu X atau nama irisan legenda." },
+        { name: "value", type: "number", description: "Nilai numerik data." },
+        { name: "color", type: "string?", description: "Warna CSS opsional untuk menimpa warna default." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "data", type: "ChartDatum[]", description: "Array data yang akan digambar." },
+        { name: "type", type: '"bar" | "line" | "area" | "donut"', defaultValue: '"bar"', description: "Jenis grafik." },
+        { name: "title", type: "string", description: "Judul grafik." },
+        { name: "subtitle", type: "string", description: "Deskripsi singkat di bawah judul." },
+        { name: "height", type: "number", defaultValue: "220", description: "Tinggi kanvas viewBox untuk grafik bar, line, dan area." },
+        { name: "showValues", type: "boolean", defaultValue: "false", description: "Menampilkan label nilai langsung di atas batang/titik." },
+        { name: "showGrid", type: "boolean", defaultValue: "true", description: "Menampilkan garis bantu horizontal dan sumbu Y." },
+        { name: "showLegend", type: "boolean", defaultValue: 'type === "donut"', description: "Menampilkan legenda pada grafik donut." },
+        { name: "unit", type: "string", defaultValue: '""', description: "Akhiran satuan (misalnya '%', 'k', 'ms')." },
+        { name: "valuePrefix", type: "string", defaultValue: '""', description: "Awalan nilai (misalnya 'Rp' atau '$')." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <figure>." },
+      ]}
+    />
+  </section>
+</DocsLayout>

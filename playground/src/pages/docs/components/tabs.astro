@@ -1,0 +1,165 @@
+---
+import { Badge, Header, Surface, Tabs, type TabItem } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicItems: TabItem[] = [
+  { id: "overview", label: "Ringkasan" },
+  { id: "specs", label: "Spesifikasi", badge: "3" },
+  { id: "activity", label: "Aktivitas" },
+];
+
+const pillItems: TabItem[] = [
+  { id: "monthly", label: "Bulanan" },
+  { id: "yearly", label: "Tahunan", badge: "-20%" },
+  { id: "enterprise", label: "Enterprise", disabled: true },
+];
+
+const basicCode = `---
+import { Tabs, type TabItem } from "ui-astro";
+
+const items: TabItem[] = [
+  { id: "overview", label: "Ringkasan" },
+  { id: "specs", label: "Spesifikasi", badge: "3" },
+  { id: "activity", label: "Aktivitas" },
+];
+---
+
+<Tabs items={items} ariaLabel="Detail produk">
+  <Fragment slot="overview">
+    <p class="text-sm text-muted">Ringkasan fitur utama aplikasi.</p>
+  </Fragment>
+  <Fragment slot="specs">
+    <p class="text-sm text-muted">Mendukung Astro 5, Tailwind v4, dan tema Light/Dark.</p>
+  </Fragment>
+  <Fragment slot="activity">
+    <p class="text-sm text-muted">Belum ada perubahan terbaru minggu ini.</p>
+  </Fragment>
+</Tabs>`;
+
+const pillCode = `const items: TabItem[] = [
+  { id: "monthly", label: "Bulanan" },
+  { id: "yearly", label: "Tahunan", badge: "-20%" },
+  { id: "enterprise", label: "Enterprise", disabled: true },
+];
+
+<Tabs items={items} defaultTab="yearly" variant="pill" ariaLabel="Paket harga">
+  <Fragment slot="monthly">Tagihan ditagih setiap bulan.</Fragment>
+  <Fragment slot="yearly">Hemat 20% dengan pembayaran tahunan.</Fragment>
+  <Fragment slot="enterprise">Hubungi tim kami untuk paket khusus.</Fragment>
+</Tabs>`;
+---
+
+<DocsLayout
+  title="Tabs"
+  description="Panel tab interaktif yang aksesibel dengan dua varian visual (underline dan pill), badge, tab nonaktif, dan navigasi keyboard penuh."
+  activeSlug="tabs"
+>
+  <Header
+    eyebrow="Forms & Overlays"
+    title="Navigasi Panel Tab"
+    subtitle="Mendukung role ARIA lengkap serta tombol panah kiri/kanan, Home, dan End."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">Keyboard Nav</Badge>
+      <Badge tone="subtle">Underline / Pill</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Varian Underline (Default)"
+    description="Cocok untuk perpindahan antar bagian di halaman detail, pengaturan, atau dokumentasi. Gunakan nama slot sesuai properti id pada TabItem."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface>
+      <Tabs items={basicItems} ariaLabel="Detail produk">
+        <Fragment slot="overview">
+          <p class="text-sm text-muted leading-relaxed">
+            Ringkasan fitur utama aplikasi. Klik tab lain atau tekan tombol panah kiri/kanan saat
+            fokus berada di tab.
+          </p>
+        </Fragment>
+        <Fragment slot="specs">
+          <ul class="list-disc pl-5 space-y-1 text-sm text-muted">
+            <li>Astro 5 &amp; Tailwind CSS v4</li>
+            <li>Zero framework runtime sisi klien</li>
+            <li>Mendukung Light &amp; Dark mode</li>
+          </ul>
+        </Fragment>
+        <Fragment slot="activity">
+          <p class="text-sm text-muted">Belum ada perubahan terbaru minggu ini.</p>
+        </Fragment>
+      </Tabs>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Varian Pill, defaultTab & Disabled"
+    description="Gunakan variant='pill' untuk switcher ringkas seperti periode tagihan atau mode tampilan."
+    lang="astro"
+    code={pillCode}
+  >
+    <Surface>
+      <Tabs items={pillItems} defaultTab="yearly" variant="pill" ariaLabel="Paket harga">
+        <Fragment slot="monthly">
+          <p class="text-sm text-muted">Tagihan ditagih secara fleksibel setiap bulan.</p>
+        </Fragment>
+        <Fragment slot="yearly">
+          <p class="text-sm text-muted">Hemat 20% dengan pembayaran tahunan di muka.</p>
+        </Fragment>
+        <Fragment slot="enterprise">
+          <p class="text-sm text-muted">Hubungi tim kami untuk paket khusus.</p>
+        </Fragment>
+      </Tabs>
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Navigasi Keyboard &amp; Aksesibilitas</h2>
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      <ul class="list-disc pl-5 space-y-1">
+        <li>
+          <kbd class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-xs text-ink">ArrowRight</kbd> /{" "}
+          <kbd class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-xs text-ink">ArrowLeft</kbd>{" "}
+          — berpindah ke tab aktif berikutnya/sebelumnya (otomatis melewati tab <code>disabled</code>).
+        </li>
+        <li>
+          <kbd class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-xs text-ink">Home</kbd> /{" "}
+          <kbd class="rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-xs text-ink">End</kbd>{" "}
+          — melompat ke tab pertama atau terakhir yang aktif.
+        </li>
+        <li>
+          Setiap tombol tab memiliki <code>role="tab"</code>, <code>aria-selected</code>, dan{" "}
+          <code>aria-controls</code> yang terhubung ke panel <code>role="tabpanel"</code>.
+        </li>
+      </ul>
+    </Surface>
+  </section>
+
+  <section class="space-y-3">
+    <h2>Tipe Data (TabItem)</h2>
+    <PropsTable
+      rows={[
+        { name: "id", type: "string", description: "Pengenal unik tab sekaligus nama slot panelnya." },
+        { name: "label", type: "string", description: "Teks yang tampil pada tombol tab." },
+        { name: "badge", type: "string?", description: "Label kecil opsional di samping teks tab." },
+        { name: "disabled", type: "boolean?", description: "Menonaktifkan tab sehingga tidak bisa diklik atau dipilih lewat keyboard." },
+      ]}
+    />
+  </section>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "items", type: "TabItem[]", description: "Daftar tab beserta ID slot panelnya." },
+        { name: "defaultTab", type: "string", description: "ID tab yang aktif saat pertama dimuat (default: tab pertama yang tidak disabled)." },
+        { name: "variant", type: '"underline" | "pill"', defaultValue: '"underline"', description: "Gaya visual bar tab." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Tab navigasi"', description: "Nilai atribut aria-label pada role='tablist'." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada kontainer luar." },
+      ]}
+    />
+  </section>
+</DocsLayout>

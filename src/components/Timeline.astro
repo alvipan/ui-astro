@@ -1,0 +1,50 @@
+---
+import type { TimelineItem } from "../index";
+
+interface Props {
+  items: TimelineItem[];
+  class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+
+const dotStyles: Record<NonNullable<TimelineItem["status"]>, string> = {
+  done: "bg-accent border-accent",
+  current: "bg-surface border-accent ring-4 ring-accent/20",
+  pending: "bg-surface border-border",
+  danger: "bg-red-500 border-red-500",
+};
+---
+
+<ol class:list={["relative space-y-6 border-l border-border pl-6", className]}>
+  {items.map((item) => {
+    const status = item.status ?? "pending";
+    return (
+      <li class="relative space-y-1.5">
+        <span
+          aria-hidden="true"
+          class:list={[
+            "absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2",
+            dotStyles[status],
+          ]}
+        />
+
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-sm font-semibold text-ink">{item.title}</h3>
+          {item.badge && (
+            <span class="rounded-full border border-border bg-bg px-2 py-0.5 text-[11px] font-medium text-muted">
+              {item.badge}
+            </span>
+          )}
+          {item.time && (
+            <time class="text-xs text-muted">{item.time}</time>
+          )}
+        </div>
+
+        {item.description && (
+          <p class="text-sm text-muted leading-relaxed">{item.description}</p>
+        )}
+      </li>
+    );
+  })}
+</ol>

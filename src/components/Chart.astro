@@ -1,0 +1,412 @@
+---
+import type { ChartDatum } from "../index";
+
+interface Props {
+  data: ChartDatum[];
+  type?: "bar" | "line" | "area" | "donut";
+  title?: string;
+  subtitle?: string;
+  height?: number;
+  showValues?: boolean;
+  showGrid?: boolean;
+  showLegend?: boolean;
+  unit?: string;
+  valuePrefix?: string;
+  class?: string;
+}
+
+const {
+  data,
+  type = "bar",
+  title,
+  subtitle,
+  height = 220,
+  showValues = false,
+  showGrid = true,
+  showLegend = type === "donut",
+  unit = "",
+  valuePrefix = "",
+  class: className = "",
+} = Astro.props;
+
+const palette = [
+  "var(--ui-accent)",
+  "#3b82f6",
+  "#f59e0b",
+  "#8b5cf6",
+  "#ec4899",
+  "#10b981",
+  "#64748b",
+];
+
+const formatVal = (val: number) =>
+  `${valuePrefix}${Number.isInteger(val) ? val : val.toFixed(1)}${unit}`;
+
+const gradId = `ui-chart-grad-${Math.random().toString(36).slice(2, 8)}`;
+
+// Cartesian geometry
+const vbW = 600;
+const vbH = Math.max(140, height);
+const pad = { top: showValues ? 26 : 18, right: 18, bottom: 32, left: 46 };
+const innerW = vbW - pad.left - pad.right;
+const innerH = vbH - pad.top - pad.bottom;
+
+const safeValues = data.map((d) => Math.max(0, d.value));
+const rawMax = Math.max(...safeValues, 0);
+const niceMax = rawMax === 0 ? 10 : Math.ceil(rawMax / 4) * 4;
+const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => ({
+  ratio: t,
+  value: Math.round(niceMax * t),
+  y: pad.top + innerH - innerH * t,
+}));
+
+const count = Math.max(data.length, 1);
+const barStep = innerW / count;
+const barWidth = Math.min(barStep * 0.62, 54);
+
+const bars = data.map((d, i) => {
+  const val = Math.max(0, d.value);
+  const h = (val / niceMax) * innerH;
+  const x = pad.left + i * barStep + (barStep - barWidth) / 2;
+  const y = pad.top + innerH - h;
+  return {
+    ...d,
+    val,
+    x,
+    y,
+    w: barWidth,
+    h,
+    cx: x + barWidth / 2,
+    color: d.color ?? "var(--ui-accent)",
+    formatted: formatVal(val),
+  };
+});
+
+const points = data.map((d, i) => {
+  const val = Math.max(0, d.value);
+  const x = data.length <= 1 ? pad.left + innerW / 2 : pad.left + (i / (data.length - 1)) * innerW;
+  const y = pad.top + innerH - (val / niceMax) * innerH;
+  return {
+    ...d,
+    val,
+    x,
+    y,
+    color: d.color ?? "var(--ui-accent)",
+    formatted: formatVal(val),
+  };
+});
+
+const linePath = points
+  .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+  .join(" ");
+
+const areaPath =
+  points.length > 0
+    ? `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(pad.top + innerH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(pad.top + innerH).toFixed(1)} Z`
+    : "";
+
+// Donut geometry
+const donutSize = 180;
+const r = 66;
+const cx = donutSize / 2;
+const cy = donutSize / 2;
+const circumference = 2 * Math.PI * r;
+const total = safeValues.reduce((acc, v) => acc + v, 0);
+
+let runningOffset = 0;
+const slices = data.map((d, i) => {
+  const val = Math.max(0, d.value);
+  const ratio = total > 0 ? val / total : 0;
+  const len = ratio * circumference;
+  const offset = runningOffset;
+  runningOffset += len;
+  return {
+    ...d,
+    val,
+    percent: Math.round(ratio * 100),
+    color: d.color ?? palette[i % palette.length],
+    dashArray: `${len.toFixed(2)} ${circumference.toFixed(2)}`,
+    dashOffset: (-offset).toFixed(2),
+    formatted: formatVal(val),
+  };
+});
+---
+
+<figure
+  data-ui-chart
+  class:list={[
+    "rounded-2xl border border-border bg-surface p-5 space-y-4",
+    className,
+  ]}
+>
+  {(title || subtitle || data.length > 0) && (
+    <figcaption class="flex flex-wrap items-start justify-between gap-2">
+      <div class="space-y-0.5 min-w-0">
+        {title && <h3 class="text-sm font-semibold text-ink">{title}</h3>}
+        {subtitle && <p class="text-xs text-muted">{subtitle}</p>}
+      </div>
+      <span
+        data-chart-readout
+        class="rounded-md border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted"
+      >
+        {data.length > 0 ? `Total: ${formatVal(total)}` : "Kosong"}
+      </span>
+    </figcaption>
+  )}
+
+  {type === "donut" ? (
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+      <svg
+        viewBox={`0 0 ${donutSize} ${donutSize}`}
+        class="h-44 w-44 shrink-0"
+        role="img"
+        aria-label={title ?? "Grafik donat"}
+      >
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke="var(--ui-border)"
+          stroke-width="20"
+        />
+        <g transform={`rotate(-90 ${cx} ${cy})`}>
+          {slices.map((s) => (
+            <circle
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill="none"
+              stroke={s.color}
+              stroke-width="20"
+              stroke-dasharray={s.dashArray}
+              stroke-dashoffset={s.dashOffset}
+              data-chart-item
+              data-chart-label={s.label}
+              data-chart-value={`${s.formatted} (${s.percent}%)`}
+              class="transition-opacity duration-150 hover:opacity-80 cursor-pointer"
+            >
+              <title>{`${s.label}: ${s.formatted} (${s.percent}%)`}</title>
+            </circle>
+          ))}
+        </g>
+        <text
+          x={cx}
+          y={cy - 4}
+          text-anchor="middle"
+          fill="var(--ui-ink)"
+          font-size="18"
+          font-weight="700"
+        >
+          {formatVal(total)}
+        </text>
+        <text
+          x={cx}
+          y={cy + 14}
+          text-anchor="middle"
+          fill="var(--ui-muted)"
+          font-size="11"
+        >
+          Total
+        </text>
+      </svg>
+
+      {showLegend && (
+        <ul class="w-full sm:w-auto min-w-44 space-y-2 text-xs">
+          {slices.map((s) => (
+            <li
+              data-chart-item
+              data-chart-label={s.label}
+              data-chart-value={`${s.formatted} (${s.percent}%)`}
+              class="flex items-center justify-between gap-4 rounded-lg px-2 py-1 hover:bg-bg transition-colors cursor-default"
+            >
+              <span class="flex items-center gap-2 min-w-0 text-ink">
+                <span
+                  class="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={`background-color: ${s.color}`}
+                />
+                <span class="truncate">{s.label}</span>
+              </span>
+              <span class="font-mono text-muted shrink-0">
+                {s.formatted} <span class="opacity-65">({s.percent}%)</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  ) : (
+    <div class="w-full overflow-x-auto">
+      <svg
+        viewBox={`0 0 ${vbW} ${vbH}`}
+        class="w-full min-w-[340px] h-auto"
+        role="img"
+        aria-label={title ?? `Grafik ${type}`}
+      >
+        {type === "area" && (
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--ui-accent)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--ui-accent)" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+        )}
+
+        {showGrid &&
+          yTicks.map((tick) => (
+            <g>
+              <line
+                x1={pad.left}
+                y1={tick.y}
+                x2={vbW - pad.right}
+                y2={tick.y}
+                stroke="var(--ui-border)"
+                stroke-width="1"
+                stroke-dasharray={tick.ratio === 0 ? undefined : "3 3"}
+              />
+              <text
+                x={pad.left - 8}
+                y={tick.y + 4}
+                text-anchor="end"
+                fill="var(--ui-muted)"
+                font-size="10"
+              >
+                {tick.value}
+              </text>
+            </g>
+          ))}
+
+        {type === "bar" &&
+          bars.map((b) => (
+            <g>
+              <rect
+                x={b.x}
+                y={b.y}
+                width={b.w}
+                height={Math.max(b.h, 0)}
+                rx="6"
+                ry="6"
+                fill={b.color}
+                data-chart-item
+                data-chart-label={b.label}
+                data-chart-value={b.formatted}
+                class="transition-opacity duration-150 hover:opacity-80 cursor-pointer"
+              >
+                <title>{`${b.label}: ${b.formatted}`}</title>
+              </rect>
+              {showValues && (
+                <text
+                  x={b.cx}
+                  y={b.y - 6}
+                  text-anchor="middle"
+                  fill="var(--ui-ink)"
+                  font-size="10"
+                  font-weight="600"
+                >
+                  {b.formatted}
+                </text>
+              )}
+              <text
+                x={b.cx}
+                y={vbH - 10}
+                text-anchor="middle"
+                fill="var(--ui-muted)"
+                font-size="10.5"
+              >
+                {b.label}
+              </text>
+            </g>
+          ))}
+
+        {(type === "line" || type === "area") && points.length > 0 && (
+          <g>
+            {type === "area" && (
+              <path d={areaPath} fill={`url(#${gradId})`} />
+            )}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="var(--ui-accent)"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            {points.map((p) => (
+              <g>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r="4.5"
+                  fill="var(--ui-surface)"
+                  stroke={p.color}
+                  stroke-width="2.25"
+                  data-chart-item
+                  data-chart-label={p.label}
+                  data-chart-value={p.formatted}
+                  class="cursor-pointer transition-opacity duration-150 hover:opacity-75"
+                >
+                  <title>{`${p.label}: ${p.formatted}`}</title>
+                </circle>
+                {showValues && (
+                  <text
+                    x={p.x}
+                    y={p.y - 10}
+                    text-anchor="middle"
+                    fill="var(--ui-ink)"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    {p.formatted}
+                  </text>
+                )}
+                <text
+                  x={p.x}
+                  y={vbH - 10}
+                  text-anchor="middle"
+                  fill="var(--ui-muted)"
+                  font-size="10.5"
+                >
+                  {p.label}
+                </text>
+              </g>
+            ))}
+          </g>
+        )}
+      </svg>
+    </div>
+  )}
+</figure>
+
+<script is:inline>
+  (() => {
+    if (window.__uiChartBound) return;
+    window.__uiChartBound = true;
+
+    const getReadout = (chart) => chart?.querySelector("[data-chart-readout]");
+
+    document.addEventListener("pointerover", (e) => {
+      const item = e.target.closest?.("[data-chart-item]");
+      if (!item) return;
+      const chart = item.closest("[data-ui-chart]");
+      const readout = getReadout(chart);
+      if (!readout) return;
+      if (!readout.dataset.defaultText) {
+        readout.dataset.defaultText = readout.textContent || "";
+      }
+      const label = item.getAttribute("data-chart-label") || "";
+      const val = item.getAttribute("data-chart-value") || "";
+      readout.textContent = `${label}: ${val}`;
+      readout.classList.add("text-accent", "border-accent/40");
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      const item = e.target.closest?.("[data-chart-item]");
+      if (!item) return;
+      const chart = item.closest("[data-ui-chart]");
+      const readout = getReadout(chart);
+      if (!readout || !readout.dataset.defaultText) return;
+      readout.textContent = readout.dataset.defaultText;
+      readout.classList.remove("text-accent", "border-accent/40");
+    });
+  })();
+</script>

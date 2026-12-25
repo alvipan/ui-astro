@@ -1,0 +1,119 @@
+---
+interface Props {
+  id: string;
+  title?: string;
+  subtitle?: string;
+  size?: "sm" | "md" | "lg";
+  dismissible?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  subtitle,
+  size = "md",
+  dismissible = true,
+  class: className = "",
+} = Astro.props;
+
+const sizes: Record<NonNullable<Props["size"]>, string> = {
+  sm: "max-w-sm",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+};
+
+const titleId = `${id}-title`;
+const hasFooter = Astro.slots.has("footer");
+---
+
+<dialog
+  id={id}
+  data-ui-dialog
+  data-dismissible={dismissible ? "true" : "false"}
+  aria-labelledby={title ? titleId : undefined}
+  class:list={[
+    "m-auto w-[calc(100%-2rem)] rounded-2xl border border-border bg-surface p-0 text-ink shadow-2xl",
+    "backdrop:bg-black/55 backdrop:backdrop-blur-[2px]",
+    sizes[size],
+    className,
+  ]}
+>
+  <div class="flex flex-col max-h-[85vh]">
+    {(title || subtitle || dismissible) && (
+      <header class="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+        <div class="min-w-0 space-y-1">
+          {title && (
+            <h2 id={titleId} class="text-base font-semibold tracking-tight text-ink">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p class="text-sm text-muted leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+        </div>
+
+        {dismissible && (
+          <button
+            type="button"
+            data-dialog-close
+            aria-label="Tutup dialog"
+            class="shrink-0 rounded-lg p-1 text-muted hover:bg-bg hover:text-ink transition-colors cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        )}
+      </header>
+    )}
+
+    <div class="overflow-y-auto px-5 py-4 text-sm text-muted leading-relaxed">
+      <slot />
+    </div>
+
+    {hasFooter && (
+      <footer class="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-bg/50 px-5 py-3.5">
+        <slot name="footer" />
+      </footer>
+    )}
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    if (window.__uiDialogBound) return;
+    window.__uiDialogBound = true;
+
+    document.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-dialog-open]");
+      if (openBtn) {
+        const targetId = openBtn.getAttribute("data-dialog-open");
+        const dialog = targetId ? document.getElementById(targetId) : null;
+        if (dialog instanceof HTMLDialogElement && !dialog.open) {
+          dialog.showModal();
+        }
+        return;
+      }
+
+      const closeBtn = e.target.closest("[data-dialog-close]");
+      if (closeBtn) {
+        const dialog = closeBtn.closest("dialog[data-ui-dialog]");
+        if (dialog instanceof HTMLDialogElement && dialog.open) {
+          dialog.close();
+        }
+        return;
+      }
+
+      if (
+        e.target instanceof HTMLDialogElement &&
+        e.target.hasAttribute("data-ui-dialog") &&
+        e.target.getAttribute("data-dismissible") === "true"
+      ) {
+        e.target.close();
+      }
+    });
+  })();
+</script>

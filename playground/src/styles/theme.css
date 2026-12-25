@@ -1,0 +1,19 @@
+/* src/styles/theme.css — impor setelah ui-astro/styles/tokens.css */
+:root {
+  --ui-bg: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-ink: #0f172a;
+  --ui-muted: #64748b;
+  --ui-accent: #2563eb;
+  --ui-border: #e2e8f0;
+}
+
+.dark,
+[data-theme="dark"] {
+  --ui-bg: #0b1120;
+  --ui-surface: #111827;
+  --ui-ink: #f8fafc;
+  --ui-muted: #94a3b8;
+  --ui-accent: #60a5fa;
+  --ui-border: #1e293b;
+}

@@ -1,0 +1,152 @@
+---
+import type { TocItem } from "../index";
+
+interface Props {
+  title?: string;
+  items?: TocItem[];
+  containerSelector?: string;
+  class?: string;
+}
+
+const {
+  title = "On this page",
+  items,
+  containerSelector = "[data-docs-content]",
+  class: className = "",
+} = Astro.props;
+
+const tocId = `ui-toc-${Math.random().toString(36).slice(2, 8)}`;
+const isAuto = !items;
+---
+
+<nav
+  id={tocId}
+  aria-label={title}
+  data-ui-toc
+  data-toc-auto={isAuto ? "true" : "false"}
+  data-toc-container={containerSelector}
+  class:list={["space-y-2.5 text-sm", className]}
+>
+  <p class="flex items-center gap-1.5 text-xs font-semibold text-ink">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted" aria-hidden="true">
+      <path d="M3 5h.01" />
+      <path d="M3 12h.01" />
+      <path d="M3 19h.01" />
+      <path d="M8 5h13" />
+      <path d="M8 12h13" />
+      <path d="M8 19h13" />
+    </svg>
+    <span>{title}</span>
+  </p>
+
+  <ul data-toc-list class="space-y-1 border-l border-border text-xs">
+    {items?.map((item) => (
+      <li>
+        <a
+          href={`#${item.id}`}
+          data-toc-link={item.id}
+          class:list={[
+            "block border-l-2 border-transparent -ml-px py-1 text-muted hover:text-ink transition-colors",
+            item.depth === 3 ? "pl-5" : "pl-3",
+          ]}
+        >
+          {item.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script is:inline>
+  (() => {
+    const slugify = (text) =>
+      text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-");
+
+    const setActive = (nav, id) => {
+      nav.querySelectorAll("[data-toc-link]").forEach((a) => {
+        const active = a.getAttribute("data-toc-link") === id;
+        a.classList.toggle("border-accent", active);
+        a.classList.toggle("text-accent", active);
+        a.classList.toggle("font-medium", active);
+        a.classList.toggle("border-transparent", !active);
+        a.classList.toggle("text-muted", !active);
+      });
+    };
+
+    document.querySelectorAll("[data-ui-toc]").forEach((nav) => {
+      if (nav.dataset.tocInitialized === "true") return;
+      nav.dataset.tocInitialized = "true";
+
+      const list = nav.querySelector("[data-toc-list]");
+      const isAuto = nav.getAttribute("data-toc-auto") === "true";
+      const selector = nav.getAttribute("data-toc-container") || "[data-docs-content]";
+
+      let headings = [];
+
+      if (isAuto && list) {
+        const container = document.querySelector(selector);
+        if (!container) {
+          nav.classList.add("hidden");
+          return;
+        }
+        headings = [...container.querySelectorAll("h2, h3")];
+        if (headings.length === 0) {
+          nav.classList.add("hidden");
+          return;
+        }
+
+        const used = new Set();
+        headings.forEach((el, idx) => {
+          if (!el.id) {
+            const base = slugify(el.textContent || "") || `section-${idx + 1}`;
+            let candidate = base;
+            let n = 2;
+            while (used.has(candidate) || document.getElementById(candidate)) {
+              candidate = `${base}-${n++}`;
+            }
+            el.id = candidate;
+          }
+          used.add(el.id);
+          el.classList.add("scroll-mt-8");
+
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = `#${el.id}`;
+          a.setAttribute("data-toc-link", el.id);
+          a.textContent = el.textContent?.trim() || "";
+          a.className = [
+            "block border-l-2 border-transparent -ml-px py-1 text-muted hover:text-ink transition-colors",
+            el.tagName === "H3" ? "pl-5" : "pl-3",
+          ].join(" ");
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      } else {
+        headings = [...nav.querySelectorAll("[data-toc-link]")]
+          .map((a) => document.getElementById(a.getAttribute("data-toc-link") || ""))
+          .filter(Boolean);
+      }
+
+      if (headings.length > 0 && "IntersectionObserver" in window) {
+        const firstId = headings[0].id;
+        setActive(nav, firstId);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible?.target?.id) {
+              setActive(nav, visible.target.id);
+            }
+          },
+          { rootMargin: "-10% 0px -75% 0px", threshold: 0 }
+        );
+
+        headings.forEach((h) => observer.observe(h));
+      }
+    });
+  })();
+</script>

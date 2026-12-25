@@ -1,0 +1,137 @@
+---
+import { Badge, Pagination, Header, Surface } from "ui-astro";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocSection from "../../../components/DocSection.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+
+const basicCode = `---
+import { Pagination } from "ui-astro";
+---
+
+<Pagination currentPage={4} totalPages={12} />`;
+
+const summaryCode = `<Pagination
+  currentPage={2}
+  totalPages={8}
+  totalItems={76}
+  pageSize={10}
+  hrefTemplate="/items?page={page}"
+/>`;
+
+const compactCode = `<Pagination
+  currentPage={1}
+  totalPages={5}
+  showEdges={false}
+  siblingCount={2}
+/>`;
+
+const eventCode = `document.addEventListener("ui-page-change", (e) => {
+  console.log("Pindah ke halaman:", e.detail.page);
+});`;
+---
+
+<DocsLayout
+  title="Pagination"
+  description="Kontrol paginasi bernomor untuk daftar maupun tabel data, mendukung ellipsis otomatis, mode tautan URL, ringkasan jumlah item, dan custom event."
+  activeSlug="pagination"
+>
+  <Header
+    eyebrow="Navigation"
+    title="Paginasi Daftar & Tabel"
+    subtitle="Otomatis menyesuaikan rentang angka dengan ellipsis (...) saat jumlah halaman banyak."
+  >
+    <Fragment slot="actions">
+      <Badge tone="accent">URL &amp; Event Mode</Badge>
+    </Fragment>
+  </Header>
+
+  <DocSection
+    title="Mode Interaktif (Button + Event)"
+    description="Saat hrefTemplate tidak diisi, tombol memancarkan CustomEvent 'ui-page-change' dengan detail { page }. Klik salah satu angka untuk melihat log status di bawah."
+    lang="astro"
+    code={basicCode}
+  >
+    <Surface class="space-y-3">
+      <div id="pagination-demo-wrap">
+        <Pagination currentPage={4} totalPages={12} />
+      </div>
+      <p id="pagination-demo-log" class="text-center text-xs text-muted">
+        Klik nomor halaman untuk menguji event <code>ui-page-change</code>.
+      </p>
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Mode Tautan (hrefTemplate) & Ringkasan Data"
+    description="Berikan totalItems dan pageSize untuk menampilkan keterangan rentang data yang sedang dilihat, serta hrefTemplate untuk pagination berbasis URL/SSR."
+    lang="astro"
+    code={summaryCode}
+  >
+    <Surface>
+      <Pagination
+        currentPage={2}
+        totalPages={8}
+        totalItems={76}
+        pageSize={10}
+        hrefTemplate="#page-{page}"
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Tanpa Tombol First/Last & siblingCount"
+    description="Nonaktifkan showEdges untuk tampilan lebih ringkas dan atur jumlah tetangga di kiri/kanan halaman aktif."
+    lang="astro"
+    code={compactCode}
+  >
+    <Surface>
+      <Pagination
+        currentPage={1}
+        totalPages={5}
+        showEdges={false}
+        siblingCount={2}
+      />
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Menangkap Event Perubahan Halaman"
+    description="Gunakan listener ini saat Pagination dipasangkan dengan tabel atau daftar yang difilter di sisi klien."
+    lang="js"
+    code={eventCode}
+    defaultTab="code"
+  >
+    <Surface class="text-sm text-muted">
+      Event <code>ui-page-change</code> bersifat <code>bubbles: true</code> sehingga bisa ditangkap
+      langsung pada elemen induk maupun <code>document</code>.
+    </Surface>
+  </DocSection>
+
+  <section class="space-y-3">
+    <h2>Props</h2>
+    <PropsTable
+      rows={[
+        { name: "currentPage", type: "number", description: "Nomor halaman yang sedang aktif (dimulai dari 1)." },
+        { name: "totalPages", type: "number", description: "Jumlah total halaman." },
+        { name: "hrefTemplate", type: "string", description: "Template URL dengan placeholder {page}, misalnya '/users?page={page}'. Bila diisi, tombol dirender sebagai <a>." },
+        { name: "siblingCount", type: "number", defaultValue: "1", description: "Jumlah tombol angka di kiri dan kanan halaman aktif." },
+        { name: "showEdges", type: "boolean", defaultValue: "true", description: "Menampilkan tombol lompat ke halaman pertama/terakhir pada layar sm+." },
+        { name: "totalItems", type: "number", description: "Total seluruh item untuk menampilkan ringkasan data." },
+        { name: "pageSize", type: "number", description: "Jumlah item per halaman (diperlukan bersama totalItems)." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Paginasi"', description: "Label aksesibilitas elemen <nav>." },
+        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+      ]}
+    />
+  </section>
+
+  <script is:inline>
+    (() => {
+      const wrap = document.getElementById("pagination-demo-wrap");
+      const log = document.getElementById("pagination-demo-log");
+      if (!wrap || !log) return;
+      wrap.addEventListener("ui-page-change", (e) => {
+        log.textContent = `Event ui-page-change diterima → halaman ${e.detail.page}`;
+      });
+    })();
+  </script>
+</DocsLayout>

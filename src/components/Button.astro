@@ -1,0 +1,94 @@
+---
+interface Props {
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  size?: "sm" | "md" | "lg";
+  type?: "button" | "submit" | "reset";
+  href?: string;
+  target?: string;
+  rel?: string;
+  disabled?: boolean;
+  fullWidth?: boolean;
+  id?: string;
+  ariaLabel?: string;
+  class?: string;
+  [key: `data-${string}`]: string | boolean | undefined;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  type = "button",
+  href,
+  target,
+  rel,
+  disabled = false,
+  fullWidth = false,
+  id,
+  ariaLabel,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const variants: Record<NonNullable<Props["variant"]>, string> = {
+  primary:
+    "bg-accent text-bg border border-transparent hover:opacity-90 active:opacity-80",
+  secondary:
+    "bg-surface text-ink border border-border hover:bg-bg hover:border-accent/40",
+  outline:
+    "bg-transparent text-accent border border-accent/40 hover:bg-accent/10",
+  ghost:
+    "bg-transparent text-muted border border-transparent hover:bg-bg hover:text-ink",
+  danger:
+    "bg-red-600 text-white border border-transparent hover:bg-red-700 active:bg-red-800",
+};
+
+const sizes: Record<NonNullable<Props["size"]>, string> = {
+  sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
+  md: "h-9 px-4 text-sm gap-2 rounded-lg",
+  lg: "h-11 px-5 text-sm gap-2 rounded-xl",
+};
+
+const sharedClasses = [
+  "inline-flex items-center justify-center font-medium whitespace-nowrap transition-all cursor-pointer",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+  "disabled:opacity-50 disabled:pointer-events-none",
+  variants[variant],
+  sizes[size],
+  fullWidth && "w-full",
+  href && disabled && "opacity-50 pointer-events-none",
+  className,
+];
+
+const computedRel = target === "_blank" && !rel ? "noopener noreferrer" : rel;
+---
+
+{href ? (
+  <a
+    id={id}
+    href={disabled ? undefined : href}
+    target={target}
+    rel={computedRel}
+    aria-label={ariaLabel}
+    aria-disabled={disabled ? "true" : undefined}
+    tabindex={disabled ? -1 : undefined}
+    class:list={sharedClasses}
+    {...rest}
+  >
+    <slot name="icon-start" />
+    <slot />
+    <slot name="icon-end" />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    class:list={sharedClasses}
+    {...rest}
+  >
+    <slot name="icon-start" />
+    <slot />
+    <slot name="icon-end" />
+  </button>
+)}
