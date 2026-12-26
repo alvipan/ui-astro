@@ -84,7 +84,7 @@ export const DOCS_META: DocMeta[] = [
   {
     slug: "breadcrumb",
     name: "Breadcrumb",
-    summary: "Jejak navigasi hierarki halaman dengan pemisah chevron Lucide atau slash.",
+    summary: "Jejak navigasi hierarki halaman dengan pemisah chevron SVG atau slash.",
     group: "Navigation",
     href: "/docs/components/breadcrumb",
   },
@@ -147,7 +147,7 @@ export const DOCS_META: DocMeta[] = [
   {
     slug: "avatar",
     name: "Avatar",
-    summary: "Foto profil pengguna dengan fallback inisial otomatis, ikon Lucide, bentuk, dan indikator status.",
+    summary: "Foto profil pengguna dengan fallback inisial otomatis, ikon default, bentuk, dan indikator status.",
     group: "Primitives",
     href: "/docs/components/avatar",
   },
@@ -238,7 +238,7 @@ export const DOCS_META: DocMeta[] = [
   {
     slug: "checkbox",
     name: "Checkbox",
-    summary: "Checkbox kustom dengan ikon Lucide Check/Minus (indeterminate), label, deskripsi, dan error.",
+    summary: "Checkbox kustom dengan ikon Check/Minus (indeterminate), label, deskripsi, dan error.",
     group: "Forms & Data",
     href: "/docs/components/checkbox",
   },

@@ -1,12 +1,19 @@
 ---
-import { Badge, Header, Surface } from "@asvia/ui-astro";
+import { Alert, Badge, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocSection from "../../components/DocSection.astro";
 
-const installCode = `pnpm install
-pnpm approve-builds
-pnpm --filter playground exec astro sync
-pnpm --filter playground dev`;
+const installCode = `# pnpm (direkomendasikan)
+pnpm add @asvia/ui-astro
+
+# npm
+npm install @asvia/ui-astro
+
+# yarn
+yarn add @asvia/ui-astro`;
+
+const optionalIconCode = `# Opsional: pasang hanya jika ingin memakai ikon Lucide bersama <Icon />
+pnpm add @lucide/astro`;
 
 const usageCode = `---
 import "@asvia/ui-astro/styles/tokens.css";
@@ -23,19 +30,27 @@ const navGroups: NavGroup[] = [
 ];
 ---
 
-<body class="ui-body antialiased">
-  <Shell>
-    <Navbar slot="navbar" brandName="MyApp" />
-    <Sidebar slot="sidebar">
-      <Nav groups={navGroups} />
-    </Sidebar>
-    <Surface class="p-5">Konten utama aplikasi</Surface>
-    <Fragment slot="footer">
-      <span>MyApp</span>
-      <span>Dibangun dengan @asvia/ui-astro</span>
-    </Fragment>
-  </Shell>
-</body>`;
+<!doctype html>
+<html lang="id" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyApp</title>
+  </head>
+  <body class="ui-body antialiased">
+    <Shell>
+      <Navbar slot="navbar" brandName="MyApp" />
+      <Sidebar slot="sidebar">
+        <Nav groups={navGroups} />
+      </Sidebar>
+      <Surface>Konten utama aplikasi</Surface>
+      <Fragment slot="footer">
+        <span>MyApp</span>
+        <span>Dibangun dengan @asvia/ui-astro</span>
+      </Fragment>
+    </Shell>
+  </body>
+</html>`;
 
 const tokensSourceCode = `@import "tailwindcss";
 @source "../components/**/*.astro";
@@ -73,50 +88,63 @@ const antiFoucCode = `<script is:inline>
   })();
 </script>`;
 
-const checkCode = `pnpm --filter playground exec astro sync
+const checkCode = `pnpm exec astro sync
 pnpm exec astro check
 pnpm build`;
 ---
 
 <DocsLayout
   title="Get Started"
-  description="Langkah instalasi, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama @asvia/ui-astro."
+  description="Langkah instalasi dari npm, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama @asvia/ui-astro."
   activeSlug="get-started"
 >
   <Header
     eyebrow="Onboarding"
-    title="Menyiapkan @asvia/ui-astro"
-    subtitle="Ikuti urutan ini agar impor komponen, tipe Astro, dan utility Tailwind v4 terbaca dengan benar."
+    title="Memulai dengan @asvia/ui-astro"
+    subtitle="Pasang paket dari npm, impor token tema sekali, lalu langsung rakit komponen di proyek Astro 5 + Tailwind v4 kamu."
   >
     <Fragment slot="actions">
-      <Badge tone="accent">Astro 5 + Tailwind v4</Badge>
+      <Badge tone="accent">v0.1.0</Badge>
+      <Badge tone="subtle">Astro 5 + Tailwind v4</Badge>
     </Fragment>
   </Header>
 
+  <Alert tone="info" title="Persyaratan">
+    Pastikan proyek kamu sudah menggunakan <code>astro ^5.0.0</code> dan{" "}
+    <code>tailwindcss ^4.0.0</code> (sebagai peer dependencies).
+  </Alert>
+
   <DocSection
-    title="Instalasi & Menjalankan"
-    description="Instal dependensi workspace, sinkronkan tipe Astro, lalu jalankan dev server dokumentasi."
-    lang="powershell"
+    title="Instalasi dari npm"
+    description="Pasang @asvia/ui-astro menggunakan package manager pilihanmu."
+    lang="bash"
     filename="terminal"
     code={installCode}
     defaultTab="code"
   >
-    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
-      <p>
-        <strong class="text-ink">Kenapa perlu <code>astro sync</code>?</strong> Astro menghasilkan
-        definisi tipe rute dan komponen di folder <code>.astro/</code> sehingga autocomplete dan
-        pemeriksaan tipe bekerja akurat.
-      </p>
-      <p>
-        Jalankan <code class="font-mono text-ink">astro check</code> untuk memvalidasi ekspor dan
-        tipe komponen sebelum membangun proyek.
-      </p>
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      Paket ini tidak memiliki dependensi runtime tambahan. Semua ikon bawaan komponen sudah
+      menggunakan SVG inline.
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Impor di Halaman"
-    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari root paket @asvia/ui-astro."
+    title="Ikon Opsional (@lucide/astro)"
+    description="Lewati langkah ini jika kamu hanya memakai ikon bawaan atau SVG inline kustom."
+    lang="bash"
+    filename="terminal"
+    code={optionalIconCode}
+    defaultTab="code"
+  >
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      Lihat halaman <a href="/docs/components/icon" class="text-accent hover:underline">Icon</a>{" "}
+      untuk contoh pemakaian dengan <code>@lucide/astro</code> maupun slot SVG inline.
+    </Surface>
+  </DocSection>
+
+  <DocSection
+    title="Impor di Halaman atau Layout"
+    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari @asvia/ui-astro."
     lang="astro"
     filename="src/pages/index.astro"
     code={usageCode}
@@ -137,19 +165,17 @@ pnpm build`;
 
   <DocSection
     title="Konfigurasi @source Tailwind v4"
-    description="Pastikan utility class di dalam komponen @asvia/ui-astro ikut dipindai oleh compiler Tailwind v4."
+    description="File @asvia/ui-astro/styles/tokens.css sudah menyertakan @source agar seluruh utility di dalam komponen ikut terkompilasi."
     lang="css"
-    filename="src/styles/tokens.css"
+    filename="@asvia/ui-astro/styles/tokens.css"
     code={tokensSourceCode}
     defaultTab="code"
   >
-    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
-      <p>
-        Saat paket dikonsumsi lewat <code class="font-mono text-ink">node_modules</code> atau
-        workspace monorepo, direktif <code class="font-mono text-ink">@source</code> memastikan
-        seluruh utility seperti <code class="font-mono text-ink">px-*</code>,{" "}
-        <code class="font-mono text-ink">py-*</code>, dan varian responsif tetap ikut terkompilasi.
-      </p>
+    <Surface class="p-5 text-sm text-muted leading-relaxed">
+      Saat paket dikonsumsi lewat <code class="font-mono text-ink">node_modules</code>, direktif{" "}
+      <code class="font-mono text-ink">@source</code> memastikan seluruh utility seperti{" "}
+      <code class="font-mono text-ink">px-*</code>, <code class="font-mono text-ink">py-*</code>,
+      dan varian responsif tetap terbaca oleh Tailwind v4.
     </Surface>
   </DocSection>
 
@@ -208,15 +234,15 @@ pnpm build`;
 
   <DocSection
     title="Verifikasi Tipe & Build"
-    description="Jalankan pemeriksaan tipe dan build produksi sebelum merilis perubahan atau mengintegrasikan paket ke aplikasi."
-    lang="powershell"
-    filename="verify"
+    description="Jalankan pemeriksaan tipe Astro dan build produksi di proyek kamu."
+    lang="bash"
+    filename="terminal"
     code={checkCode}
     defaultTab="code"
   >
     <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
       <p>
-        Pastikan ketiga perintah berjalan tanpa error sebelum paket digunakan di aplikasi produksi.
+        Pastikan ketiga perintah berjalan tanpa error sebelum aplikasi dirilis ke produksi.
       </p>
       <p>
         Untuk panduan lengkap mengenai setiap variabel warna, tipografi, scrollbar modern, sub-tema

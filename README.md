@@ -1,5 +1,10 @@
 # @asvia/ui-astro
 
+[![npm version](https://img.shields.io/npm/v/@asvia/ui-astro.svg)](https://www.npmjs.com/package/@asvia/ui-astro)
+[![license](https://img.shields.io/npm/l/@asvia/ui-astro.svg)](./LICENSE)
+![Astro 5](https://img.shields.io/badge/Astro-5-FF5D01)
+![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8)
+
 Koleksi **36 komponen UI berbasis Astro 5 dan Tailwind CSS v4** yang ringan, modular, aksesibel, dan siap digunakan untuk berbagai jenis aplikasi web—mulai dari dashboard, situs dokumentasi, portal konten, hingga landing page.
 
 Paket ini dirancang netral (tidak terikat pada brand, layanan autentikasi, atau skema data tertentu) serta **tanpa runtime framework JavaScript sisi klien**.
@@ -10,60 +15,26 @@ Paket ini dirancang netral (tidak terikat pada brand, layanan autentikasi, atau 
 - **Komposisi Berbasis Slot** — kerangka `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, dan `Card` berdiri sendiri sehingga mudah dirakit ulang sesuai kebutuhan.
 - **Light & Dark Theme + Anti-FOUC** — menggunakan CSS custom properties (`--ui-*`) dan varian Tailwind `dark:*` (`.dark` maupun `[data-theme="dark"]`) dengan persistensi `localStorage` (`ui-astro-theme`).
 - **Syntax Highlighting Bawaan** — komponen `Code` terintegrasi dengan Shiki dual-theme (`github-light` & `github-dark-dimmed`) lewat `astro:components`, nomor baris CSS yang tidak ikut tersalin, dan tombol copy.
-- **Ikon Opsional (Zero Lock-in)** — komponen inti menggunakan SVG inline bawaan tanpa dependensi eksternal. `@lucide/astro` bersifat opsional (hanya dipasang di aplikasi konsumen atau `playground` bila ingin memakai ikon Lucide).
+- **Ikon Opsional (Zero Lock-in)** — komponen inti menggunakan SVG inline bawaan tanpa dependensi eksternal. `@lucide/astro` bersifat opsional (pasang terpisah di proyek konsumen bila ingin memakai ikon Lucide).
 - **Scrollbar Modern & Dukungan RTL** — scrollbar tipis adaptif tema dan dukungan arah teks `auto`, `ltr`, dan `rtl` pada `ProseBlock`.
 - **Aksesibel** — label terhubung, atribut ARIA, focus ring yang jelas, `Escape` untuk menutup dialog/popover/drawer, serta navigasi keyboard pada `Tabs` dan `Select`.
 
 ## Persyaratan
 
-- Node.js & `pnpm`
 - `astro`: `^5.0.0`
 - `tailwindcss`: `^4.0.0`
 
-## Struktur Repositori
-
-```text
-@asvia/ui-astro/
-├── package.json              # Paket utama @asvia/ui-astro (tanpa dependensi runtime)
-├── pnpm-workspace.yaml
-├── src/
-│   ├── index.ts              # Barrel export komponen & tipe publik
-│   ├── components/           # 36 komponen .astro + index.ts
-│   └── styles/
-│       └── tokens.css        # Token warna Light/Dark, @theme, scrollbar, Shiki
-└── playground/               # Landing page & dokumentasi katalog interaktif
-    ├── package.json          # @lucide/astro hanya dipasang di sini
-    └── src/
-        ├── layouts/
-        │   └── DocsLayout.astro
-        ├── lib/
-        │   └── docs-nav.ts
-        └── pages/
-            ├── index.astro   # Landing page showcase
-            └── docs/
-                ├── introduction.astro
-                ├── get-started.astro
-                ├── tokens.astro
-                └── components/*.astro
-```
-
-## Instalasi & Perintah
+## Instalasi
 
 ```bash
-# Instal seluruh dependensi workspace
-pnpm install
+# pnpm (direkomendasikan)
+pnpm add @asvia/ui-astro
 
-# Jalankan situs dokumentasi (playground) di mode development
-pnpm dev
+# npm
+npm install @asvia/ui-astro
 
-# Pemeriksaan tipe & diagnostik Astro (root)
-pnpm typecheck
-
-# Pemeriksaan tipe playground
-pnpm --filter playground exec astro check
-
-# Build produksi situs dokumentasi ke playground/dist/
-pnpm build
+# yarn
+yarn add @asvia/ui-astro
 ```
 
 ## Pemakaian Cepat
@@ -132,7 +103,7 @@ const navGroups: NavGroup[] = [
 
 ## Kustomisasi Token Tema
 
-Seluruh komponen membaca enam variabel warna utama dari `src/styles/tokens.css`. Timpa nilainya setelah mengimpor `tokens.css` untuk menyesuaikan palet warna aplikasi:
+Seluruh komponen membaca enam variabel warna utama dari `@asvia/ui-astro/styles/tokens.css`. Timpa nilainya setelah mengimpor `tokens.css` untuk menyesuaikan palet warna aplikasi:
 
 | Variabel CSS | Utility Tailwind | Light | Dark | Kegunaan |
 | --- | --- | --- | --- | --- |
@@ -218,16 +189,58 @@ Untuk menghindari bug parser `@astrojs/compiler` 2.x saat memakai beberapa kompo
 </Table>
 ```
 
-## Dokumentasi Interaktif
-
-Setelah menjalankan `pnpm dev`, buka:
-
-- `/` — Landing page & live showcase interaktif
-- `/docs/introduction` — Gambaran arsitektur & kategori komponen
-- `/docs/get-started` — Panduan instalasi & konfigurasi `@source` Tailwind v4
-- `/docs/tokens` — Referensi lengkap token tema, tipografi, scrollbar, dan Shiki
-- `/docs/components/<nama>` — Halaman dokumentasi setiap komponen beserta preview, contoh kode, slot, dan tabel props
-
 ## Tipe TypeScript yang Diekspor
 
 `AlignMode`, `TextSegment`, `TranslationsByLang`, `EntryType`, `NavItem`, `NavGroup`, `TabItem`, `BreadcrumbItem`, `PageNavLink`, `SelectOption`, `TimelineItem`, `TocItem`, `ChartDatum`.
+
+## Pengembangan Lokal (Repositori)
+
+```text
+ui-astro/
+├── package.json              # Paket utama @asvia/ui-astro (tanpa dependensi runtime)
+├── pnpm-workspace.yaml
+├── src/
+│   ├── index.ts              # Barrel export komponen & tipe publik
+│   ├── components/           # 36 komponen .astro + index.ts
+│   └── styles/
+│       └── tokens.css        # Token warna Light/Dark, @theme, scrollbar, Shiki
+└── playground/               # Landing page & dokumentasi katalog interaktif
+    ├── package.json          # @lucide/astro hanya dipasang di sini
+    └── src/
+        ├── layouts/DocsLayout.astro
+        ├── lib/docs-nav.ts
+        └── pages/
+            ├── index.astro   # Landing page showcase
+            └── docs/
+                ├── introduction.astro
+                ├── get-started.astro
+                ├── tokens.astro
+                └── components/*.astro
+```
+
+```bash
+# Instal dependensi workspace
+pnpm install
+
+# Jalankan situs dokumentasi (playground) di mode development
+pnpm dev
+
+# Pemeriksaan tipe & diagnostik Astro (root & playground)
+pnpm typecheck
+pnpm --filter playground exec astro check
+
+# Build produksi situs dokumentasi ke playground/dist/
+pnpm build
+```
+
+Rute dokumentasi lokal setelah menjalankan `pnpm dev`:
+
+- `/` — Landing page & live showcase interaktif
+- `/docs/introduction` — Gambaran arsitektur & kategori komponen
+- `/docs/get-started` — Panduan instalasi & konfigurasi Tailwind v4
+- `/docs/tokens` — Referensi lengkap token tema, tipografi, scrollbar, dan Shiki
+- `/docs/components/<nama>` — Halaman dokumentasi setiap komponen
+
+## Lisensi
+
+[MIT](./LICENSE) © 2026 Asvia
