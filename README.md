@@ -195,18 +195,26 @@ Untuk menghindari bug parser `@astrojs/compiler` 2.x saat memakai beberapa kompo
 
 ## Pengembangan Lokal (Repositori)
 
+Paket yang dipublikasikan ke npmjs hanya menyertakan `src/`, `package.json`, `README.md`, dan `LICENSE` (diatur lewat `"files": ["src"]` dan `.npmignore`). Direktori `playground/` bersifat privat dan **tidak ikut terpublish ke npmjs**.
+
 ```text
 ui-astro/
 ├── package.json              # Paket utama @asvia/ui-astro (tanpa dependensi runtime)
+├── .npmignore                # Mengecualikan playground/ & berkas pengembangan dari npm
 ├── pnpm-workspace.yaml
 ├── src/
 │   ├── index.ts              # Barrel export komponen & tipe publik
 │   ├── components/           # 36 komponen .astro + index.ts
 │   └── styles/
 │       └── tokens.css        # Token warna Light/Dark, @theme, scrollbar, Shiki
-└── playground/               # Landing page & dokumentasi katalog interaktif
+└── playground/               # Landing page & dokumentasi katalog (tidak dipublikasikan ke npm)
     ├── package.json          # @lucide/astro hanya dipasang di sini
+    ├── public/
+    │   ├── favicon.png       # Favicon & logo brand
+    │   └── og-image.png      # Gambar Open Graph / preview media sosial
     └── src/
+        ├── components/
+        │   └── SeoHead.astro # Meta tag SEO, favicon, Open Graph & Twitter Card
         ├── layouts/DocsLayout.astro
         ├── lib/docs-nav.ts
         └── pages/

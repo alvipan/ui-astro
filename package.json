@@ -1,6 +1,6 @@
 {
   "name": "@asvia/ui-astro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Koleksi komponen UI Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme.",
   "type": "module",
   "license": "MIT",

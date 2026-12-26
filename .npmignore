@@ -1,0 +1,13 @@
+# Jangan pernah ikut mempublikasikan playground / dokumentasi lokal ke npmjs
+playground/
+.astro/
+dist/
+tsconfig.json
+pnpm-workspace.yaml
+pnpm-lock.yaml
+.gitignore
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

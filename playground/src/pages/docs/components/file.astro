@@ -24,7 +24,7 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
 
 <DocsLayout
   title="File"
-  description="Baris item berkas atau lampiran dengan pemilihan ikon Lucide otomatis per tipe, metadata, tautan unduh, dan slot actions."
+  description="Baris item berkas atau lampiran dengan pemilihan ikon SVG otomatis per tipe, metadata, tautan unduh, dan slot actions."
   activeSlug="file"
 >
   <Header
@@ -33,7 +33,7 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
     subtitle="Cocok untuk daftar dokumen, arsip unduhan, lampiran pesan, atau penjelajah folder sederhana."
   >
     <Fragment slot="actions">
-      <Badge tone="accent">Lucide Icons</Badge>
+      <Badge tone="accent">SVG Icons</Badge>
       <Badge tone="subtle">6 Types</Badge>
     </Fragment>
   </Header>
@@ -73,7 +73,7 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "icon", type: "slot", description: "Mengganti ikon Lucide otomatis di sisi kiri." },
+        { name: "icon", type: "slot", description: "Mengganti ikon bawaan otomatis di sisi kiri." },
         { name: "actions", type: "slot", description: "Tombol/badge di sisi kanan baris berkas." },
       ]}
     />

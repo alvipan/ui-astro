@@ -19,6 +19,7 @@ import {
   type PageNavLink,
 } from "@asvia/ui-astro";
 import { buildDocsNavGroups, DOCS_META } from "../lib/docs-nav";
+import SeoHead from "../components/SeoHead.astro";
 
 interface Props {
   title: string;
@@ -67,9 +68,11 @@ const nextDoc: PageNavLink | undefined =
 <!doctype html>
 <html lang="id" class="dark" data-theme="dark">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} — Ui-astro</title>
+    <SeoHead
+      title={`${title} — @asvia/ui-astro`}
+      description={description}
+      type="article"
+    />
     <script is:inline>
       (() => {
         try {
@@ -95,6 +98,14 @@ const nextDoc: PageNavLink | undefined =
         showCollapseButton={false}
         class="md:hidden"
       >
+        <img
+          slot="brand-icon"
+          src="/favicon.png"
+          alt="Logo @asvia/ui-astro"
+          width="24"
+          height="24"
+          class="h-6 w-6 rounded-md object-contain shrink-0"
+        />
         <Badge slot="end" tone="accent">docs</Badge>
       </Navbar>
 
@@ -106,12 +117,16 @@ const nextDoc: PageNavLink | undefined =
         <div slot="header" class="space-y-4">
           <div class="hidden md:flex items-center justify-between px-1 pt-1">
             <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-ink text-lg">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-accent/15 text-accent text-xs font-bold">
-                Ui
-              </span>
+              <img
+                src="/favicon.png"
+                alt="Logo @asvia/ui-astro"
+                width="24"
+                height="24"
+                class="h-6 w-6 rounded-md object-contain shrink-0"
+              />
               <span>Ui-astro</span>
             </a>
-            <Badge tone="subtle">v0.1</Badge>
+            <Badge tone="subtle">v0.1.1</Badge>
           </div>
 
           <!-- Quick Search (Ctrl K) -->

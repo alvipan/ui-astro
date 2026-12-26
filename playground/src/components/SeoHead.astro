@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "Koleksi 36 komponen UI Astro 5 dan Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme.",
+  image = "/og-image.png",
+  imageAlt = "@asvia/ui-astro — Koleksi komponen UI Astro 5 dan Tailwind CSS v4",
+  type = "website",
+  noindex = false,
+} = Astro.props;
+
+const siteName = "@asvia/ui-astro";
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
+const ogImageUrl = Astro.site ? new URL(image, Astro.site).href : image;
+const keywords =
+  "astro, astro 5, astro components, ui library, tailwindcss, tailwind v4, design system, dark mode, rtl, @asvia/ui-astro";
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+
+<!-- Primary SEO -->
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="author" content="Asvia" />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)" />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1344" />
+<meta property="og:image:height" content="756" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />

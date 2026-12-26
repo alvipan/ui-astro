@@ -46,6 +46,7 @@ import {
   type TimelineItem,
 } from "@asvia/ui-astro";
 import { DOC_GROUPS, DOCS_META } from "../lib/docs-nav";
+import SeoHead from "../components/SeoHead.astro";
 
 const componentGroups = DOC_GROUPS.filter((g) => g !== "Getting Started");
 const componentCount = DOCS_META.filter((item) => item.group !== "Getting Started").length;
@@ -154,10 +155,10 @@ const features = [
   },
   {
     icon: Package,
-    title: "Ikon Lucide Tree-Shakeable",
+    title: "Zero Lock-in & Ikon Opsional",
     description:
-      "Terintegrasi dengan @lucide/astro lewat wrapper Icon agar hanya ikon yang benar-benar dipakai yang masuk ke hasil build.",
-    badge: "Lucide",
+      "Semua ikon kecil bawaan memakai SVG inline tanpa dependensi eksternal. @lucide/astro bersifat opsional lewat wrapper Icon.",
+    badge: "Opsional",
   },
 ];
 ---
@@ -165,14 +166,9 @@ const features = [
 <!doctype html>
 <html lang="id" class="dark" data-theme="dark">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@asvia/ui-astro — Komponen UI Astro &amp; Tailwind CSS v4</title>
-
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <meta
-      name="description"
-      content="Kumpulan komponen Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme."
+    <SeoHead
+      title="@asvia/ui-astro — Komponen UI Astro 5 & Tailwind CSS v4"
+      description="Koleksi 36 komponen UI Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme."
     />
     <script is:inline>
       (() => {
@@ -197,12 +193,14 @@ const features = [
         showThemeToggle={false}
         class="bg-bg/80 backdrop-blur-md"
       >
-        <span
+        <img
           slot="brand-icon"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-accent text-xs font-bold"
-        >
-          <img src="/favicon.png" class="w-8 h-8" title=""Ui-astro/>
-        </span>
+          src="/favicon.png"
+          alt="Logo @asvia/ui-astro"
+          width="28"
+          height="28"
+          class="h-7 w-7 rounded-lg object-contain shrink-0"
+        />
 
         <div slot="end" class="flex items-center gap-1.5 sm:gap-2">
           <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 mr-1">
