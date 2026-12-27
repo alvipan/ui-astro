@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Button, Divider, Popover, Header, Surface, Switch } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -9,43 +9,43 @@ import { Button, Popover } from "@asvia/ui-astro";
 ---
 
 <Popover placement="bottom-start">
-  <Button slot="trigger" variant="secondary">Info Proyek</Button>
+  <Button slot="trigger" variant="secondary">Project Info</Button>
   <div class="space-y-1.5">
-    <p class="font-semibold text-ink">Workspace Produksi</p>
+    <p class="font-semibold text-ink">Production Workspace</p>
     <p class="text-xs text-muted leading-relaxed">
-      Seluruh perubahan pada cabang utama akan dipublikasikan otomatis.
+      All changes on the main branch will be published automatically.
     </p>
   </div>
 </Popover>`;
 
 const interactiveCode = `<Popover placement="bottom-end" widthClass="w-80">
-  <Button slot="trigger" variant="outline">Opsi Tampilan</Button>
+  <Button slot="trigger" variant="outline">Display Options</Button>
   <div class="space-y-3">
-    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Preferensi</p>
-    <Switch size="sm" label="Tampilkan badge status" checked />
-    <Switch size="sm" label="Mode ringkas" />
+    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Preferences</p>
+    <Switch size="sm" label="Show status badge" checked />
+    <Switch size="sm" label="Compact mode" />
     <Divider />
     <div class="flex justify-end">
-      <Button size="sm" variant="primary">Terapkan</Button>
+      <Button size="sm" variant="primary">Apply</Button>
     </div>
   </div>
 </Popover>`;
 
 const topCode = `<Popover placement="top-start">
-  <Button slot="trigger" size="sm" variant="secondary">Buka di Atas</Button>
-  <p class="text-xs text-muted">Panel muncul di atas tombol pemicu.</p>
+  <Button slot="trigger" size="sm" variant="secondary">Open above</Button>
+  <p class="text-xs text-muted">Panel appears above the trigger button.</p>
 </Popover>`;
 ---
 
 <DocsLayout
   title="Popover"
-  description="Panel konten mengambang interaktif klik-untuk-buka dengan empat arah penempatan, penutupan otomatis saat klik luar atau tekan Escape."
+  description="Interactive click-to-open floating content panel with four placement directions, automatic close on outside click, and Escape key support."
   activeSlug="popover"
 >
   <Header
     eyebrow="Overlays & Views"
-    title="Panel Konten Mengambang"
-    subtitle="Gunakan Popover ketika konten membutuhkan lebih dari satu baris teks atau berisi elemen interaktif seperti Switch, tautan, atau tombol."
+    title="Floating Content Panel"
+    subtitle="Use Popover when content needs more than a single line of text or contains interactive elements such as Switch, links, or buttons."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Click Toggle</Badge>
@@ -54,18 +54,18 @@ const topCode = `<Popover placement="top-start">
   </Header>
 
   <DocSection
-    title="Standar (bottom-start)"
-    description="Klik tombol untuk membuka atau menutup panel. Klik di luar panel atau tekan Escape untuk menutup."
+    title="Standard (bottom-start)"
+    description="Click the button to open or close the panel. Click outside the panel or press Escape to close."
     lang="astro"
     code={basicCode}
   >
     <Surface class="pb-16">
       <Popover placement="bottom-start">
-        <Button slot="trigger" variant="secondary">Info Proyek</Button>
+        <Button slot="trigger" variant="secondary">Project Info</Button>
         <div class="space-y-1.5">
-          <p class="font-semibold text-ink">Workspace Produksi</p>
+          <p class="font-semibold text-ink">Production Workspace</p>
           <p class="text-xs text-muted leading-relaxed">
-            Seluruh perubahan pada cabang utama akan dipublikasikan otomatis.
+            All changes on the main branch will be published automatically.
           </p>
         </div>
       </Popover>
@@ -73,21 +73,21 @@ const topCode = `<Popover placement="top-start">
   </DocSection>
 
   <DocSection
-    title="Konten Interaktif (bottom-end & widthClass)"
-    description="Isi popover dapat menampung komponen lain seperti Switch, Divider, dan Button."
+    title="Interactive Content (bottom-end & widthClass)"
+    description="The popover body can contain other components such as Switch, Divider, and Button."
     lang="astro"
     code={interactiveCode}
   >
     <Surface class="flex justify-end pb-16">
       <Popover placement="bottom-end" widthClass="w-80">
-        <Button slot="trigger" variant="outline">Opsi Tampilan</Button>
+        <Button slot="trigger" variant="outline">Display Options</Button>
         <div class="space-y-3">
-          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Preferensi</p>
-          <Switch size="sm" label="Tampilkan badge status" checked />
-          <Switch size="sm" label="Mode ringkas" />
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Preferences</p>
+          <Switch size="sm" label="Show status badge" checked />
+          <Switch size="sm" label="Compact mode" />
           <Divider />
           <div class="flex justify-end">
-            <Button size="sm" variant="primary">Terapkan</Button>
+            <Button size="sm" variant="primary">Apply</Button>
           </div>
         </div>
       </Popover>
@@ -95,26 +95,26 @@ const topCode = `<Popover placement="top-start">
   </DocSection>
 
   <DocSection
-    title="Penempatan di Atas (top-start)"
-    description="Berguna saat tombol pemicu berada dekat bagian bawah layar atau footer."
+    title="Top Placement (top-start)"
+    description="Useful when the trigger button is positioned near the bottom of the screen or footer."
     lang="astro"
     code={topCode}
   >
     <Surface class="pt-16">
       <Popover placement="top-start">
-        <Button slot="trigger" size="sm" variant="secondary">Buka di Atas</Button>
-        <p class="text-xs text-muted">Panel muncul di atas tombol pemicu.</p>
+        <Button slot="trigger" size="sm" variant="secondary">Open above</Button>
+        <p class="text-xs text-muted">Panel appears above the trigger button.</p>
       </Popover>
     </Surface>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Perilaku Bawaan</h2>
+    <h2>Default Behavior</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Delegasi event tunggal (<code>window.__uiPopoverBound</code>) otomatis menutup popover lain
-      yang sedang terbuka, memperbarui <code>aria-expanded</code> pada tombol/tautan di dalam slot{" "}
-      <code>trigger</code>, serta menutup panel saat area luar diklik atau tombol{" "}
-      <code>Escape</code> ditekan.
+      Single event delegation (<code>window.__uiPopoverBound</code>) automatically closes any other
+      open popover, updates <code>aria-expanded</code> on the button or link inside the{" "}
+      <code>trigger</code> slot, and closes the panel when clicking outside or pressing the{" "}
+      <code>Escape</code> key.
     </Surface>
   </section>
 
@@ -122,8 +122,8 @@ const topCode = `<Popover placement="top-start">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "trigger", type: "slot", description: "Tombol atau elemen yang diklik untuk membuka/menutup popover." },
-        { name: "default", type: "slot", description: "Isi panel mengambang." },
+        { name: "trigger", type: "slot", description: "Button or element clicked to open or close the popover." },
+        { name: "default", type: "slot", description: "Content of the floating panel." },
       ]}
     />
   </section>
@@ -132,9 +132,9 @@ const topCode = `<Popover placement="top-start">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "placement", type: '"bottom-start" | "bottom-end" | "top-start" | "top-end"', defaultValue: '"bottom-start"', description: "Posisi panel relatif terhadap elemen trigger." },
-        { name: "widthClass", type: "string", defaultValue: '"w-72"', description: "Kelas lebar Tailwind untuk panel popover." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "placement", type: '"bottom-start" | "bottom-end" | "top-start" | "top-end"', defaultValue: '"bottom-start"', description: "Panel position relative to the trigger element." },
+        { name: "widthClass", type: "string", defaultValue: '"w-72"', description: "Tailwind width class for the popover panel." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes for the outer wrapper." },
       ]}
     />
   </section>

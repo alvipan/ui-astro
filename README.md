@@ -5,29 +5,31 @@
 ![Astro 5](https://img.shields.io/badge/Astro-5-FF5D01)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8)
 
-Koleksi **36 komponen UI berbasis Astro 5 dan Tailwind CSS v4** yang ringan, modular, aksesibel, dan siap digunakan untuk berbagai jenis aplikasi web—mulai dari dashboard, situs dokumentasi, portal konten, hingga landing page.
+A collection of **36 lightweight, modular, and accessible Astro 5 & Tailwind CSS v4 UI components** ready for any web application—from dashboards and documentation sites to content portals and landing pages.
 
-Paket ini dirancang netral (tidak terikat pada brand, layanan autentikasi, atau skema data tertentu) serta **tanpa runtime framework JavaScript sisi klien**.
+Designed to be brand-agnostic (free from any auth service or rigid data schema) with **zero client-side JS framework runtime**.
 
-## Fitur Utama
+![@asvia/ui-astro Light & Dark Showcase](https://raw.githubusercontent.com/alvipan/ui-astro/main/playground/public/preview.png)
 
-- **Single Barrel Export** — seluruh komponen dan tipe TypeScript diimpor terpusat dari `@asvia/ui-astro`, dan stylesheet tema dari `@asvia/ui-astro/styles/tokens.css`.
-- **Komposisi Berbasis Slot** — kerangka `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, dan `Card` berdiri sendiri sehingga mudah dirakit ulang sesuai kebutuhan.
-- **Light & Dark Theme + Anti-FOUC** — menggunakan CSS custom properties (`--ui-*`) dan varian Tailwind `dark:*` (`.dark` maupun `[data-theme="dark"]`) dengan persistensi `localStorage` (`ui-astro-theme`).
-- **Syntax Highlighting Bawaan** — komponen `Code` terintegrasi dengan Shiki dual-theme (`github-light` & `github-dark-dimmed`) lewat `astro:components`, nomor baris CSS yang tidak ikut tersalin, dan tombol copy.
-- **Ikon Opsional (Zero Lock-in)** — komponen inti menggunakan SVG inline bawaan tanpa dependensi eksternal. `@lucide/astro` bersifat opsional (pasang terpisah di proyek konsumen bila ingin memakai ikon Lucide).
-- **Scrollbar Modern & Dukungan RTL** — scrollbar tipis adaptif tema dan dukungan arah teks `auto`, `ltr`, dan `rtl` pada `ProseBlock`.
-- **Aksesibel** — label terhubung, atribut ARIA, focus ring yang jelas, `Escape` untuk menutup dialog/popover/drawer, serta navigasi keyboard pada `Tabs` dan `Select`.
+## Key Features
 
-## Persyaratan
+- **Single Barrel Export** — Import all components and TypeScript types from `@asvia/ui-astro`, and theme stylesheets from `@asvia/ui-astro/styles/tokens.css`.
+- **Slot-Based Composition** — Independent structural components (`Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, and `Card`) make it easy to reassemble layouts as needed.
+- **Light & Dark Theme + Anti-FOUC** — Powered by CSS custom properties (`--ui-*`) and Tailwind `dark:*` variants (supporting both `.dark` and `[data-theme="dark"]`) with `localStorage` persistence (`ui-astro-theme`).
+- **Built-in Syntax Highlighting** — The `Code` component integrates Shiki dual-theme highlighting (`github-light` & `github-dark-dimmed`) via `astro:components`, unselectable CSS line numbers, and a copy button.
+- **Optional Icons (Zero Lock-in)** — Core components use built-in inline SVGs with no external dependencies. `@lucide/astro` is completely optional (install separately in consumer projects if desired).
+- **Modern Scrollbars & RTL Support** — Theme-adaptive thin scrollbars and `auto`, `ltr`, `rtl` text direction support in `ProseBlock`.
+- **Accessible by Default** — Connected labels, ARIA attributes, clear focus rings, `Escape` key handling for dialogs/popovers/drawers, and full keyboard navigation for `Tabs` and `Select`.
+
+## Requirements
 
 - `astro`: `^5.0.0`
 - `tailwindcss`: `^4.0.0`
 
-## Instalasi
+## Installation
 
 ```bash
-# pnpm (direkomendasikan)
+# pnpm (recommended)
 pnpm add @asvia/ui-astro
 
 # npm
@@ -37,9 +39,9 @@ npm install @asvia/ui-astro
 yarn add @asvia/ui-astro
 ```
 
-## Pemakaian Cepat
+## Quick Start
 
-Impor stylesheet token sekali di layout utama, lalu ambil komponen yang dibutuhkan dari root paket `@asvia/ui-astro`. Tambahkan kelas `ui-body` pada `<body>`.
+Import the token stylesheet once in your root layout, then import the components you need from `@asvia/ui-astro`. Add the `ui-body` class to `<body>`.
 
 ```astro
 ---
@@ -58,15 +60,15 @@ const navGroups: NavGroup[] = [
   {
     title: "Menu",
     items: [
-      { label: "Ringkasan", href: "/", active: true },
-      { label: "Dokumen", href: "/docs", badge: "Baru" },
+      { label: "Overview", href: "/", active: true },
+      { label: "Docs", href: "/docs", badge: "New" },
     ],
   },
 ];
 ---
 
 <!doctype html>
-<html lang="id" class="dark" data-theme="dark">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -90,34 +92,34 @@ const navGroups: NavGroup[] = [
       <Sidebar slot="sidebar">
         <Nav groups={navGroups} />
       </Sidebar>
-      <Header title="Selamat Datang" subtitle="Siap digunakan di proyek Astro 5 + Tailwind v4." />
-      <Surface>Konten utama aplikasi.</Surface>
+      <Header title="Welcome" subtitle="Ready to use in Astro 5 + Tailwind v4 projects." />
+      <Surface>Main application content.</Surface>
       <Fragment slot="footer">
         <span>MyApp</span>
-        <span>Dibangun dengan @asvia/ui-astro</span>
+        <span>Built with @asvia/ui-astro</span>
       </Fragment>
     </Shell>
   </body>
 </html>
 ```
 
-## Kustomisasi Token Tema
+## Theme Token Customization
 
-Seluruh komponen membaca enam variabel warna utama dari `@asvia/ui-astro/styles/tokens.css`. Timpa nilainya setelah mengimpor `tokens.css` untuk menyesuaikan palet warna aplikasi:
+All components read six main color variables from `@asvia/ui-astro/styles/tokens.css`. Override these values after importing `tokens.css` to match your application's visual palette:
 
-| Variabel CSS | Utility Tailwind | Light | Dark | Kegunaan |
+| CSS Variable | Tailwind Utility | Light | Dark | Purpose |
 | --- | --- | --- | --- | --- |
-| `--ui-bg` | `bg-bg` / `text-bg` | `#fcfaf5` | `#0f1110` | Latar halaman & teks kontras di atas aksen |
-| `--ui-surface` | `bg-surface` | `#ffffff` | `#171a19` | Permukaan kartu, sidebar, modal, tabel |
-| `--ui-ink` | `text-ink` / `bg-ink` | `#1c1917` | `#f5f5f4` | Teks utama & latar tooltip |
-| `--ui-muted` | `text-muted` | `#57534e` | `#a8a29e` | Teks sekunder, label, placeholder |
-| `--ui-accent` | `text-accent` / `bg-accent` | `#0f766e` | `#2dd4bf` | Warna sorotan utama, tombol primary, fokus |
-| `--ui-border` | `border-border` | `#e7e5e4` | `#292524` | Garis batas kartu, input, tabel, divider |
+| `--ui-bg` | `bg-bg` / `text-bg` | `#fcfaf5` | `#0f1110` | Page background & contrast text on accent |
+| `--ui-surface` | `bg-surface` | `#ffffff` | `#171a19` | Cards, sidebars, modals, tables surface |
+| `--ui-ink` | `text-ink` / `bg-ink` | `#1c1917` | `#f5f5f4` | Primary text & tooltip background |
+| `--ui-muted` | `text-muted` | `#57534e` | `#a8a29e` | Secondary text, labels, placeholders |
+| `--ui-accent` | `text-accent` / `bg-accent` | `#0f766e` | `#2dd4bf` | Main highlight color, primary buttons, focus |
+| `--ui-border` | `border-border` | `#e7e5e4` | `#292524` | Borders for cards, inputs, tables, dividers |
 
-Token tambahan yang tersedia: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hover`, `--font-sans` (`Plus Jakarta Sans`), dan `--font-serif` (`Amiri`, `Georgia`). Lihat dokumentasi lengkapnya di `/docs/tokens` pada `playground`.
+Additional tokens available: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hover`, `--font-sans` (`Plus Jakarta Sans`), and `--font-serif` (`Amiri`, `Georgia`). See full documentation at `/docs/tokens` in the `playground`.
 
 ```css
-/* src/styles/theme.css — impor setelah @asvia/ui-astro/styles/tokens.css */
+/* src/styles/theme.css — import after @asvia/ui-astro/styles/tokens.css */
 :root {
   --ui-accent: #2563eb;
 }
@@ -128,17 +130,17 @@ Token tambahan yang tersedia: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hove
 }
 ```
 
-## Ikon Opsional (`@lucide/astro`)
+## Optional Icons (`@lucide/astro`)
 
-`@asvia/ui-astro` **tidak mewajibkan** `@lucide/astro`. Semua ikon kecil bawaan komponen sudah memakai SVG inline.
+`@asvia/ui-astro` **does not require** `@lucide/astro`. All built-in component icons use inline SVG.
 
-Jika Anda ingin memakai ikon Lucide di aplikasi konsumen, pasang secara terpisah di proyek tersebut:
+If you want to use Lucide icons in your app, install `@lucide/astro` separately in your project:
 
 ```bash
 pnpm add @lucide/astro
 ```
 
-Lalu gunakan melalui komponen `Icon` (atau kirim `<svg>` inline kustom lewat slot default tanpa memasang Lucide):
+Then pass icons through the `Icon` component (or pass a custom inline `<svg>` via the default slot without installing Lucide):
 
 ```astro
 ---
@@ -146,10 +148,10 @@ import Search from "@lucide/astro/icons/search";
 import { Icon } from "@asvia/ui-astro";
 ---
 
-<!-- Dengan @lucide/astro (opsional) -->
+<!-- With @lucide/astro (optional) -->
 <Icon icon={Search} size="sm" class="text-accent" />
 
-<!-- Tanpa @lucide/astro (SVG inline) -->
+<!-- Without @lucide/astro (inline SVG) -->
 <Icon size="sm">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="12" cy="12" r="9" />
@@ -157,9 +159,9 @@ import { Icon } from "@asvia/ui-astro";
 </Icon>
 ```
 
-## Daftar Komponen (36)
+## Component List (36)
 
-| Kategori | Komponen |
+| Category | Components |
 | --- | --- |
 | **Layout & Shell** | `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header` |
 | **Navigation** | `Breadcrumb`, `PageNav`, `Pagination`, `Toc` |
@@ -168,57 +170,57 @@ import { Icon } from "@asvia/ui-astro";
 | **Forms & Data** | `Input`, `Textarea`, `FileInput`, `Select`, `Switch`, `Checkbox`, `Table`, `Chart`, `Timeline` |
 | **Overlays & Views** | `Dialog`, `Tabs`, `Tooltip`, `Popover` |
 
-### Catatan `Table`
+### `Table` Note
 
-Untuk menghindari bug parser `@astrojs/compiler` 2.x saat memakai beberapa komponen `<Table>` dalam satu halaman, gunakan slot bernama `head`, `body`, dan `foot`:
+To avoid `@astrojs/compiler` 2.x parser issues when rendering multiple `<Table>` components on a single page, use the named `head`, `body`, and `foot` slots:
 
 ```astro
-<Table caption="Daftar Pengguna">
+<Table caption="User List">
   <Fragment slot="head">
     <tr>
-      <th>Nama</th>
-      <th>Peran</th>
+      <th>Name</th>
+      <th>Role</th>
     </tr>
   </Fragment>
   <Fragment slot="body">
     <tr>
-      <td>Rina Wijaya</td>
+      <td>Jane Doe</td>
       <td>Designer</td>
     </tr>
   </Fragment>
 </Table>
 ```
 
-## Tipe TypeScript yang Diekspor
+## Exported TypeScript Types
 
 `AlignMode`, `TextSegment`, `TranslationsByLang`, `EntryType`, `NavItem`, `NavGroup`, `TabItem`, `BreadcrumbItem`, `PageNavLink`, `SelectOption`, `TimelineItem`, `TocItem`, `ChartDatum`.
 
-## Pengembangan Lokal (Repositori)
+## Local Development (Repository)
 
-Paket yang dipublikasikan ke npmjs hanya menyertakan `src/`, `package.json`, `README.md`, dan `LICENSE` (diatur lewat `"files": ["src"]` dan `.npmignore`). Direktori `playground/` bersifat privat dan **tidak ikut terpublish ke npmjs**.
+Packages published to npmjs only include `src/`, `package.json`, `README.md`, and `LICENSE` (governed by `"files": ["src"]` and `.npmignore`). The `playground/` directory is private and **not published to npmjs**.
 
 ```text
 ui-astro/
-├── package.json              # Paket utama @asvia/ui-astro (tanpa dependensi runtime)
-├── .npmignore                # Mengecualikan playground/ & berkas pengembangan dari npm
+├── package.json              # Main @asvia/ui-astro package (zero runtime dependencies)
+├── .npmignore                # Excludes playground/ & dev files from npm
 ├── pnpm-workspace.yaml
 ├── src/
-│   ├── index.ts              # Barrel export komponen & tipe publik
-│   ├── components/           # 36 komponen .astro + index.ts
+│   ├── index.ts              # Barrel export for public components & types
+│   ├── components/           # 36 .astro components + index.ts
 │   └── styles/
-│       └── tokens.css        # Token warna Light/Dark, @theme, scrollbar, Shiki
-└── playground/               # Landing page & dokumentasi katalog (tidak dipublikasikan ke npm)
-    ├── package.json          # @lucide/astro hanya dipasang di sini
+│       └── tokens.css        # Light/Dark color tokens, @theme, scrollbars, Shiki
+└── playground/               # Landing page & catalog docs (not published to npm)
+    ├── package.json          # @lucide/astro is only installed here
     ├── public/
-    │   ├── favicon.png       # Favicon & logo brand
-    │   └── og-image.png      # Gambar Open Graph / preview media sosial
+    │   ├── favicon.png       # Favicon & brand logo
+    │   └── og-image.png      # Open Graph / social media preview image
     └── src/
         ├── components/
-        │   └── SeoHead.astro # Meta tag SEO, favicon, Open Graph & Twitter Card
+        │   └── SeoHead.astro # SEO meta tags, favicon, Open Graph & Twitter Card
         ├── layouts/DocsLayout.astro
         ├── lib/docs-nav.ts
         └── pages/
-            ├── index.astro   # Landing page showcase
+            ├── index.astro   # Showcase landing page
             └── docs/
                 ├── introduction.astro
                 ├── get-started.astro
@@ -227,28 +229,32 @@ ui-astro/
 ```
 
 ```bash
-# Instal dependensi workspace
+# Install workspace dependencies
 pnpm install
 
-# Jalankan situs dokumentasi (playground) di mode development
+# Start the documentation site (playground) in development mode
 pnpm dev
 
-# Pemeriksaan tipe & diagnostik Astro (root & playground)
+# Run type checking & Astro diagnostics (root & playground)
 pnpm typecheck
 pnpm --filter playground exec astro check
 
-# Build produksi situs dokumentasi ke playground/dist/
+# Build the documentation site for production into playground/dist/
 pnpm build
 ```
 
-Rute dokumentasi lokal setelah menjalankan `pnpm dev`:
+Local documentation routes after running `pnpm dev`:
 
-- `/` — Landing page & live showcase interaktif
-- `/docs/introduction` — Gambaran arsitektur & kategori komponen
-- `/docs/get-started` — Panduan instalasi & konfigurasi Tailwind v4
-- `/docs/tokens` — Referensi lengkap token tema, tipografi, scrollbar, dan Shiki
-- `/docs/components/<nama>` — Halaman dokumentasi setiap komponen
+- `/` — Landing page & interactive live showcase
+- `/docs/introduction` — Architecture overview & component categories
+- `/docs/get-started` — Installation & Tailwind v4 configuration guide
+- `/docs/tokens` — Complete reference for theme tokens, typography, scrollbars, and Shiki
+- `/docs/components/<name>` — Documentation page for each component
 
-## Lisensi
+## Contributing
+
+Contributions, bug reports, and component suggestions are always welcome! Feel free to open an issue or start a discussion in GitHub Discussions if you have ideas, questions, or showcase projects built with `@asvia/ui-astro`.
+
+## License
 
 [MIT](./LICENSE) © 2026 Asvia

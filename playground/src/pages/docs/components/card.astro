@@ -9,51 +9,51 @@ import { Badge, Button, Card } from "@asvia/ui-astro";
 ---
 
 <Card
-  title="Paket Pro"
-  description="Cocok untuk tim berkembang yang membutuhkan kolaborasi tanpa batas."
+  title="Pro Plan"
+  description="Great for growing teams that need unlimited collaboration."
 >
   <ul class="space-y-1.5 text-sm text-muted">
-    <li>• Penyimpanan 100 GB</li>
-    <li>• Audit log 90 hari</li>
-    <li>• Dukungan prioritas</li>
+    <li>• 100 GB Storage</li>
+    <li>• 90-day Audit Log</li>
+    <li>• Priority Support</li>
   </ul>
   <div slot="footer" class="flex items-center justify-between gap-2">
-    <Badge tone="accent">Populer</Badge>
-    <Button size="sm" variant="primary">Pilih Paket</Button>
+    <Badge tone="accent">Popular</Badge>
+    <Button size="sm" variant="primary">Select Plan</Button>
   </div>
 </Card>`;
 
 const linkCode = `<Card
   href="/docs/components/surface"
   title="Surface vs Card"
-  description="Gunakan Surface untuk wadah polos, dan Card saat membutuhkan header, media, body, atau footer terstruktur."
+  description="Use Surface for a basic container, and Card when you need a structured header, media, body, or footer."
 >
-  <Fragment slot="footer">Baca selengkapnya →</Fragment>
+  <Fragment slot="footer">Read more →</Fragment>
 </Card>`;
 
 const mediaCode = `<Card
-  title="Rilis v0.2"
-  description="Dukungan Shiki dual-theme, scrollbar modern, dan 4 komponen baru."
+  title="Release v0.2"
+  description="Includes Shiki dual themes, a modern scrollbar, and four new components."
 >
   <div
     slot="media"
     class="h-28 w-full bg-gradient-to-br from-accent/25 via-accent/10 to-transparent flex items-center justify-center text-accent font-mono text-sm font-semibold"
   >
-    PREVIEW MEDIA
+    MEDIA PREVIEW
   </div>
-  <Fragment slot="footer">25 Desember 2026</Fragment>
+  <Fragment slot="footer">December 25, 2026</Fragment>
 </Card>`;
 ---
 
 <DocsLayout
   title="Card"
-  description="Kartu terstruktur dengan slot media, header, body, dan footer serta mode kartu tautan (href). Lebih lengkap dibandingkan Surface yang bersifat polos."
+  description="A structured card with media, header, body, and footer slots, plus a linked card mode (href). More feature-rich than the basic Surface."
   activeSlug="card"
 >
   <Header
     eyebrow="Primitives"
-    title="Kartu Terstruktur"
-    subtitle="Pemisah header/body/footer dirender otomatis hanya saat slot terkait terisi."
+    title="Structured Cards"
+    subtitle="Header, body, and footer dividers render automatically only when their corresponding slots contain content."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Structured</Badge>
@@ -62,31 +62,31 @@ const mediaCode = `<Card
 
   <DocSection
     title="Header, Body & Footer"
-    description="Prop title dan description membuat header otomatis; kamu juga bisa menggantinya lewat slot header."
+    description="The title and description props generate a header automatically; you can also replace it via the header slot."
     lang="astro"
     code={basicCode}
   >
     <div class="max-w-sm">
       <Card
-        title="Paket Pro"
-        description="Cocok untuk tim berkembang yang membutuhkan kolaborasi tanpa batas."
+        title="Pro Plan"
+        description="Great for growing teams that need unlimited collaboration."
       >
         <ul class="space-y-1.5 text-sm text-muted">
-          <li>• Penyimpanan 100 GB</li>
-          <li>• Audit log 90 hari</li>
-          <li>• Dukungan prioritas</li>
+          <li>• 100 GB Storage</li>
+          <li>• 90-day Audit Log</li>
+          <li>• Priority Support</li>
         </ul>
         <div slot="footer" class="flex items-center justify-between gap-2">
-          <Badge tone="accent">Populer</Badge>
-          <Button size="sm" variant="primary">Pilih Paket</Button>
+          <Badge tone="accent">Popular</Badge>
+          <Button size="sm" variant="primary">Select Plan</Button>
         </div>
       </Card>
     </div>
   </DocSection>
 
   <DocSection
-    title="Kartu Tautan (href) & Slot Media"
-    description="Saat prop href diisi, seluruh kartu dirender sebagai elemen <a> dengan efek hover aksen otomatis."
+    title="Linked Cards (href) & Media Slot"
+    description="When the href prop is provided, the entire card renders as an <a> element with an automatic accent hover effect."
     lang="astro"
     code={`${linkCode}\n\n${mediaCode}`}
   >
@@ -94,22 +94,22 @@ const mediaCode = `<Card
       <Card
         href="/docs/components/surface"
         title="Surface vs Card"
-        description="Gunakan Surface untuk wadah polos, dan Card saat membutuhkan header, media, body, atau footer terstruktur."
+        description="Use Surface for a basic container, and Card when you need a structured header, media, body, or footer."
       >
-        <Fragment slot="footer">Baca selengkapnya →</Fragment>
+        <Fragment slot="footer">Read more →</Fragment>
       </Card>
 
       <Card
-        title="Rilis v0.2"
-        description="Dukungan Shiki dual-theme, scrollbar modern, dan 4 komponen baru."
+        title="Release v0.2"
+        description="Includes Shiki dual themes, a modern scrollbar, and four new components."
       >
         <div
           slot="media"
           class="h-28 w-full bg-gradient-to-br from-accent/25 via-accent/10 to-transparent flex items-center justify-center text-accent font-mono text-sm font-semibold"
         >
-          PREVIEW MEDIA
+          MEDIA PREVIEW
         </div>
-        <Fragment slot="footer">25 Desember 2026</Fragment>
+        <Fragment slot="footer">December 25, 2026</Fragment>
       </Card>
     </div>
   </DocSection>
@@ -118,10 +118,10 @@ const mediaCode = `<Card
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "media", type: "slot", description: "Gambar atau banner di bagian paling atas kartu." },
-        { name: "header", type: "slot", description: "Mengganti header bawaan dari prop title/description." },
-        { name: "default", type: "slot", description: "Isi utama kartu." },
-        { name: "footer", type: "slot", description: "Area bawah kartu dengan latar lembut dan border atas." },
+        { name: "media", type: "slot", description: "Image or banner at the top of the card." },
+        { name: "header", type: "slot", description: "Replaces the default header from the title/description props." },
+        { name: "default", type: "slot", description: "Main card content." },
+        { name: "footer", type: "slot", description: "Bottom card area with a subtle background and top border." },
       ]}
     />
   </section>
@@ -130,12 +130,12 @@ const mediaCode = `<Card
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "title", type: "string", description: "Judul kartu pada header bawaan." },
-        { name: "description", type: "string", description: "Deskripsi ringkas pada header bawaan." },
-        { name: "href", type: "string", description: "Jika diisi, kartu dirender sebagai tautan <a>." },
-        { name: "hoverable", type: "boolean", defaultValue: "Boolean(href)", description: "Mengaktifkan efek border dan bayangan saat hover." },
-        { name: "padding", type: '"none" | "sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran padding internal bagian kartu." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "title", type: "string", description: "Card title in the default header." },
+        { name: "description", type: "string", description: "Compact description in the default header." },
+        { name: "href", type: "string", description: "When provided, the card is rendered as an <a> link." },
+        { name: "hoverable", type: "boolean", defaultValue: "Boolean(href)", description: "Enables border and shadow effects on hover." },
+        { name: "padding", type: '"none" | "sm" | "md" | "lg"', defaultValue: '"md"', description: "Internal card padding size." },
+        { name: "class", type: "string", description: "Additional Tailwind classes." },
       ]}
     />
   </section>

@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Header, Skeleton, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -30,13 +30,13 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
 
 <DocsLayout
   title="Skeleton"
-  description="Placeholder pemuatan (loading state) dengan animasi pulse lembut untuk teks, multi-baris, lingkaran avatar, maupun kartu konten."
+  description="Loading placeholder with a subtle pulse animation for text, multiple rows, circular avatars, and content cards."
   activeSlug="skeleton"
 >
   <Header
     eyebrow="Actions & Feedback"
-    title="Placeholder Loading"
-    subtitle="Selalu diberi aria-hidden='true' agar screen reader melewati elemen dekoratif saat konten dimuat."
+    title="Loading Placeholder"
+    subtitle="Always sets aria-hidden='true' so screen readers skip decorative placeholders while content is loading."
   >
     <Fragment slot="actions">
       <Badge tone="subtle">4 Variants</Badge>
@@ -44,8 +44,8 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
   </Header>
 
   <DocSection
-    title="Varian Dasar"
-    description="Tersedia text, lines (baris terakhir otomatis 2/3 lebar), circle, dan rect."
+    title="Basic Variants"
+    description="Available variants: text, lines (with the last line automatically set to 2/3 width), circle, and rect."
     lang="astro"
     code={variantsCode}
   >
@@ -55,7 +55,7 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
         <Skeleton variant="text" />
       </div>
       <div class="space-y-2">
-        <p class="text-xs font-medium text-muted">lines (3 baris)</p>
+        <p class="text-xs font-medium text-muted">lines (3 lines)</p>
         <Skeleton variant="lines" lines={3} />
       </div>
       <div class="space-y-2">
@@ -70,8 +70,8 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
   </DocSection>
 
   <DocSection
-    title="Komposisi Kartu Loading"
-    description="Rakit beberapa Skeleton untuk menyerupai struktur kartu artikel atau profil sebelum data selesai dimuat."
+    title="Loading Card Composition"
+    description="Combine Skeleton components to resemble article cards or profiles while data is loading."
     lang="astro"
     code={cardCode}
   >
@@ -89,8 +89,8 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
   </DocSection>
 
   <DocSection
-    title="Tanpa Animasi (animate={false})"
-    description="Berguna untuk mockup statis atau preferensi tampilan minim gerak."
+    title="Without Animation (animate={false})"
+    description="Useful for static mockups or reduced-motion display preferences."
     lang="astro"
     code={staticCode}
   >
@@ -103,12 +103,12 @@ const staticCode = `<Skeleton variant="lines" lines={2} animate={false} />`;
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "variant", type: '"text" | "rect" | "circle" | "lines"', defaultValue: '"text"', description: "Bentuk placeholder yang ditampilkan." },
-        { name: "lines", type: "number", defaultValue: "3", description: "Jumlah baris saat variant='lines'." },
-        { name: "width", type: "string", description: "Lebar CSS inline opsional (misalnya '45%' atau '160px')." },
-        { name: "height", type: "string", description: "Tinggi CSS inline opsional (misalnya '80px')." },
-        { name: "animate", type: "boolean", defaultValue: "true", description: "Mengaktifkan animasi Tailwind animate-pulse." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "variant", type: '"text" | "rect" | "circle" | "lines"', defaultValue: '"text"', description: "Shape of the placeholder to display." },
+        { name: "lines", type: "number", defaultValue: "3", description: "Number of lines when variant='lines'." },
+        { name: "width", type: "string", description: "Optional inline CSS width (e.g., '45%' or '160px')." },
+        { name: "height", type: "string", description: "Optional inline CSS height (e.g., '80px')." },
+        { name: "animate", type: "boolean", defaultValue: "true", description: "Enables the Tailwind animate-pulse animation." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes." },
       ]}
     />
   </section>

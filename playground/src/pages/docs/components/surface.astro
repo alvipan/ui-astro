@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, ProseBlock, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -9,19 +9,19 @@ import { Surface } from "@asvia/ui-astro";
 ---
 
 <Surface>
-  <h3 class="font-semibold text-ink">Ringkasan</h3>
+  <h3 class="font-semibold text-ink">Overview</h3>
   <p class="mt-1 text-sm text-muted">
-    Wadah kartu serbaguna dengan sudut membulat, border halus, dan warna adaptif Light/Dark.
+    A versatile card container with rounded corners, a subtle border, and adaptive Light/Dark colors.
   </p>
 </Surface>`;
 
 const gridCode = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
   <Surface class="space-y-1">
-    <p class="text-xs text-muted">Pengguna Aktif</p>
-    <p class="text-2xl font-bold text-ink">1.248</p>
+    <p class="text-xs text-muted">Active Users</p>
+    <p class="text-2xl font-bold text-ink">1,248</p>
   </Surface>
   <Surface class="space-y-1">
-    <p class="text-xs text-muted">Proyek</p>
+    <p class="text-xs text-muted">Projects</p>
     <p class="text-2xl font-bold text-ink">32</p>
   </Surface>
   <Surface class="space-y-1">
@@ -33,30 +33,30 @@ const gridCode = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 const customCode = `<Surface class="p-6 border-accent/40 bg-accent/5 space-y-2">
   <h3 class="font-semibold text-ink">Highlight Panel</h3>
   <p class="text-sm text-muted">
-    Timpa padding, border, atau latar belakang langsung melalui prop class.
+    Override padding, border, or background directly via the class prop.
   </p>
 </Surface>`;
 
 const composedCode = `<Surface class="space-y-4">
-  <Header eyebrow="Artikel" title="Memulai Desain Sistem">
-    <Badge slot="actions" tone="accent">Baru</Badge>
+  <Header eyebrow="Article" title="Getting Started with Design Systems">
+    <Badge slot="actions" tone="accent">New</Badge>
   </Header>
   <ProseBlock class="text-sm text-muted">
-    Surface nyaman dipadukan dengan Header, Badge, dan ProseBlock untuk membangun panel
-    informasi yang konsisten.
+    Surface pairs smoothly with Header, Badge, and ProseBlock to build consistent
+    information panels.
   </ProseBlock>
 </Surface>`;
 ---
 
 <DocsLayout
   title="Surface"
-  description="Wadah kartu atau panel ber-border dengan sudut membulat dan bayangan lembut yang otomatis mengikuti token tema Light/Dark."
+  description="Bordered card or panel container with rounded corners and a soft shadow that automatically adapts to Light/Dark theme tokens."
   activeSlug="surface"
 >
   <Header
     eyebrow="Primitives"
-    title="Permukaan Kartu & Panel"
-    subtitle="Elemen dasar untuk mengelompokkan konten, metrik, formulir, atau kartu interaktif."
+    title="Card & Panel Surface"
+    subtitle="Foundational element for grouping content, metrics, forms, or interactive cards."
   >
     <Fragment slot="actions">
       <Badge tone="subtle">Container</Badge>
@@ -64,32 +64,32 @@ const composedCode = `<Surface class="space-y-4">
   </Header>
 
   <DocSection
-    title="Penggunaan Dasar"
-    description="Secara default, Surface memakai kelas rounded-2xl, border border-border, bg-surface, p-5, dan shadow-xs."
+    title="Basic Usage"
+    description="By default, Surface applies rounded-2xl, border border-border, bg-surface, p-5, and shadow-xs."
     lang="astro"
     code={basicCode}
   >
     <Surface>
-      <h3 class="font-semibold text-ink">Ringkasan</h3>
+      <h3 class="font-semibold text-ink">Overview</h3>
       <p class="mt-1 text-sm text-muted">
-        Wadah kartu serbaguna dengan sudut membulat, border halus, dan warna adaptif Light/Dark.
+        A versatile card container with rounded corners, a subtle border, and adaptive Light/Dark colors.
       </p>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Grid Kartu Metrik"
-    description="Susun beberapa Surface di dalam CSS Grid responsif untuk menampilkan ringkasan angka atau fitur."
+    title="Metric Card Grid"
+    description="Arrange multiple Surface components inside a responsive CSS Grid to display key numbers or features."
     lang="astro"
     code={gridCode}
   >
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <Surface class="space-y-1">
-        <p class="text-xs text-muted">Pengguna Aktif</p>
-        <p class="text-2xl font-bold text-ink">1.248</p>
+        <p class="text-xs text-muted">Active Users</p>
+        <p class="text-2xl font-bold text-ink">1,248</p>
       </Surface>
       <Surface class="space-y-1">
-        <p class="text-xs text-muted">Proyek</p>
+        <p class="text-xs text-muted">Projects</p>
         <p class="text-2xl font-bold text-ink">32</p>
       </Surface>
       <Surface class="space-y-1">
@@ -100,32 +100,32 @@ const composedCode = `<Surface class="space-y-4">
   </DocSection>
 
   <DocSection
-    title="Kustomisasi Gaya (class)"
-    description="Gunakan prop class untuk membuat varian panel sorotan, kartu interaktif (hover), atau mengubah jarak padding."
+    title="Style Customization (class)"
+    description="Use the class prop to create highlight panel variants, interactive (hover) cards, or adjust padding."
     lang="astro"
     code={customCode}
   >
     <Surface class="p-6 border-accent/40 bg-accent/5 space-y-2">
       <h3 class="font-semibold text-ink">Highlight Panel</h3>
       <p class="text-sm text-muted">
-        Timpa padding, border, atau latar belakang langsung melalui prop <code>class</code>.
+        Override padding, border, or background directly via the <code>class</code> prop.
       </p>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Komposisi dengan Komponen Lain"
-    description="Gabungkan Surface dengan Header, Badge, dan ProseBlock untuk membentuk kartu konten yang utuh."
+    title="Composition with Other Components"
+    description="Combine Surface with Header, Badge, and ProseBlock to form a complete content card."
     lang="astro"
     code={composedCode}
   >
     <Surface class="space-y-4">
-      <Header eyebrow="Artikel" title="Memulai Desain Sistem">
-        <Badge slot="actions" tone="accent">Baru</Badge>
+      <Header eyebrow="Article" title="Getting Started with Design Systems">
+        <Badge slot="actions" tone="accent">New</Badge>
       </Header>
       <ProseBlock class="text-sm text-muted">
-        Surface nyaman dipadukan dengan Header, Badge, dan ProseBlock untuk membangun panel
-        informasi yang konsisten di seluruh aplikasi.
+        Surface pairs smoothly with Header, Badge, and ProseBlock to build consistent
+        information panels across your entire application.
       </ProseBlock>
     </Surface>
   </DocSection>
@@ -134,7 +134,7 @@ const composedCode = `<Surface class="space-y-4">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Isi atau elemen apa pun yang dibungkus oleh permukaan kartu." },
+        { name: "default", type: "slot", description: "Any content or elements wrapped by the card surface." },
       ]}
     />
   </section>
@@ -143,7 +143,7 @@ const composedCode = `<Surface class="space-y-4">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan atau override gaya pada elemen <div>." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes or style overrides on the <div> element." },
       ]}
     />
   </section>

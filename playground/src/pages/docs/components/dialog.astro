@@ -9,73 +9,73 @@ import { Button, Dialog } from "@asvia/ui-astro";
 ---
 
 <Button variant="primary" data-dialog-open="demo-basic-dialog">
-  Buka Dialog
+  Open Dialog
 </Button>
 
 <Dialog
   id="demo-basic-dialog"
-  title="Konfirmasi Tindakan"
-  subtitle="Pastikan perubahan Anda sudah benar sebelum melanjutkan."
+  title="Confirm Action"
+  subtitle="Make sure your changes are correct before continuing."
 >
   <p>
-    Dialog ini dibangun di atas elemen native <code>&lt;dialog&gt;</code> sehingga mendukung fokus
-    trap dan tombol <code>Escape</code> bawaan browser.
+    This dialog is built on top of the native <code>&lt;dialog&gt;</code> element, so it supports
+    focus trapping and the browser's built-in <code>Escape</code> key.
   </p>
   <Fragment slot="footer">
-    <Button variant="secondary" data-dialog-close>Batal</Button>
-    <Button variant="primary" data-dialog-close>Simpan Perubahan</Button>
+    <Button variant="secondary" data-dialog-close>Cancel</Button>
+    <Button variant="primary" data-dialog-close>Save Changes</Button>
   </Fragment>
 </Dialog>`;
 
 const formDialogCode = `<Button variant="secondary" data-dialog-open="demo-form-dialog">
-  Undang Anggota
+  Invite Member
 </Button>
 
 <Dialog
   id="demo-form-dialog"
-  title="Undang Anggota Baru"
-  subtitle="Kirim tautan undangan ke email rekan tim Anda."
+  title="Invite New Member"
+  subtitle="Send an invitation link to your teammate's email."
   size="sm"
 >
   <div class="space-y-4">
-    <Input label="Nama Lengkap" placeholder="Budi Santoso" required />
+    <Input label="Full Name" placeholder="Budi Santoso" required />
     <Input label="Email" type="email" placeholder="budi@domain.com" required />
   </div>
   <Fragment slot="footer">
-    <Button variant="ghost" data-dialog-close>Batal</Button>
-    <Button variant="primary" data-dialog-close>Kirim Undangan</Button>
+    <Button variant="ghost" data-dialog-close>Cancel</Button>
+    <Button variant="primary" data-dialog-close>Send Invitation</Button>
   </Fragment>
 </Dialog>`;
 
 const sizesCode = `<Button size="sm" variant="outline" data-dialog-open="demo-lg-dialog">
-  Buka Dialog Besar (lg)
+  Open Large Dialog (lg)
 </Button>
 
 <Dialog
   id="demo-lg-dialog"
-  title="Pratinjau Ketentuan"
+  title="Terms Preview"
   size="lg"
   dismissible={false}
 >
   <p>
-    Saat <code>dismissible={false}</code>, tombol silang header disembunyikan dan klik area luar
-    tidak menutup modal—pengguna harus menekan tombol aksi di footer.
+    When <code>dismissible={false}</code>, the header close button is hidden and clicking outside
+    does not close the modal—users must click an action button in the footer.
   </p>
   <Fragment slot="footer">
-    <Button variant="primary" data-dialog-close>Saya Mengerti</Button>
+    <Button variant="primary" data-dialog-close>Got It</Button>
   </Fragment>
 </Dialog>`;
 ---
 
 <DocsLayout
   title="Dialog"
-  description="Modal dialog berbasis elemen native HTML <dialog> dengan backdrop blur, kontrol deklaratif data-dialog-open/close, dan slot footer opsional."
+  description="Modal dialog built on the native HTML <dialog> element with backdrop blur, declarative data-dialog-open/close controls, and an optional footer slot."
   activeSlug="dialog"
 >
   <Header
     eyebrow="Forms & Overlays"
-    title="Modal Native Tanpa Dependensi"
-    subtitle="Memanfaatkan showModal() bawaan browser untuk aksesibilitas, layering top-layer, dan penutupan lewat tombol Escape."
+    title="Native Modals Without Dependencies"
+    subtitle="Leverages the browser's built-in showModal() for accessibility, top-layer stacking, and closing with the Escape key."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Native &lt;dialog&gt;</Badge>
@@ -84,107 +84,107 @@ const sizesCode = `<Button size="sm" variant="outline" data-dialog-open="demo-lg
   </Header>
 
   <DocSection
-    title="Dialog Konfirmasi Standar"
-    description="Tambahkan atribut data-dialog-open='<id>' pada tombol pemicu dan data-dialog-close pada tombol penutup."
+    title="Standard Confirmation Dialog"
+    description="Add the data-dialog-open='<id>' attribute to the trigger button and data-dialog-close to the closing button."
     lang="astro"
     code={basicCode}
   >
     <Surface class="flex flex-wrap items-center gap-3">
       <Button variant="primary" data-dialog-open="demo-basic-dialog">
-        Buka Dialog
+        Open Dialog
       </Button>
       <span class="text-xs text-muted">
-        Coba tekan <code>Escape</code> atau klik area backdrop untuk menutup.
+        Try pressing <code>Escape</code> or clicking the backdrop area to close.
       </span>
     </Surface>
 
     <Dialog
       id="demo-basic-dialog"
-      title="Konfirmasi Tindakan"
-      subtitle="Pastikan perubahan Anda sudah benar sebelum melanjutkan."
+      title="Confirm Action"
+      subtitle="Make sure your changes are correct before continuing."
     >
       <p>
-        Dialog ini dibangun di atas elemen native <code>&lt;dialog&gt;</code> sehingga mendukung
-        focus trap dan tombol <code>Escape</code> bawaan browser.
+        This dialog is built on top of the native <code>&lt;dialog&gt;</code> element, so it supports
+        focus trapping and the browser's built-in <code>Escape</code> key.
       </p>
       <Fragment slot="footer">
-        <Button variant="secondary" data-dialog-close>Batal</Button>
-        <Button variant="primary" data-dialog-close>Simpan Perubahan</Button>
+        <Button variant="secondary" data-dialog-close>Cancel</Button>
+        <Button variant="primary" data-dialog-close>Save Changes</Button>
       </Fragment>
     </Dialog>
   </DocSection>
 
   <DocSection
-    title="Dialog dengan Formulir (size='sm')"
-    description="Padukan Dialog dan Input untuk alur pembuatan atau pengeditan data cepat."
+    title="Dialog with Form (size='sm')"
+    description="Combine Dialog and Input for quick data creation or editing flows."
     lang="astro"
     code={formDialogCode}
   >
     <Surface>
       <Button variant="secondary" data-dialog-open="demo-form-dialog">
-        Undang Anggota
+        Invite Member
       </Button>
     </Surface>
 
     <Dialog
       id="demo-form-dialog"
-      title="Undang Anggota Baru"
-      subtitle="Kirim tautan undangan ke email rekan tim Anda."
+      title="Invite New Member"
+      subtitle="Send an invitation link to your teammate's email."
       size="sm"
     >
       <div class="space-y-4">
-        <Input label="Nama Lengkap" placeholder="Budi Santoso" required />
+        <Input label="Full Name" placeholder="Budi Santoso" required />
         <Input label="Email" type="email" placeholder="budi@domain.com" required />
       </div>
       <Fragment slot="footer">
-        <Button variant="ghost" data-dialog-close>Batal</Button>
-        <Button variant="primary" data-dialog-close>Kirim Undangan</Button>
+        <Button variant="ghost" data-dialog-close>Cancel</Button>
+        <Button variant="primary" data-dialog-close>Send Invitation</Button>
       </Fragment>
     </Dialog>
   </DocSection>
 
   <DocSection
-    title="Ukuran Besar & Non-Dismissible"
-    description="Nonaktifkan dismissible saat pengguna wajib menekan tombol konfirmasi eksplisit di dalam dialog."
+    title="Large Size & Non-Dismissible"
+    description="Disable dismissible when users are required to click an explicit confirmation button inside the dialog."
     lang="astro"
     code={sizesCode}
   >
     <Surface>
       <Button size="sm" variant="outline" data-dialog-open="demo-lg-dialog">
-        Buka Dialog Besar (lg)
+        Open Large Dialog (lg)
       </Button>
     </Surface>
 
     <Dialog
       id="demo-lg-dialog"
-      title="Pratinjau Ketentuan"
+      title="Terms Preview"
       size="lg"
       dismissible={false}
     >
       <p>
-        Saat <code>dismissible={`{false}`}</code>, tombol silang header disembunyikan dan klik area
-        luar tidak menutup modal—pengguna harus menekan tombol aksi di footer.
+        When <code>dismissible={`{false}`}</code>, the header close button is hidden and clicking
+        outside does not close the modal—users must click an action button in the footer.
       </p>
       <Fragment slot="footer">
-        <Button variant="primary" data-dialog-close>Saya Mengerti</Button>
+        <Button variant="primary" data-dialog-close>Got It</Button>
       </Fragment>
     </Dialog>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Kontrol Deklaratif</h2>
+    <h2>Declarative Controls</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed space-y-2">
       <ul class="list-disc pl-5 space-y-1">
         <li>
-          <code>data-dialog-open="&lt;id&gt;"</code> — memanggil <code>dialog.showModal()</code>{" "}
-          pada elemen dialog dengan <code>id</code> yang sesuai.
+          <code>data-dialog-open="&lt;id&gt;"</code> — calls <code>dialog.showModal()</code>{" "}
+          on the dialog element with the matching <code>id</code>.
         </li>
         <li>
-          <code>data-dialog-close</code> — menutup dialog induk terdekat.
+          <code>data-dialog-close</code> — closes the nearest parent dialog.
         </li>
         <li>
-          Delegasi event tunggal (<code>window.__uiDialogBound</code>) memastikan banyak dialog
-          dalam satu halaman tetap ringan.
+          Single event delegation (<code>window.__uiDialogBound</code>) keeps multiple dialogs on a
+          single page lightweight.
         </li>
       </ul>
     </Surface>
@@ -194,8 +194,8 @@ const sizesCode = `<Button size="sm" variant="outline" data-dialog-open="demo-lg
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Isi utama dialog (otomatis bisa di-scroll jika tinggi melebihi 85vh)." },
-        { name: "footer", type: "slot", description: "Baris tombol aksi di bagian bawah modal (hanya dirender bila diisi)." },
+        { name: "default", type: "slot", description: "Main dialog content (automatically scrollable if height exceeds 85vh)." },
+        { name: "footer", type: "slot", description: "Action button row at the bottom of the modal (only rendered if populated)." },
       ]}
     />
   </section>
@@ -204,12 +204,12 @@ const sizesCode = `<Button size="sm" variant="outline" data-dialog-open="demo-lg
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID unik dialog yang dirujuk oleh atribut data-dialog-open." },
-        { name: "title", type: "string", description: "Judul header dialog (dihubungkan via aria-labelledby)." },
-        { name: "subtitle", type: "string", description: "Deskripsi singkat di bawah judul." },
-        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Lebar maksimum dialog (max-w-sm, max-w-lg, max-w-2xl)." },
-        { name: "dismissible", type: "boolean", defaultValue: "true", description: "Menampilkan tombol silang dan mengizinkan klik backdrop untuk menutup dialog." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <dialog>." },
+        { name: "id", type: "string", description: "Unique dialog ID referenced by the data-dialog-open attribute." },
+        { name: "title", type: "string", description: "Dialog header title (linked via aria-labelledby)." },
+        { name: "subtitle", type: "string", description: "Short description below the title." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Maximum dialog width (max-w-sm, max-w-lg, max-w-2xl)." },
+        { name: "dismissible", type: "boolean", defaultValue: "true", description: "Displays the close button and allows clicking the backdrop to close the dialog." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the <dialog> element." },
       ]}
     />
   </section>

@@ -1,43 +1,43 @@
-﻿---
+---
 import { Badge, Header, Surface, Toc, type TocItem } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
 
 const staticItems: TocItem[] = [
-  { id: "instalasi", text: "Instalasi", depth: 2 },
-  { id: "konfigurasi", text: "Konfigurasi", depth: 2 },
-  { id: "token-warna", text: "Token Warna", depth: 3 },
-  { id: "mode-gelap", text: "Mode Gelap", depth: 3 },
-  { id: "contoh", text: "Contoh Penggunaan", depth: 2 },
+  { id: "installation", text: "Installation", depth: 2 },
+  { id: "settings", text: "Settings", depth: 2 },
+  { id: "color-tokens", text: "Color Tokens", depth: 3 },
+  { id: "dark-mode", text: "Dark Mode", depth: 3 },
+  { id: "examples", text: "Usage Examples", depth: 2 },
 ];
 
 const manualCode = `---
 import { Toc, type TocItem } from "@asvia/ui-astro";
 
 const items: TocItem[] = [
-  { id: "instalasi", text: "Instalasi", depth: 2 },
-  { id: "konfigurasi", text: "Konfigurasi", depth: 2 },
-  { id: "token-warna", text: "Token Warna", depth: 3 },
-  { id: "mode-gelap", text: "Mode Gelap", depth: 3 },
-  { id: "contoh", text: "Contoh Penggunaan", depth: 2 },
+  { id: "installation", text: "Installation", depth: 2 },
+  { id: "settings", text: "Settings", depth: 2 },
+  { id: "color-tokens", text: "Color Tokens", depth: 3 },
+  { id: "dark-mode", text: "Dark Mode", depth: 3 },
+  { id: "examples", text: "Usage Examples", depth: 2 },
 ];
 ---
 
-<Toc title="Daftar Isi" items={items} />`;
+<Toc title="Table of Contents" items={items} />`;
 
 const autoCode = `<Toc containerSelector="[data-docs-content]" />`;
 ---
 
 <DocsLayout
   title="Toc"
-  description="Komponen daftar isi (Table of Contents) yang dapat mengisi otomatis dari heading halaman atau menerima daftar statis, lengkap dengan sorotan aktif saat di-scroll."
+  description="Table of Contents component that can auto-populate from page headings or accept a static list, complete with active scroll-spy highlighting."
   activeSlug="toc"
 >
   <Header
     eyebrow="Navigation"
     title="On this page"
-    subtitle="Dipakai langsung pada rel kanan dokumentasi playground ini. Otomatis menggunakan IntersectionObserver untuk menandai heading yang sedang dilihat."
+    subtitle="Used directly on the right rail of this documentation playground. Automatically uses IntersectionObserver to highlight the heading currently in view."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Auto Scroll Spy</Badge>
@@ -45,36 +45,36 @@ const autoCode = `<Toc containerSelector="[data-docs-content]" />`;
   </Header>
 
   <DocSection
-    title="Daftar Statis (items)"
-    description="Berikan array TocItem dengan depth 2 atau 3 untuk indentasi sub-bagian."
+    title="Static List (items)"
+    description="Pass an array of TocItem objects with depth 2 or 3 for subsection indentation."
     lang="astro"
     code={manualCode}
   >
     <Surface class="max-w-xs p-5">
-      <Toc title="Daftar Isi" items={staticItems} />
+      <Toc title="Table of Contents" items={staticItems} />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Mode Otomatis (containerSelector)"
-    description="Saat prop items dikosongkan, Toc otomatis memindai semua <h2> dan <h3> di dalam containerSelector, membuat ID unik bila belum ada, dan menyinkronkan posisi scroll."
+    title="Automatic Mode (containerSelector)"
+    description="When the items prop is omitted, Toc automatically scans all <h2> and <h3> elements inside containerSelector, generates unique IDs if missing, and syncs with the scroll position."
     lang="astro"
     code={autoCode}
     defaultTab="code"
   >
     <Surface class="text-sm text-muted leading-relaxed">
-      Lihat rel sebelah kanan halaman ini pada layar lebar (<code>xl+</code>) untuk contoh langsung{" "}
+      Check the right rail of this page on wide screens (<code>xl+</code>) for a live example of{" "}
       <code>&lt;Toc containerSelector="[data-docs-content]" /&gt;</code>.
     </Surface>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (TocItem)</h2>
+    <h2>Data Types (TocItem)</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID elemen heading tujuan." },
-        { name: "text", type: "string", description: "Teks tautan daftar isi." },
-        { name: "depth", type: "2 | 3", defaultValue: "2", description: "Tingkat indentasi (depth 3 diberi indentasi lebih dalam)." },
+        { name: "id", type: "string", description: "ID of the target heading element." },
+        { name: "text", type: "string", description: "Link text in the table of contents." },
+        { name: "depth", type: "2 | 3", defaultValue: "2", description: "Indentation level (depth 3 receives deeper indentation)." },
       ]}
     />
   </section>
@@ -83,10 +83,10 @@ const autoCode = `<Toc containerSelector="[data-docs-content]" />`;
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "title", type: "string", defaultValue: '"On this page"', description: "Judul kecil di bagian atas daftar isi." },
-        { name: "items", type: "TocItem[]", description: "Daftar statis. Jika kosong, komponen otomatis memindai heading di containerSelector." },
-        { name: "containerSelector", type: "string", defaultValue: '"[data-docs-content]"', description: "Selector CSS area konten untuk pemindaian heading otomatis." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <nav>." },
+        { name: "title", type: "string", defaultValue: '"On this page"', description: "Small heading at the top of the table of contents." },
+        { name: "items", type: "TocItem[]", description: "Static list of items. If omitted, the component automatically scans headings in containerSelector." },
+        { name: "containerSelector", type: "string", defaultValue: '"[data-docs-content]"', description: "CSS selector for the content area used for automatic heading scanning." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the <nav> element." },
       ]}
     />
   </section>

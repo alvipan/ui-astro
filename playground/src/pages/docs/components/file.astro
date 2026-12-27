@@ -8,13 +8,13 @@ const typesCode = `---
 import { File } from "@asvia/ui-astro";
 ---
 
-<File name="design-system" meta="12 berkas" type="folder" />
-<File name="proposal-proyek.pdf" meta="2.4 MB · PDF" type="doc" href="#download" download />
-<File name="tokens.css" meta="3.1 KB · CSS" type="code" />
-<File name="hero-banner.png" meta="840 KB · PNG" type="image" />
-<File name="release-assets.zip" meta="14.2 MB · ZIP" type="archive" href="#zip" download />`;
+<File name="design-system" meta="12 file" type="folder" />
+<File name="proposal-project.pdf" meta="2.4 MB Â· PDF" type="doc" href="#download" download />
+<File name="tokens.css" meta="3.1 KB Â· CSS" type="code" />
+<File name="hero-banner.png" meta="840 KB Â· PNG" type="image" />
+<File name="release-assets.zip" meta="14.2 MB Â· ZIP" type="archive" href="#zip" download />`;
 
-const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari ini" type="doc">
+const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB Â· Diperbarui hari ini" type="doc">
   <Fragment slot="actions">
     <Badge tone="accent">Terverifikasi</Badge>
     <Button size="sm" variant="secondary">Buka</Button>
@@ -24,13 +24,13 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
 
 <DocsLayout
   title="File"
-  description="Baris item berkas atau lampiran dengan pemilihan ikon SVG otomatis per tipe, metadata, tautan unduh, dan slot actions."
+  description="row item file or lampiran with pemilihan icon SVG automatically per tipe, metadata, link unduh, and slot actions."
   activeSlug="file"
 >
   <Header
     eyebrow="Primitives"
-    title="Berkas & Lampiran"
-    subtitle="Cocok untuk daftar dokumen, arsip unduhan, lampiran pesan, atau penjelajah folder sederhana."
+    title="file & Lampiran"
+    subtitle="Cocok for list dokumen, arsip unduhan, lampiran message, or penjelajah folder sederhana."
   >
     <Fragment slot="actions">
       <Badge tone="accent">SVG Icons</Badge>
@@ -39,28 +39,28 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
   </Header>
 
   <DocSection
-    title="Semua Tipe Berkas"
-    description="Ikon otomatis berubah sesuai prop type: file, folder, code, image, doc, dan archive. Jika href + download diisi tanpa slot actions, tombol unduh ditampilkan otomatis."
+    title="all Tipe file"
+    description="icon automatically changes according prop type: file, folder, code, image, doc, and archive. if href + download diisi without slot actions, button unduh shown automatically."
     lang="astro"
     code={typesCode}
   >
     <Surface class="space-y-2.5">
-      <File name="design-system" meta="12 berkas" type="folder" />
-      <File name="proposal-proyek.pdf" meta="2.4 MB · PDF" type="doc" href="#download" download />
-      <File name="tokens.css" meta="3.1 KB · CSS" type="code" />
-      <File name="hero-banner.png" meta="840 KB · PNG" type="image" />
-      <File name="release-assets.zip" meta="14.2 MB · ZIP" type="archive" href="#zip" download />
+      <File name="design-system" meta="12 file" type="folder" />
+      <File name="proposal-project.pdf" meta="2.4 MB Â· PDF" type="doc" href="#download" download />
+      <File name="tokens.css" meta="3.1 KB Â· CSS" type="code" />
+      <File name="hero-banner.png" meta="840 KB Â· PNG" type="image" />
+      <File name="release-assets.zip" meta="14.2 MB Â· ZIP" type="archive" href="#zip" download />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Dengan Slot Actions Kustom"
-    description="Ganti tombol unduh bawaan dengan kombinasi badge status atau beberapa tombol aksi."
+    title="With Action Slots Kustom"
+    description="Ganti button unduh default with kombinasi badge status or some button aksi."
     lang="astro"
     code={actionsCode}
   >
     <Surface>
-      <File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari ini" type="doc">
+      <File name="laporan-q4.pdf" meta="1.8 MB Â· Diperbarui hari ini" type="doc">
         <Fragment slot="actions">
           <Badge tone="accent">Terverifikasi</Badge>
           <Button size="sm" variant="secondary">Buka</Button>
@@ -73,8 +73,8 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "icon", type: "slot", description: "Mengganti ikon bawaan otomatis di sisi kiri." },
-        { name: "actions", type: "slot", description: "Tombol/badge di sisi kanan baris berkas." },
+        { name: "icon", type: "slot", description: "Mengganti icon default automatically on the left side." },
+        { name: "actions", type: "slot", description: "button/badge on the right side row file." },
       ]}
     />
   </section>
@@ -83,12 +83,12 @@ const actionsCode = `<File name="laporan-q4.pdf" meta="1.8 MB · Diperbarui hari
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "name", type: "string", description: "Nama berkas atau folder." },
-        { name: "meta", type: "string", description: "Keterangan tambahan seperti ukuran atau tanggal." },
-        { name: "type", type: '"file" | "folder" | "code" | "image" | "doc" | "archive"', defaultValue: '"file"', description: "Menentukan ikon bawaan dan aksen folder." },
-        { name: "href", type: "string", description: "URL tautan berkas." },
-        { name: "download", type: "boolean | string", description: "Mengaktifkan atribut download dan tombol unduh otomatis bila slot actions kosong." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "name", type: "string", description: "Name file or folder." },
+        { name: "meta", type: "string", description: "description additional such as size or tanggal." },
+        { name: "type", type: '"file" | "folder" | "code" | "image" | "doc" | "archive"', defaultValue: '"file"', description: "Menentukan icon default and aksen folder." },
+        { name: "href", type: "string", description: "URL link file." },
+        { name: "download", type: "boolean | string", description: "Mengactivekan attribute download and button unduh automatically if slot actions empty." },
+        { name: "class", type: "string", description: "Kelas Tailwind additional." },
       ]}
     />
   </section>

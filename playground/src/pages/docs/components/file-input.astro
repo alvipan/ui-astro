@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, FileInput, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -10,43 +10,43 @@ import { FileInput } from "@asvia/ui-astro";
 
 <FileInput
   name="attachments"
-  label="Lampiran Dokumen"
+  label="Document Attachments"
   accept=".pdf,.png,.jpg,.jpeg"
   multiple
   maxSizeMb={5}
-  hint="Unggah hingga beberapa berkas sekaligus."
+  hint="Upload multiple files at once."
   required
 />`;
 
 const compactCode = `<FileInput
   variant="compact"
   name="avatar"
-  label="Foto Profil"
+  label="Profile Photo"
   accept="image/*"
-  buttonLabel="Pilih Gambar"
-  hint="Format PNG, JPG, atau WebP."
+  buttonLabel="Choose Image"
+  hint="PNG, JPG, or WebP formats."
 />`;
 
 const statesCode = `<FileInput
-  label="Berkas Wajib"
-  error="Harap unggah minimal 1 berkas PDF."
+  label="Required File"
+  error="Please upload at least 1 PDF file."
 />
 <FileInput
   variant="compact"
-  label="Upload Dinonaktifkan"
+  label="Upload Disabled"
   disabled
 />`;
 ---
 
 <DocsLayout
   title="FileInput"
-  description="Komponen input unggah berkas dengan mode dropzone (drag & drop) dan compact, pratinjau daftar file terpilih, hapus per-item via DataTransfer, serta validasi batas ukuran."
+  description="File upload input component with dropzone (drag & drop) and compact modes, selected file list preview, per-item removal via DataTransfer, and file size limit validation."
   activeSlug="file-input"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Unggah Berkas"
-    subtitle="Otomatis menampilkan nama, ukuran terformat (B/KB/MB), peringatan batas ukuran, dan memancarkan event ui-file-change."
+    title="File Upload"
+    subtitle="Automatically displays file names, formatted sizes (B/KB/MB), size limit warnings, and emits the ui-file-change event."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Drag &amp; Drop</Badge>
@@ -55,27 +55,27 @@ const statesCode = `<FileInput
   </Header>
 
   <DocSection
-    title="Mode Dropzone (Multi-file & Batas Ukuran)"
-    description="Coba pilih atau seret beberapa berkas ke area di bawah. Setiap berkas dapat dihapus satu per satu sebelum formulir dikirim."
+    title="Dropzone Mode (Multi-file & Size Limit)"
+    description="Try selecting or dragging multiple files into the area below. Each file can be removed individually before submitting the form."
     lang="astro"
     code={dropzoneCode}
   >
     <Surface class="max-w-lg">
       <FileInput
         name="attachments"
-        label="Lampiran Dokumen"
+        label="Document Attachments"
         accept=".pdf,.png,.jpg,.jpeg"
         multiple
         maxSizeMb={5}
-        hint="Unggah hingga beberapa berkas sekaligus."
+        hint="Upload multiple files at once."
         required
       />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Mode Compact"
-    description="Alternatif satu baris yang selaras dengan tinggi komponen Input."
+    title="Compact Mode"
+    description="A single-line alternative that aligns with the height of the Input component."
     lang="astro"
     code={compactCode}
   >
@@ -83,39 +83,39 @@ const statesCode = `<FileInput
       <FileInput
         variant="compact"
         name="avatar"
-        label="Foto Profil"
+        label="Profile Photo"
         accept="image/*"
-        buttonLabel="Pilih Gambar"
-        hint="Format PNG, JPG, atau WebP."
+        buttonLabel="Choose Image"
+        hint="PNG, JPG, or WebP formats."
       />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Status Error & Disabled"
-    description="Menampilkan validasi sisi server lewat prop error atau menonaktifkan unggahan dengan disabled."
+    title="Error & Disabled States"
+    description="Display server-side validation via the error prop or disable uploads with disabled."
     lang="astro"
     code={statesCode}
   >
     <Surface class="max-w-lg space-y-4">
       <FileInput
-        label="Berkas Wajib"
-        error="Harap unggah minimal 1 berkas PDF."
+        label="Required File"
+        error="Please upload at least 1 PDF file."
       />
       <FileInput
         variant="compact"
-        label="Upload Dinonaktifkan"
+        label="Upload Disabled"
         disabled
       />
     </Surface>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Perilaku &amp; Event</h2>
+    <h2>Behavior &amp; Events</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Menggunakan satu listener terdelegasi (<code>window.__uiFileInputBound</code>). Ketika berkas
-      dipilih, diseret, atau dihapus, komponen memperbarui <code>input.files</code> menggunakan{" "}
-      <code>DataTransfer</code> dan memancarkan event <code>ui-file-change</code> dengan{" "}
+      Uses a single delegated listener (<code>window.__uiFileInputBound</code>). When files are
+      selected, dragged, or removed, the component updates <code>input.files</code> using{" "}
+      <code>DataTransfer</code> and emits the <code>ui-file-change</code> event with{" "}
       <code>detail: &#123; files &#125;</code>.
     </Surface>
   </section>
@@ -124,19 +124,19 @@ const statesCode = `<FileInput
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID elemen <input type='file'> (acak bila kosong)." },
-        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir multipart." },
-        { name: "label", type: "string", description: "Label di atas area unggah." },
-        { name: "accept", type: "string", description: "Filter tipe/ekstensi berkas (misalnya 'image/*' atau '.pdf,.csv')." },
-        { name: "multiple", type: "boolean", defaultValue: "false", description: "Mengizinkan pemilihan lebih dari satu berkas." },
-        { name: "maxSizeMb", type: "number", description: "Batas ukuran per berkas (MB) untuk peringatan klien otomatis." },
-        { name: "variant", type: '"dropzone" | "compact"', defaultValue: '"dropzone"', description: "Tampilan area seret & lepas atau baris tunggal ringkas." },
-        { name: "buttonLabel", type: "string", defaultValue: '"Pilih berkas"', description: "Teks tombol/pemicu pemilihan berkas." },
-        { name: "hint", type: "string", description: "Teks bantuan di bawah input." },
-        { name: "error", type: "string", description: "Pesan error validasi." },
-        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai input wajib diisi." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan klik dan drag & drop." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "id", type: "string", description: "<input type='file'> element ID (randomly generated if omitted)." },
+        { name: "name", type: "string", description: "Name attribute for multipart form submission." },
+        { name: "label", type: "string", description: "Label above the upload area." },
+        { name: "accept", type: "string", description: "File type/extension filter (for example 'image/*' or '.pdf,.csv')." },
+        { name: "multiple", type: "boolean", defaultValue: "false", description: "Allows selecting more than one file." },
+        { name: "maxSizeMb", type: "number", description: "Per-file size limit (in MB) for automatic client-side warnings." },
+        { name: "variant", type: '"dropzone" | "compact"', defaultValue: '"dropzone"', description: "Displays either a drag-and-drop area or a compact single-line input." },
+        { name: "buttonLabel", type: "string", defaultValue: '"Select file"', description: "Text for the file selection button/trigger." },
+        { name: "hint", type: "string", description: "Helper text below the input." },
+        { name: "error", type: "string", description: "Validation error message." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Marks the input as required." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables clicking and drag & drop." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the outer wrapper." },
       ]}
     />
   </section>

@@ -8,46 +8,46 @@ const tonesCode = `---
 import { Alert } from "@asvia/ui-astro";
 ---
 
-<Alert tone="info" title="Informasi">
-  Pembaruan sistem dijadwalkan pada akhir pekan ini.
+<Alert tone="info" title="Information">
+  The system update is scheduled for this weekend.
 </Alert>
-<Alert tone="success" title="Berhasil disimpan">
-  Perubahan konfigurasi Anda sudah aktif.
+<Alert tone="success" title="Saved successfully">
+  Your settings changes are now active.
 </Alert>
-<Alert tone="warning" title="Perhatian">
-  Kuota penyimpanan hampir mencapai batas maksimum.
+<Alert tone="warning" title="Attention">
+  Storage is almost at its limit.
 </Alert>
-<Alert tone="danger" title="Gagal memuat data">
-  Koneksi ke server terputus. Silakan coba kembali.
+<Alert tone="danger" title="Failed to load data">
+  The connection to the server was lost. Please try again.
 </Alert>`;
 
 const dismissibleCode = `<Alert tone="info" title="Tips" dismissible>
-  Klik tombol silang di kanan atas untuk menutup pemberitahuan ini.
+  Click the close button in the top right to dismiss this notice.
 </Alert>`;
 
-const actionsCode = `<Alert tone="warning" title="Verifikasi diperlukan">
-  Konfirmasi alamat email Anda agar dapat mengundang anggota tim baru.
+const actionsCode = `<Alert tone="warning" title="Verification required">
+  Confirm your email address to invite new team members.
   <Fragment slot="actions">
-    <Button size="sm" variant="primary">Kirim Ulang Email</Button>
-    <Button size="sm" variant="ghost">Nanti Saja</Button>
+    <Button size="sm" variant="primary">Resend Email</Button>
+    <Button size="sm" variant="ghost">Not Now</Button>
   </Fragment>
 </Alert>`;
 
-const customIconCode = `<Alert tone="info" title="Catatan Rilis">
+const customIconCode = `<Alert tone="info" title="Release Notes">
   <span slot="icon" class="font-mono text-xs font-bold">★</span>
-  Versi terbaru membawa peningkatan aksesibilitas dan performa build.
+  The latest release improves accessibility and build performance.
 </Alert>`;
 ---
 
 <DocsLayout
   title="Alert"
-  description="Banner informasi dan umpan balik status dengan empat tone semantik, ikon bawaan, slot aksi, dan opsi dapat ditutup."
+  description="Information and status feedback banner with four semantic tones, default icons, an actions slot, and a dismissible option."
   activeSlug="alert"
 >
   <Header
     eyebrow="Actions & Feedback"
-    title="Pemberitahuan & Status"
-    subtitle="Otomatis menggunakan role='status' untuk info/success dan role='alert' untuk warning/danger agar ramah screen reader."
+    title="Alerts & Status"
+    subtitle="Automatically uses role='status' for info/success and role='alert' for warning/danger so it is screen-reader friendly."
   >
     <Fragment slot="actions">
       <Badge tone="accent">4 Tones</Badge>
@@ -56,71 +56,71 @@ const customIconCode = `<Alert tone="info" title="Catatan Rilis">
   </Header>
 
   <DocSection
-    title="Empat Tone Semantik"
-    description="Setiap tone membawa palet border/latar yang adaptif terhadap Light & Dark mode serta ikon SVG bawaan."
+    title="Four Semantic Tones"
+    description="Each tone provides a border and background palette that adapts to Light & Dark mode, along with a default SVG icon."
     lang="astro"
     code={tonesCode}
   >
     <div class="space-y-3">
-      <Alert tone="info" title="Informasi">
-        Pembaruan sistem dijadwalkan pada akhir pekan ini.
+      <Alert tone="info" title="Information">
+        The system update is scheduled for this weekend.
       </Alert>
-      <Alert tone="success" title="Berhasil disimpan">
-        Perubahan konfigurasi Anda sudah aktif.
+      <Alert tone="success" title="Saved successfully">
+        Your settings changes are now active.
       </Alert>
-      <Alert tone="warning" title="Perhatian">
-        Kuota penyimpanan hampir mencapai batas maksimum.
+      <Alert tone="warning" title="Attention">
+        Storage is almost at its limit.
       </Alert>
-      <Alert tone="danger" title="Gagal memuat data">
-        Koneksi ke server terputus. Silakan coba kembali.
+      <Alert tone="danger" title="Failed to load data">
+        The connection to the server was lost. Please try again.
       </Alert>
     </div>
   </DocSection>
 
   <DocSection
-    title="Dapat Ditutup (dismissible)"
-    description="Aktifkan dismissible untuk menampilkan tombol tutup di sisi kanan. Klik tombol × untuk mencoba (muat ulang halaman untuk memunculkannya lagi)."
+    title="Dismissible"
+    description="Enable dismissible to display a close button on the right side. Click the × button to try it (reload the page to show it again)."
     lang="astro"
     code={dismissibleCode}
   >
     <Alert tone="info" title="Tips" dismissible>
-      Klik tombol silang di kanan atas untuk menutup pemberitahuan ini.
+      Click the close button in the top right to dismiss this notice.
     </Alert>
   </DocSection>
 
   <DocSection
-    title="Dengan Slot Actions"
-    description="Sertakan tombol tindak lanjut di bawah pesan menggunakan slot actions."
+    title="With Action Slots"
+    description="Include follow-up action buttons below the message using the actions slot."
     lang="astro"
     code={actionsCode}
   >
-    <Alert tone="warning" title="Verifikasi diperlukan">
-      Konfirmasi alamat email Anda agar dapat mengundang anggota tim baru.
+    <Alert tone="warning" title="Verification required">
+      Confirm your email address to invite new team members.
       <Fragment slot="actions">
-        <Button size="sm" variant="primary">Kirim Ulang Email</Button>
-        <Button size="sm" variant="ghost">Nanti Saja</Button>
+        <Button size="sm" variant="primary">Resend Email</Button>
+        <Button size="sm" variant="ghost">Not Now</Button>
       </Fragment>
     </Alert>
   </DocSection>
 
   <DocSection
-    title="Ikon Kustom"
-    description="Isi slot icon untuk mengganti ikon SVG bawaan sesuai kebutuhan."
+    title="Custom Icon"
+    description="Populate the icon slot to replace the default SVG icon as needed."
     lang="astro"
     code={customIconCode}
   >
-    <Alert tone="info" title="Catatan Rilis">
+    <Alert tone="info" title="Release Notes">
       <span slot="icon" class="font-mono text-xs font-bold">★</span>
-      Versi terbaru membawa peningkatan aksesibilitas dan performa build.
+      The latest release improves accessibility and build performance.
     </Alert>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Perilaku Bawaan</h2>
+    <h2>Default Behavior</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Fitur tutup (<code>dismissible</code>) menggunakan satu event listener klik terdelegasi (
-      <code>window.__uiAlertDismissBound</code>) sehingga aman menampilkan banyak komponen{" "}
-      <code>Alert</code> dalam satu halaman tanpa duplikasi listener.
+      The dismissible feature uses a single delegated click event listener (
+      <code>window.__uiAlertDismissBound</code>), making it safe to render multiple{" "}
+      <code>Alert</code> components on a single page without duplicate listeners.
     </Surface>
   </section>
 
@@ -128,9 +128,9 @@ const customIconCode = `<Alert tone="info" title="Catatan Rilis">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Isi pesan utama pemberitahuan." },
-        { name: "icon", type: "slot", description: "Mengganti ikon SVG bawaan di sisi kiri." },
-        { name: "actions", type: "slot", description: "Tombol atau tautan tindak lanjut di bawah isi pesan." },
+        { name: "default", type: "slot", description: "Main alert message content." },
+        { name: "icon", type: "slot", description: "Replaces the built-in SVG icon on the left." },
+        { name: "actions", type: "slot", description: "Follow-up button or link below the message." },
       ]}
     />
   </section>
@@ -139,10 +139,10 @@ const customIconCode = `<Alert tone="info" title="Catatan Rilis">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "tone", type: '"info" | "success" | "warning" | "danger"', defaultValue: '"info"', description: "Gaya semantik, warna ikon, dan atribut ARIA role." },
-        { name: "title", type: "string", description: "Judul singkat tebal di atas isi pesan." },
-        { name: "dismissible", type: "boolean", defaultValue: "false", description: "Menampilkan tombol tutup untuk menghapus alert dari DOM." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen pembungkus." },
+        { name: "tone", type: '"info" | "success" | "warning" | "danger"', defaultValue: '"info"', description: "Semantic style, icon color, and ARIA role attribute." },
+        { name: "title", type: "string", description: "Short bold title above the message." },
+        { name: "dismissible", type: "boolean", defaultValue: "false", description: "Displays a close button to remove the alert from the DOM." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the wrapper element." },
       ]}
     />
   </section>

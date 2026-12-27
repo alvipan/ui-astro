@@ -26,19 +26,19 @@ const compactCode = `<Pagination
 />`;
 
 const eventCode = `document.addEventListener("ui-page-change", (e) => {
-  console.log("Pindah ke halaman:", e.detail.page);
+  console.log("Navigated to page:", e.detail.page);
 });`;
 ---
 
 <DocsLayout
   title="Pagination"
-  description="Kontrol paginasi bernomor untuk daftar maupun tabel data, mendukung ellipsis otomatis, mode tautan URL, ringkasan jumlah item, dan custom event."
+  description="Numbered pagination control for lists or data tables, featuring automatic ellipsis, URL link mode, item count summary, and custom events."
   activeSlug="pagination"
 >
   <Header
     eyebrow="Navigation"
-    title="Paginasi Daftar & Tabel"
-    subtitle="Otomatis menyesuaikan rentang angka dengan ellipsis (...) saat jumlah halaman banyak."
+    title="List & Table Pagination"
+    subtitle="Automatically adjusts the page number range with ellipsis (...) when there are many pages."
   >
     <Fragment slot="actions">
       <Badge tone="accent">URL &amp; Event Mode</Badge>
@@ -46,8 +46,8 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
   </Header>
 
   <DocSection
-    title="Mode Interaktif (Button + Event)"
-    description="Saat hrefTemplate tidak diisi, tombol memancarkan CustomEvent 'ui-page-change' dengan detail { page }. Klik salah satu angka untuk melihat log status di bawah."
+    title="Interactive Mode (Button + Event)"
+    description="When hrefTemplate is omitted, buttons dispatch a 'ui-page-change' CustomEvent with { page } in its detail. Click any page number to see the status log below."
     lang="astro"
     code={basicCode}
   >
@@ -56,14 +56,14 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
         <Pagination currentPage={4} totalPages={12} />
       </div>
       <p id="pagination-demo-log" class="text-center text-xs text-muted">
-        Klik nomor halaman untuk menguji event <code>ui-page-change</code>.
+        Click a page number to test the <code>ui-page-change</code> event.
       </p>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Mode Tautan (hrefTemplate) & Ringkasan Data"
-    description="Berikan totalItems dan pageSize untuk menampilkan keterangan rentang data yang sedang dilihat, serta hrefTemplate untuk pagination berbasis URL/SSR."
+    title="Link Mode (hrefTemplate) & Data Summary"
+    description="Provide totalItems and pageSize to display the currently viewed item range, along with hrefTemplate for URL/SSR-based pagination."
     lang="astro"
     code={summaryCode}
   >
@@ -79,8 +79,8 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
   </DocSection>
 
   <DocSection
-    title="Tanpa Tombol First/Last & siblingCount"
-    description="Nonaktifkan showEdges untuk tampilan lebih ringkas dan atur jumlah tetangga di kiri/kanan halaman aktif."
+    title="Without First/Last Buttons & siblingCount"
+    description="Disable showEdges for a more compact layout and configure the number of sibling pages shown before and after the active page."
     lang="astro"
     code={compactCode}
   >
@@ -95,15 +95,15 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
   </DocSection>
 
   <DocSection
-    title="Menangkap Event Perubahan Halaman"
-    description="Gunakan listener ini saat Pagination dipasangkan dengan tabel atau daftar yang difilter di sisi klien."
+    title="Listening to Page Change Events"
+    description="Use this listener when pairing Pagination with a client-side filtered table or list."
     lang="js"
     code={eventCode}
     defaultTab="code"
   >
     <Surface class="text-sm text-muted">
-      Event <code>ui-page-change</code> bersifat <code>bubbles: true</code> sehingga bisa ditangkap
-      langsung pada elemen induk maupun <code>document</code>.
+      The <code>ui-page-change</code> event has <code>bubbles: true</code>, so it
+      can be caught directly on a parent element or <code>document</code>.
     </Surface>
   </DocSection>
 
@@ -111,15 +111,15 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "currentPage", type: "number", description: "Nomor halaman yang sedang aktif (dimulai dari 1)." },
-        { name: "totalPages", type: "number", description: "Jumlah total halaman." },
-        { name: "hrefTemplate", type: "string", description: "Template URL dengan placeholder {page}, misalnya '/users?page={page}'. Bila diisi, tombol dirender sebagai <a>." },
-        { name: "siblingCount", type: "number", defaultValue: "1", description: "Jumlah tombol angka di kiri dan kanan halaman aktif." },
-        { name: "showEdges", type: "boolean", defaultValue: "true", description: "Menampilkan tombol lompat ke halaman pertama/terakhir pada layar sm+." },
-        { name: "totalItems", type: "number", description: "Total seluruh item untuk menampilkan ringkasan data." },
-        { name: "pageSize", type: "number", description: "Jumlah item per halaman (diperlukan bersama totalItems)." },
-        { name: "ariaLabel", type: "string", defaultValue: '"Paginasi"', description: "Label aksesibilitas elemen <nav>." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "currentPage", type: "number", description: "The currently active page number (1-indexed)." },
+        { name: "totalPages", type: "number", description: "Total number of pages." },
+        { name: "hrefTemplate", type: "string", description: "URL template with a {page} placeholder, e.g., '/users?page={page}'. If provided, buttons render as <a> elements." },
+        { name: "siblingCount", type: "number", defaultValue: "1", description: "Number of page buttons displayed to the left and right of the active page." },
+        { name: "showEdges", type: "boolean", defaultValue: "true", description: "Displays jump-to-first and jump-to-last page buttons on sm+ screens." },
+        { name: "totalItems", type: "number", description: "Total number of items used to display the data summary." },
+        { name: "pageSize", type: "number", description: "Number of items per page (required together with totalItems)." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Paginasi"', description: "Accessibility label for the <nav> element." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes." },
       ]}
     />
   </section>
@@ -130,7 +130,7 @@ const eventCode = `document.addEventListener("ui-page-change", (e) => {
       const log = document.getElementById("pagination-demo-log");
       if (!wrap || !log) return;
       wrap.addEventListener("ui-page-change", (e) => {
-        log.textContent = `Event ui-page-change diterima → halaman ${e.detail.page}`;
+        log.textContent = `Received ui-page-change event → page ${e.detail.page}`;
       });
     })();
   </script>

@@ -5,23 +5,23 @@ import DocSection from "../../../components/DocSection.astro";
 import PropsTable from "../../../components/PropsTable.astro";
 
 const members = [
-  { name: "Rina Wijaya", role: "Product Designer", status: "Aktif", tone: "accent" as const, updated: "2 menit lalu" },
-  { name: "Budi Santoso", role: "Frontend Engineer", status: "Aktif", tone: "accent" as const, updated: "1 jam lalu" },
-  { name: "Adi Pratama", role: "Backend Engineer", status: "Pending", tone: "neutral" as const, updated: "Kemarin" },
-  { name: "Siti Nur", role: "QA Specialist", status: "Arsip", tone: "subtle" as const, updated: "12 hari lalu" },
+  { name: "Rina Wijaya", role: "Product Designer", status: "Active", tone: "accent" as const, updated: "2 minutes ago" },
+  { name: "Budi Santoso", role: "Frontend Engineer", status: "Active", tone: "accent" as const, updated: "1 hour ago" },
+  { name: "Adi Pratama", role: "Backend Engineer", status: "Pending", tone: "neutral" as const, updated: "Yesterday" },
+  { name: "Siti Nur", role: "QA Specialist", status: "Archived", tone: "subtle" as const, updated: "12 days ago" },
 ];
 
 const basicCode = `---
 import { Avatar, Badge, Table } from "@asvia/ui-astro";
 ---
 
-<Table caption="Daftar anggota tim aktif">
+<Table caption="Active team members">
   <Fragment slot="head">
     <tr>
-      <th>Anggota</th>
-      <th>Peran</th>
+      <th>Member</th>
+      <th>Role</th>
       <th>Status</th>
-      <th>Aktivitas</th>
+      <th>Activity</th>
     </tr>
   </Fragment>
   <Fragment slot="body">
@@ -33,31 +33,31 @@ import { Avatar, Badge, Table } from "@asvia/ui-astro";
         </div>
       </td>
       <td class="text-muted">Product Designer</td>
-      <td><Badge tone="accent">Aktif</Badge></td>
-      <td class="text-muted">2 menit lalu</td>
+      <td><Badge tone="accent">Active</Badge></td>
+      <td class="text-muted">2 minutes ago</td>
     </tr>
   </Fragment>
 </Table>`;
 
 const variantsCode = `<Table striped compact bordered hoverable={false}>
   <Fragment slot="head">
-    <tr><th>Kode</th><th>Item</th><th>Qty</th><th>Total</th></tr>
+    <tr><th>Code</th><th>Item</th><th>Qty</th><th>Total</th></tr>
   </Fragment>
   <Fragment slot="body">
-    <tr><td>INV-101</td><td>Langganan Tahunan</td><td>1</td><td>Rp1.200.000</td></tr>
+    <tr><td>INV-101</td><td>Annual Subscription</td><td>1</td><td>$120.00</td></tr>
   </Fragment>
 </Table>`;
 ---
 
 <DocsLayout
   title="Table"
-  description="Tabel data responsif dengan pembungkus scroll horizontal serta penataan otomatis untuk header, baris, hover, dan batas sel."
+  description="Responsive data table with a horizontally scrollable wrapper and automatic header, row, hover, and cell border styling."
   activeSlug="table"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Tabel Data Responsif"
-    subtitle="Gunakan slot head, body, dan foot agar penulisan beberapa tabel dalam satu halaman Astro selalu aman dari bug parser HTML."
+    title="Responsive Data Table"
+    subtitle="Use the head, body, and foot slots to safely render multiple tables on one Astro page without HTML parser issues."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Overflow Scroll</Badge>
@@ -65,26 +65,26 @@ const variantsCode = `<Table striped compact bordered hoverable={false}>
     </Fragment>
   </Header>
 
-  <Alert tone="info" title="Gunakan slot head / body saat memakai lebih dari satu Table">
-    Pada <code>@astrojs/compiler</code> 2.x, menaruh tag <code>&lt;thead&gt;</code> dan{" "}
-    <code>&lt;tbody&gt;</code> langsung di dalam slot komponen dapat memicu salah tutup tag pada
-    tabel kedua. Slot <code>head</code>, <code>body</code>, dan <code>foot</code> sepenuhnya
-    menghindari masalah tersebut.
+  <Alert tone="info" title="Use the head/body slots when rendering more than one Table">
+    In <code>@astrojs/compiler</code> 2.x, placing <code>&lt;thead&gt;</code> and{" "}
+    <code>&lt;tbody&gt;</code> tags directly inside a component slot can trigger a mismatched
+    closing tag error on the second table. Using the <code>head</code>, <code>body</code>, and{" "}
+    <code>foot</code> slots completely prevents this issue.
   </Alert>
 
   <DocSection
-    title="Tabel Standar dengan Avatar & Badge"
-    description="Kamu bebas memasukkan Avatar, Badge, Button, Checkbox, atau tautan ke dalam sel mana pun."
+    title="Standard Table with Avatar & Badge"
+    description="You can freely place an Avatar, Badge, Button, Checkbox, or link inside any cell."
     lang="astro"
     code={basicCode}
   >
-    <Table caption="Daftar anggota tim">
+    <Table caption="Team members">
       <Fragment slot="head">
         <tr>
-          <th>Anggota</th>
-          <th>Peran</th>
+          <th>Member</th>
+          <th>Role</th>
           <th>Status</th>
-          <th>Aktivitas</th>
+          <th>Activity</th>
         </tr>
       </Fragment>
       <Fragment slot="body">
@@ -106,15 +106,15 @@ const variantsCode = `<Table striped compact bordered hoverable={false}>
   </DocSection>
 
   <DocSection
-    title="Varian Striped, Compact & Bordered"
-    description="Aktifkan striped untuk baris selang-seling, compact untuk kepadatan tinggi, dan bordered untuk garis pemisah vertikal antar kolom."
+    title="Striped, Compact & Bordered Variants"
+    description="Enable striped for alternating row backgrounds, compact for tighter row height, and bordered for vertical column dividers."
     lang="astro"
     code={variantsCode}
   >
     <Table striped compact bordered hoverable={false}>
       <Fragment slot="head">
         <tr>
-          <th>Kode</th>
+          <th>Code</th>
           <th>Item</th>
           <th>Qty</th>
           <th>Total</th>
@@ -123,21 +123,21 @@ const variantsCode = `<Table striped compact bordered hoverable={false}>
       <Fragment slot="body">
         <tr>
           <td class="font-mono text-xs text-accent">INV-101</td>
-          <td>Langganan Tahunan</td>
+          <td>Annual Subscription</td>
           <td>1</td>
-          <td>Rp1.200.000</td>
+          <td>$120.00</td>
         </tr>
         <tr>
           <td class="font-mono text-xs text-accent">INV-102</td>
-          <td>Tambahan Penyimpanan</td>
+          <td>Additional Storage</td>
           <td>2</td>
-          <td>Rp300.000</td>
+          <td>$30.00</td>
         </tr>
         <tr>
           <td class="font-mono text-xs text-accent">INV-103</td>
-          <td>Dukungan Prioritas</td>
+          <td>Priority Support</td>
           <td>1</td>
-          <td>Rp500.000</td>
+          <td>$50.00</td>
         </tr>
       </Fragment>
     </Table>
@@ -147,10 +147,10 @@ const variantsCode = `<Table striped compact bordered hoverable={false}>
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "head", type: "slot", description: "Baris <tr> di dalam <thead> (direkomendasikan)." },
-        { name: "body", type: "slot", description: "Baris <tr> di dalam <tbody> (direkomendasikan)." },
-        { name: "foot", type: "slot", description: "Baris <tr> opsional di dalam <tfoot>." },
-        { name: "default", type: "slot", description: "Fallback untuk markup <thead>/<tbody>/<tfoot> langsung bila hanya satu tabel." },
+        { name: "head", type: "slot", description: "<tr> rows inside <thead> (recommended)." },
+        { name: "body", type: "slot", description: "<tr> rows inside <tbody> (recommended)." },
+        { name: "foot", type: "slot", description: "Optional <tr> rows inside <tfoot>." },
+        { name: "default", type: "slot", description: "Fallback for direct <thead>/<tbody>/<tfoot> markup when there is only one table." },
       ]}
     />
   </section>
@@ -159,12 +159,12 @@ const variantsCode = `<Table striped compact bordered hoverable={false}>
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "striped", type: "boolean", defaultValue: "false", description: "Memberi latar halus selang-seling pada baris genap." },
-        { name: "hoverable", type: "boolean", defaultValue: "true", description: "Menyorot baris saat kursor diarahkan ke atasnya." },
-        { name: "compact", type: "boolean", defaultValue: "false", description: "Mengurangi padding sel untuk tampilan padat." },
-        { name: "bordered", type: "boolean", defaultValue: "false", description: "Menambahkan border vertikal antar kolom." },
-        { name: "caption", type: "string", description: "Keterangan tabel opsional di bagian atas." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "striped", type: "boolean", defaultValue: "false", description: "Applies a subtle alternating background to even rows." },
+        { name: "hoverable", type: "boolean", defaultValue: "true", description: "Highlights a row when the cursor hovers over it." },
+        { name: "compact", type: "boolean", defaultValue: "false", description: "Reduces cell padding for a denser layout." },
+        { name: "bordered", type: "boolean", defaultValue: "false", description: "Adds vertical borders between columns." },
+        { name: "caption", type: "string", description: "Optional table caption displayed at the top." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the outer wrapper." },
       ]}
     />
   </section>

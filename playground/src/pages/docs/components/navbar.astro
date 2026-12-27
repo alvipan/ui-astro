@@ -52,13 +52,13 @@ const customClassCode = `<Navbar
 
 <DocsLayout
   title="Navbar"
-  description="Top bar sticky dengan tautan brand, slot ikon, tombol drawer mobile, tombol lipat sidebar desktop, slot aksi kanan, dan toggle tema."
+  description="Sticky top bar with brand link, icon slot, mobile drawer button, desktop sidebar collapse button, right action slot, and theme toggle."
   activeSlug="navbar"
 >
   <Header
     eyebrow="Layout & Shell"
-    title="Kontrol Navigasi Atas"
-    subtitle="Dapat dipasang di dalam slot navbar milik Shell atau dipakai sendiri pada halaman tanpa sidebar."
+    title="Top Navigation Controls"
+    subtitle="Can be placed inside Shell's navbar slot or used standalone on pages without a sidebar."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Sticky</Badge>
@@ -67,8 +67,8 @@ const customClassCode = `<Navbar
   </Header>
 
   <DocSection
-    title="Standar dengan Slot End"
-    description="Tambahkan badge, tautan, tombol aksi, atau pemilih bahasa di sisi kanan menggunakan slot end (tampil sebelum tombol tema)."
+    title="Standard with End Slot"
+    description="Add badges, links, action buttons, or a language switcher on the right side using the end slot (rendered before the theme button)."
     lang="astro"
     filename="src/components/TopBar.astro"
     code={basicCode}
@@ -83,8 +83,8 @@ const customClassCode = `<Navbar
   </DocSection>
 
   <DocSection
-    title="Ikon Brand & Beberapa Aksi"
-    description="Gunakan slot brand-icon untuk logo SVG/inisial di samping teks brandName dan kombinasikan beberapa elemen di slot end."
+    title="Brand Icon & Multiple Actions"
+    description="Use the brand-icon slot for an SVG logo or initials beside the brandName text, and combine multiple elements in the end slot."
     lang="astro"
     code={brandIconCode}
   >
@@ -112,8 +112,8 @@ const customClassCode = `<Navbar
   </DocSection>
 
   <DocSection
-    title="Mode Minimal (Landing Page)"
-    description="Sembunyikan tombol drawer, collapse, dan theme toggle bila navbar digunakan berdiri sendiri di luar shell sidebar."
+    title="Minimal Mode (Landing Page)"
+    description="Hide the drawer, collapse, and theme toggle buttons if the navbar is used standalone outside a sidebar shell."
     lang="astro"
     code={minimalCode}
   >
@@ -131,8 +131,8 @@ const customClassCode = `<Navbar
   </DocSection>
 
   <DocSection
-    title="Kustomisasi Tampilan (class)"
-    description="Override warna latar atau border pada elemen header sticky menggunakan prop class."
+    title="Appearance Customization (class)"
+    description="Override the background color or border on the sticky header element using the class prop."
     lang="astro"
     code={customClassCode}
   >
@@ -150,32 +150,32 @@ const customClassCode = `<Navbar
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Integrasi Kontrol &amp; Aksesibilitas</h2>
+    <h2>Control Integration &amp; Accessibility</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed space-y-2">
       <p>
-        Ketiga tombol bawaan menggunakan atribut <code class="font-mono text-ink">data-*</code> yang
-        terhubung otomatis ke skrip di dalam <code class="font-mono text-ink">Shell</code>:
+        The three built-in buttons use <code class="font-mono text-ink">data-*</code> attributes that
+        automatically connect to the script inside <code class="font-mono text-ink">Shell</code>:
       </p>
       <ul class="list-disc pl-5 space-y-1">
         <li>
-          <code>[data-mobile-open]</code> — tampil hanya di layar mobile (<code>md:hidden</code>)
-          dengan <code>aria-label="Buka navigasi"</code> dan <code>aria-expanded="false"</code>.
+          <code>[data-mobile-open]</code> — visible only on mobile screens (<code>md:hidden</code>)
+          with <code>aria-label="Open navigation"</code> and <code>aria-expanded="false"</code>.
         </li>
         <li>
-          <code>[data-desktop-toggle]</code> — tampil di layar desktop (<code>hidden md:inline-flex</code>)
-          dengan <code>aria-label="Lipat sidebar"</code>.
+          <code>[data-desktop-toggle]</code> — visible on desktop screens (<code>hidden md:inline-flex</code>)
+          with <code>aria-label="Collapse sidebar"</code>.
         </li>
         <li>
-          <code>[data-theme-toggle]</code> — menampilkan label <strong>Dark</strong> saat tema
-          terang dan <strong>Light</strong> saat tema gelap, dengan{" "}
-          <code>aria-label="Ganti tema gelap atau terang"</code>.
+          <code>[data-theme-toggle]</code> — displays the <strong>Dark</strong> label in light mode
+          and <strong>Light</strong> in dark mode, with{" "}
+          <code>aria-label="Toggle dark or light theme"</code>.
         </li>
       </ul>
       <p>
-        Jika <code class="font-mono text-ink">Navbar</code> dipakai di luar{" "}
-        <code class="font-mono text-ink">Shell</code>, kamu bisa mengaitkan skrip sendiri ke
-        atribut <code class="font-mono text-ink">data-*</code> tersebut atau menonaktifkan tombol
-        yang tidak dibutuhkan.
+        If <code class="font-mono text-ink">Navbar</code> is used outside{" "}
+        <code class="font-mono text-ink">Shell</code>, you can bind your own script to those{" "}
+        <code class="font-mono text-ink">data-*</code> attributes or disable the buttons you don't
+        need.
       </p>
     </Surface>
   </section>
@@ -184,8 +184,8 @@ const customClassCode = `<Navbar
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "brand-icon", type: "slot", description: "Ikon, SVG, atau logo kecil di sebelah kiri teks brandName." },
-        { name: "end", type: "slot", description: "Elemen aksi tambahan di sisi kanan sebelum tombol toggle tema." },
+        { name: "brand-icon", type: "slot", description: "Icon, SVG, or small logo to the left of the brandName text." },
+        { name: "end", type: "slot", description: "Additional action elements on the right side before the theme toggle button." },
       ]}
     />
   </section>
@@ -194,12 +194,12 @@ const customClassCode = `<Navbar
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "brandName", type: "string", defaultValue: '"App"', description: "Teks nama aplikasi/brand di sisi kiri navbar." },
-        { name: "brandHref", type: "string", defaultValue: '"/"', description: "URL tujuan saat area brand diklik." },
-        { name: "showMenuButton", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pembuka drawer sidebar pada mobile." },
-        { name: "showCollapseButton", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pelipat sidebar pada desktop." },
-        { name: "showThemeToggle", type: "boolean", defaultValue: "true", description: "Menampilkan tombol pengganti tema Dark/Light." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <header>." },
+        { name: "brandName", type: "string", defaultValue: '"App"', description: "Application or brand name text on the left side of the navbar." },
+        { name: "brandHref", type: "string", defaultValue: '"/"', description: "Target URL when the brand area is clicked." },
+        { name: "showMenuButton", type: "boolean", defaultValue: "true", description: "Displays the mobile sidebar drawer toggle button." },
+        { name: "showCollapseButton", type: "boolean", defaultValue: "true", description: "Displays the desktop sidebar collapse button." },
+        { name: "showThemeToggle", type: "boolean", defaultValue: "true", description: "Displays the Dark/Light theme toggle button." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the <header> element." },
       ]}
     />
   </section>

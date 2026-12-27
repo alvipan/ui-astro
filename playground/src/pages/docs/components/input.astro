@@ -9,11 +9,11 @@ import { Input } from "@asvia/ui-astro";
 ---
 
 <Input
-  label="Alamat Email"
+  label="Email Address"
   name="email"
   type="email"
-  placeholder="nama@domain.com"
-  hint="Kami tidak akan membagikan email Anda ke pihak ketiga."
+  placeholder="name@domain.com"
+  hint="We will never share your email with third parties."
   required
 />`;
 
@@ -21,26 +21,26 @@ const statesCode = `<Input
   label="Username"
   name="username"
   value="a"
-  error="Username minimal terdiri dari 3 karakter."
+  error="Username must be at least 3 characters."
 />
 <Input
   label="API Key"
   name="api_key"
   value="sk-example-readonly"
   readonly
-  hint="Nilai ini hanya dapat dibaca."
+  hint="This value is read-only."
 />
 <Input
-  label="Domain Kustom"
+  label="Custom Domain"
   name="domain"
   placeholder="app.example.com"
   disabled
 />`;
 
 const slotsCode = `<Input
-  label="Cari Dokumentasi"
+  label="Search Documentation"
   type="search"
-  placeholder="Ketik kata kunci..."
+  placeholder="Type keywords..."
 >
   <svg slot="start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -50,25 +50,25 @@ const slotsCode = `<Input
   </kbd>
 </Input>
 
-<Input label="Subdomain" placeholder="proyek-saya">
+<Input label="Subdomain" placeholder="my-project">
   <span slot="start" class="text-xs font-mono">https://</span>
   <span slot="end" class="text-xs font-mono">.example.com</span>
 </Input>`;
 
-const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
-<Input size="md" placeholder="Ukuran sedang (md)" />
-<Input size="lg" placeholder="Ukuran besar (lg)" />`;
+const sizesCode = `<Input size="sm" placeholder="Small size (sm)" />
+<Input size="md" placeholder="Medium size (md)" />
+<Input size="lg" placeholder="Large size (lg)" />`;
 ---
 
 <DocsLayout
   title="Input"
-  description="Field input formulir dengan label otomatis terhubung, indikator wajib, pesan hint/error, status disabled/readonly, dan slot start/end."
+  description="Form input field with automatically linked label, required indicator, hint/error messages, disabled/readonly states, and start/end slots."
   activeSlug="input"
 >
   <Header
     eyebrow="Forms & Overlays"
-    title="Input Formulir yang Aksesibel"
-    subtitle="Otomatis menghasilkan id unik bila tidak diisi, menghubungkan label via for/id, serta menyetel aria-invalid dan aria-describedby."
+    title="Accessible Form Inputs"
+    subtitle="Automatically generates a unique id if omitted, links the label via for/id, and sets aria-invalid and aria-describedby."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Accessible</Badge>
@@ -77,26 +77,26 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
   </Header>
 
   <DocSection
-    title="Standar dengan Label & Hint"
-    description="Prop required menambahkan tanda bintang merah dan atribut required pada elemen input."
+    title="Standard with Label & Hint"
+    description="The required prop adds a red asterisk and the required attribute on the input element."
     lang="astro"
     code={basicCode}
   >
     <Surface class="max-w-md">
       <Input
-        label="Alamat Email"
+        label="Email Address"
         name="email"
         type="email"
-        placeholder="nama@domain.com"
-        hint="Kami tidak akan membagikan email Anda ke pihak ketiga."
+        placeholder="name@domain.com"
+        hint="We will never share your email with third parties."
         required
       />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Status Error, Readonly & Disabled"
-    description="Ketika prop error diisi, pesan error menggantikan hint, border berubah merah, dan aria-invalid='true' aktif."
+    title="Error, Readonly & Disabled States"
+    description="When the error prop is provided, the error message replaces the hint, the border turns red, and aria-invalid='true' is set."
     lang="astro"
     code={statesCode}
   >
@@ -105,17 +105,17 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
         label="Username"
         name="username"
         value="a"
-        error="Username minimal terdiri dari 3 karakter."
+        error="Username must be at least 3 characters."
       />
       <Input
         label="API Key"
         name="api_key"
         value="sk-example-readonly"
         readonly
-        hint="Nilai ini hanya dapat dibaca."
+        hint="This value is read-only."
       />
       <Input
-        label="Domain Kustom"
+        label="Custom Domain"
         name="domain"
         placeholder="app.example.com"
         disabled
@@ -124,16 +124,16 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
   </DocSection>
 
   <DocSection
-    title="Slot Start & End"
-    description="Sisipkan ikon, shortcut keyboard, prefix protokol, atau suffix domain langsung di dalam bingkai input."
+    title="Start & End Slots"
+    description="Insert icons, keyboard shortcuts, protocol prefixes, or domain suffixes directly inside the input frame."
     lang="astro"
     code={slotsCode}
   >
     <Surface class="max-w-md space-y-4">
       <Input
-        label="Cari Dokumentasi"
+        label="Search Documentation"
         type="search"
-        placeholder="Ketik kata kunci..."
+        placeholder="Type keywords..."
       >
         <svg slot="start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -143,7 +143,7 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
         </kbd>
       </Input>
 
-      <Input label="Subdomain" placeholder="proyek-saya">
+      <Input label="Subdomain" placeholder="my-project">
         <span slot="start" class="text-xs font-mono">https://</span>
         <span slot="end" class="text-xs font-mono">.example.com</span>
       </Input>
@@ -151,15 +151,15 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
   </DocSection>
 
   <DocSection
-    title="Ukuran (size)"
-    description="Sesuaikan tinggi dan ukuran teks input dengan sm, md (default), atau lg."
+    title="Sizes"
+    description="Adjust the input height and text size with sm, md (default), or lg."
     lang="astro"
     code={sizesCode}
   >
     <Surface class="max-w-md space-y-3">
-      <Input size="sm" placeholder="Ukuran kecil (sm)" />
-      <Input size="md" placeholder="Ukuran sedang (md)" />
-      <Input size="lg" placeholder="Ukuran besar (lg)" />
+      <Input size="sm" placeholder="Small size (sm)" />
+      <Input size="md" placeholder="Medium size (md)" />
+      <Input size="lg" placeholder="Large size (lg)" />
     </Surface>
   </DocSection>
 
@@ -167,8 +167,8 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "start", type: "slot", description: "Elemen di sisi kiri dalam bingkai input (ikon atau teks prefix)." },
-        { name: "end", type: "slot", description: "Elemen di sisi kanan dalam bingkai input (ikon, badge, atau suffix)." },
+        { name: "start", type: "slot", description: "Element on the left side inside the input frame (icon or text prefix)." },
+        { name: "end", type: "slot", description: "Element on the right side inside the input frame (icon, badge, or suffix)." },
       ]}
     />
   </section>
@@ -177,21 +177,21 @@ const sizesCode = `<Input size="sm" placeholder="Ukuran kecil (sm)" />
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID elemen <input>. Dibuat acak bila tidak diberikan." },
-        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir." },
-        { name: "type", type: '"text" | "email" | "password" | "search" | "url" | "number" | "tel"', defaultValue: '"text"', description: "Tipe input HTML." },
-        { name: "label", type: "string", description: "Teks label di atas field input." },
-        { name: "placeholder", type: "string", description: "Teks petunjuk saat field kosong." },
-        { name: "value", type: "string | number", description: "Nilai awal field input." },
-        { name: "hint", type: "string", description: "Pesan bantuan di bawah input (disembunyikan saat error tampil)." },
-        { name: "error", type: "string", description: "Pesan validasi error dan memicu gaya serta ARIA invalid." },
-        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai field wajib diisi." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan field input." },
-        { name: "readonly", type: "boolean", defaultValue: "false", description: "Membuat nilai input hanya dapat dibaca." },
-        { name: "autocomplete", type: "string", description: "Atribut autocomplete bawaan browser." },
-        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran tinggi dan tipografi field." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
-        { name: "inputClass", type: "string", description: "Kelas Tailwind tambahan khusus pada elemen <input>." },
+        { name: "id", type: "string", description: "<input> element ID. Randomly generated if not provided." },
+        { name: "name", type: "string", description: "Name attribute for form submission." },
+        { name: "type", type: '"text" | "email" | "password" | "search" | "url" | "number" | "tel"', defaultValue: '"text"', description: "HTML input type." },
+        { name: "label", type: "string", description: "Label text above the input field." },
+        { name: "placeholder", type: "string", description: "Hint text shown when the field is empty." },
+        { name: "value", type: "string | number", description: "Initial value of the input field." },
+        { name: "hint", type: "string", description: "Helper message below the input (hidden when error is displayed)." },
+        { name: "error", type: "string", description: "Validation error message that triggers error styling and ARIA invalid state." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Marks the field as required." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables the input field." },
+        { name: "readonly", type: "boolean", defaultValue: "false", description: "Makes the input value read-only." },
+        { name: "autocomplete", type: "string", description: "Browser native autocomplete attribute." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Field height and typography size." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the outer wrapper." },
+        { name: "inputClass", type: "string", description: "Additional Tailwind classes specifically on the <input> element." },
       ]}
     />
   </section>

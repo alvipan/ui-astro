@@ -12,28 +12,28 @@ import { PageNav } from "@asvia/ui-astro";
   prev={{
     label: "Introduction",
     href: "/docs/introduction",
-    description: "Gambaran arsitektur dan token tema.",
+    description: "Overview of the architecture and theme tokens.",
   }}
   next={{
     label: "Breadcrumb",
     href: "/docs/components/breadcrumb",
-    description: "Jejak navigasi hierarki halaman.",
+    description: "Page hierarchy navigation trail.",
   }}
 />`;
 
 const nextOnlyCode = `<PageNav
-  prevLabel="Bab Sebelumnya"
-  nextLabel="Bab Berikutnya"
+  prevLabel="Previous Chapter"
+  nextLabel="Next Chapter"
   next={{
-    label: "Instalasi & Setup",
+    label: "Installation & Setup",
     href: "/docs/get-started",
-    description: "Langkah menyiapkan proyek pertama Anda.",
+    description: "Steps to set up your first project.",
   }}
 />`;
 
 const prevOnlyCode = `<PageNav
   prev={{
-    label: "Panduan Awal",
+    label: "Getting Started Guide",
     href: "/docs/get-started",
   }}
 />`;
@@ -41,13 +41,13 @@ const prevOnlyCode = `<PageNav
 
 <DocsLayout
   title="PageNav"
-  description="Navigasi kartu Sebelumnya/Berikutnya untuk berpindah antar halaman dokumentasi, artikel, bab, atau langkah wizard."
+  description="Previous/Next card navigation for moving between documentation pages, articles, chapters, or wizard steps."
   activeSlug="page-nav"
 >
   <Header
     eyebrow="Navigation"
-    title="Navigasi Antar Halaman"
-    subtitle="Otomatis menyertakan rel='prev' / rel='next' dan ikon panah SVG inline dengan animasi geser halus saat hover."
+    title="Page-to-Page Navigation"
+    subtitle="Automatically includes rel='prev' / rel='next' and inline SVG arrow icons with a subtle slide animation on hover."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Prev / Next</Badge>
@@ -55,8 +55,8 @@ const prevOnlyCode = `<PageNav
   </Header>
 
   <DocSection
-    title="Sebelumnya & Berikutnya"
-    description="Tampilan penuh dua kolom pada layar tablet/desktop dan menumpuk rapi satu kolom pada mobile."
+    title="Previous & Next"
+    description="Displays as a full two-column layout on tablet/desktop screens and stacks cleanly into a single column on mobile."
     lang="astro"
     code={bothCode}
   >
@@ -64,54 +64,54 @@ const prevOnlyCode = `<PageNav
       prev={{
         label: "Introduction",
         href: "/docs/introduction",
-        description: "Gambaran arsitektur dan token tema.",
+        description: "Overview of the architecture and theme tokens.",
       }}
       next={{
         label: "Breadcrumb",
         href: "/docs/components/breadcrumb",
-        description: "Jejak navigasi hierarki halaman.",
+        description: "Page hierarchy navigation trail.",
       }}
     />
   </DocSection>
 
   <DocSection
-    title="Hanya Berikutnya & Label Kustom"
-    description="Saat hanya next yang diberikan, kartu otomatis tetap berada di kolom kanan pada desktop."
+    title="Next Only & Custom Labels"
+    description="When only next is provided, the card automatically stays in the right column on desktop."
     lang="astro"
     code={nextOnlyCode}
   >
     <PageNav
-      prevLabel="Bab Sebelumnya"
-      nextLabel="Bab Berikutnya"
+      prevLabel="Previous Chapter"
+      nextLabel="Next Chapter"
       next={{
-        label: "Instalasi & Setup",
+        label: "Installation & Setup",
         href: "/docs/get-started",
-        description: "Langkah menyiapkan proyek pertama Anda.",
+        description: "Steps to set up your first project.",
       }}
     />
   </DocSection>
 
   <DocSection
-    title="Hanya Sebelumnya (Tanpa Deskripsi)"
-    description="Deskripsi bersifat opsional untuk kartu navigasi yang lebih ringkas."
+    title="Previous Only (Without Description)"
+    description="The description is optional for more compact navigation cards."
     lang="astro"
     code={prevOnlyCode}
   >
     <PageNav
       prev={{
-        label: "Panduan Awal",
+        label: "Getting Started Guide",
         href: "/docs/get-started",
       }}
     />
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (PageNavLink)</h2>
+    <h2>Data Types (PageNavLink)</h2>
     <PropsTable
       rows={[
-        { name: "label", type: "string", description: "Judul halaman tujuan." },
-        { name: "href", type: "string", description: "URL halaman tujuan." },
-        { name: "description", type: "string?", description: "Ringkasan satu baris opsional di bawah judul." },
+        { name: "label", type: "string", description: "Target page title." },
+        { name: "href", type: "string", description: "Target page URL." },
+        { name: "description", type: "string?", description: "Optional single-line overview below the title." },
       ]}
     />
   </section>
@@ -120,12 +120,12 @@ const prevOnlyCode = `<PageNav
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "prev", type: "PageNavLink", description: "Tautan halaman sebelumnya (rel='prev')." },
-        { name: "next", type: "PageNavLink", description: "Tautan halaman berikutnya (rel='next')." },
-        { name: "prevLabel", type: "string", defaultValue: '"Sebelumnya"', description: "Label kecil di atas judul tautan kiri." },
-        { name: "nextLabel", type: "string", defaultValue: '"Berikutnya"', description: "Label kecil di atas judul tautan kanan." },
-        { name: "ariaLabel", type: "string", defaultValue: '"Navigasi halaman"', description: "Label aksesibilitas pada elemen <nav>." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "prev", type: "PageNavLink", description: "Previous page link (rel='prev')." },
+        { name: "next", type: "PageNavLink", description: "Next page link (rel='next')." },
+        { name: "prevLabel", type: "string", defaultValue: '"Previous"', description: "Small label above the left link title." },
+        { name: "nextLabel", type: "string", defaultValue: '"Next"', description: "Small label above the right link title." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Page navigation"', description: "Accessibility label on the <nav> element." },
+        { name: "class", type: "string", description: "Additional Tailwind classes." },
       ]}
     />
   </section>

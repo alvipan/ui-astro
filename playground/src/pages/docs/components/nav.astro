@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Nav, Header, Surface, type NavGroup } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -6,18 +6,18 @@ import PropsTable from "../../../components/PropsTable.astro";
 
 const groupedNav: NavGroup[] = [
   {
-    title: "Umum",
+    title: "General",
     items: [
-      { label: "Ringkasan", href: "#ringkasan" },
-      { label: "Analitik", href: "#analitik", active: true, badge: "24" },
-      { label: "Notifikasi", href: "#notifikasi", badge: "6" },
+      { label: "Overview", href: "#overview" },
+      { label: "Analytics", href: "#analytics", active: true, badge: "24" },
+      { label: "Notifications", href: "#notifications", badge: "6" },
     ],
   },
   {
-    title: "Konfigurasi",
+    title: "Settings",
     items: [
-      { label: "Profil & Akun", href: "#profil" },
-      { label: "Integrasi API", href: "#api" },
+      { label: "Profile & Account", href: "#profile" },
+      { label: "API Integration", href: "#api" },
     ],
   },
 ];
@@ -25,9 +25,9 @@ const groupedNav: NavGroup[] = [
 const flatNav: NavGroup[] = [
   {
     items: [
-      { label: "Beranda", href: "#beranda", active: true },
-      { label: "Artikel", href: "#artikel" },
-      { label: "Tentang", href: "#tentang" },
+      { label: "Home", href: "#home", active: true },
+      { label: "Articles", href: "#articles" },
+      { label: "About", href: "#about" },
     ],
   },
 ];
@@ -37,56 +37,56 @@ import { Nav, type NavGroup } from "@asvia/ui-astro";
 
 const groups: NavGroup[] = [
   {
-    title: "Umum",
+    title: "General",
     items: [
-      { label: "Ringkasan", href: "#ringkasan" },
-      { label: "Analitik", href: "#analitik", active: true, badge: "24" },
-      { label: "Notifikasi", href: "#notifikasi", badge: "6" },
+      { label: "Overview", href: "#overview" },
+      { label: "Analytics", href: "#analytics", active: true, badge: "24" },
+      { label: "Notifications", href: "#notifications", badge: "6" },
     ],
   },
   {
-    title: "Konfigurasi",
+    title: "Settings",
     items: [
-      { label: "Profil & Akun", href: "#profil" },
-      { label: "Integrasi API", href: "#api" },
+      { label: "Profile & Account", href: "#profile" },
+      { label: "API Integration", href: "#api" },
     ],
   },
 ];
 ---
 
-<Nav groups={groups} ariaLabel="Menu dashboard" />`;
+<Nav groups={groups} ariaLabel="Dashboard menu" />`;
 
 const flatCode = `const groups: NavGroup[] = [
   {
     items: [
-      { label: "Beranda", href: "/", active: true },
-      { label: "Artikel", href: "/articles" },
-      { label: "Tentang", href: "/about" },
+      { label: "Home", href: "/", active: true },
+      { label: "Articles", href: "/articles" },
+      { label: "About", href: "/about" },
     ],
   },
 ];
 
-<Nav groups={groups} ariaLabel="Navigasi utama" />`;
+<Nav groups={groups} ariaLabel="Main navigation" />`;
 
-const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
+const slotsCode = `<Nav groups={groups} ariaLabel="Side menu">
   <div slot="top" class="rounded-lg border border-border bg-bg px-3 py-2 text-xs text-muted">
     Workspace: Personal
   </div>
   <div slot="bottom" class="border-t border-border pt-3 px-2.5 text-xs text-muted">
-    Butuh bantuan? <a href="#support" class="text-accent hover:underline">Hubungi kami</a>
+    Need help? <a href="#support" class="text-accent hover:underline">Contact us</a>
   </div>
 </Nav>`;
 ---
 
 <DocsLayout
   title="Nav"
-  description="Daftar tautan navigasi berkelompok dengan judul grup opsional, penanda halaman aktif, badge, dan slot atas/bawah."
+  description="Grouped navigation link list with optional group titles, active page indicator, badges, and top/bottom slots."
   activeSlug="nav"
 >
   <Header
     eyebrow="Layout & Shell"
-    title="Navigasi Berkelompok"
-    subtitle="Dirancang agar rapi di dalam Sidebar maupun di dalam Surface mandiri, lengkap dengan penanda aksesibilitas aria-current."
+    title="Grouped Navigation"
+    subtitle="Designed to look clean inside a Sidebar or standalone Surface, complete with accessible aria-current indicators."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Accessible</Badge>
@@ -94,35 +94,35 @@ const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
   </Header>
 
   <DocSection
-    title="Beberapa Grup dengan Active & Badge"
-    description="Setiap grup dapat memiliki judul opsional. Item aktif diberi warna aksen serta atribut aria-current='page'."
+    title="Multiple Groups with Active & Badge"
+    description="Each group can have an optional title. Active items receive the accent color and the aria-current='page' attribute."
     lang="astro"
     code={groupedCode}
   >
     <Surface class="max-w-xs p-3">
-      <Nav groups={groupedNav} ariaLabel="Menu dashboard" />
+      <Nav groups={groupedNav} ariaLabel="Dashboard menu" />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Tanpa Judul Grup"
-    description="Kosongkan properti title pada NavGroup untuk menampilkan daftar tautan datar yang ringkas."
+    title="Without Group Titles"
+    description="Omit the title property on NavGroup to display a compact, flat link list."
     lang="astro"
     code={flatCode}
   >
     <Surface class="max-w-xs p-3">
-      <Nav groups={flatNav} ariaLabel="Navigasi utama" />
+      <Nav groups={flatNav} ariaLabel="Main navigation" />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Menggunakan Slot Top & Bottom"
-    description="Sisipkan informasi workspace, kotak pencarian, atau tautan pendukung di atas dan di bawah daftar navigasi."
+    title="Using Top & Bottom Slots"
+    description="Insert workspace info, a search box, or supporting links above and below the navigation list."
     lang="astro"
     code={slotsCode}
   >
     <Surface class="max-w-xs p-3">
-      <Nav groups={flatNav} ariaLabel="Menu samping">
+      <Nav groups={flatNav} ariaLabel="Side menu">
         <div
           slot="top"
           class="rounded-lg border border-border bg-bg px-3 py-2 text-xs text-muted"
@@ -130,9 +130,9 @@ const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
           Workspace: Personal
         </div>
         <div slot="bottom" class="border-t border-border pt-3 px-2.5 text-xs text-muted">
-          Butuh bantuan?{" "}
+          Need help?{" "}
           <a href="#support" class="text-accent hover:underline">
-            Hubungi kami
+            Contact us
           </a>
         </div>
       </Nav>
@@ -140,15 +140,15 @@ const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (NavGroup &amp; NavItem)</h2>
+    <h2>Data Types (NavGroup &amp; NavItem)</h2>
     <PropsTable
       rows={[
-        { name: "NavGroup.title", type: "string?", description: "Judul kecil huruf kapital di atas daftar item grup." },
-        { name: "NavGroup.items", type: "NavItem[]", description: "Array tautan yang ditampilkan di dalam grup." },
-        { name: "NavItem.label", type: "string", description: "Teks tautan (otomatis terpotong dengan truncate jika terlalu panjang)." },
-        { name: "NavItem.href", type: "string", description: "URL tujuan tautan." },
-        { name: "NavItem.badge", type: "string?", description: "Label pill ringkas di sisi kanan tautan (misalnya jumlah item atau status)." },
-        { name: "NavItem.active", type: "boolean?", description: "Menandai tautan aktif dengan gaya aksen dan aria-current='page'." },
+        { name: "NavGroup.title", type: "string?", description: "Small uppercase title above the group item list." },
+        { name: "NavGroup.items", type: "NavItem[]", description: "Array of links displayed inside the group." },
+        { name: "NavItem.label", type: "string", description: "Link text (automatically truncated with truncate if too long)." },
+        { name: "NavItem.href", type: "string", description: "Target link URL." },
+        { name: "NavItem.badge", type: "string?", description: "Compact pill label on the right side of the link (for example, item count or status)." },
+        { name: "NavItem.active", type: "boolean?", description: "Marks the active link with accent styling and aria-current='page'." },
       ]}
     />
   </section>
@@ -157,8 +157,8 @@ const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "top", type: "slot", description: "Konten tambahan yang dirender di atas seluruh grup navigasi." },
-        { name: "bottom", type: "slot", description: "Konten tambahan yang dirender di bawah seluruh grup navigasi." },
+        { name: "top", type: "slot", description: "Additional content rendered above all navigation groups." },
+        { name: "bottom", type: "slot", description: "Additional content rendered below all navigation groups." },
       ]}
     />
   </section>
@@ -167,9 +167,9 @@ const slotsCode = `<Nav groups={groups} ariaLabel="Menu samping">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "groups", type: "NavGroup[]", description: "Daftar grup dan item navigasi." },
-        { name: "ariaLabel", type: "string", defaultValue: '"Navigasi"', description: "Nilai atribut aria-label pada elemen <nav>." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <nav>." },
+        { name: "groups", type: "NavGroup[]", description: "List of navigation groups and items." },
+        { name: "ariaLabel", type: "string", defaultValue: '"Navigation"', description: "Value of the aria-label attribute on the <nav> element." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the <nav> element." },
       ]}
     />
   </section>

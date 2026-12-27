@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Button, Header, Surface, Tooltip } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -8,35 +8,35 @@ const positionsCode = `---
 import { Button, Tooltip } from "@asvia/ui-astro";
 ---
 
-<Tooltip text="Tampil di atas" position="top">
+<Tooltip text="Shown above" position="top">
   <Button variant="secondary" size="sm">Top</Button>
 </Tooltip>
-<Tooltip text="Tampil di bawah" position="bottom">
+<Tooltip text="Shown below" position="bottom">
   <Button variant="secondary" size="sm">Bottom</Button>
 </Tooltip>
-<Tooltip text="Tampil di kiri" position="left">
+<Tooltip text="Shown on the left" position="left">
   <Button variant="secondary" size="sm">Left</Button>
 </Tooltip>
-<Tooltip text="Tampil di kanan" position="right">
+<Tooltip text="Shown on the right" position="right">
   <Button variant="secondary" size="sm">Right</Button>
 </Tooltip>`;
 
-const textCode = `<Tooltip text="Salin tautan ke papan klip">
+const textCode = `<Tooltip text="Copy link to clipboard">
   <span class="border-b border-dashed border-muted text-sm text-ink cursor-help">
-    Arahkan kursor atau fokus ke sini
+    Hover or focus here
   </span>
 </Tooltip>`;
 ---
 
 <DocsLayout
   title="Tooltip"
-  description="Petunjuk kontekstual singkat murni CSS yang muncul saat elemen di-hover atau difokus lewat keyboard."
+  description="Short contextual pure-CSS hint that appears when an element is hovered or focused via keyboard."
   activeSlug="tooltip"
 >
   <Header
     eyebrow="Overlays & Views"
-    title="Petunjuk Cepat Tanpa JavaScript"
-    subtitle="Menggunakan named group (group/tooltip), role='tooltip', dan aria-describedby secara otomatis."
+    title="Quick Hints Without JavaScript"
+    subtitle="Uses a named group (group/tooltip), role='tooltip', and automatic aria-describedby."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Zero JS</Badge>
@@ -45,37 +45,37 @@ const textCode = `<Tooltip text="Salin tautan ke papan klip">
   </Header>
 
   <DocSection
-    title="Empat Arah Posisi"
-    description="Pilih posisi top (default), bottom, left, atau right agar tidak terpotong tepi layar."
+    title="Four Positioning Directions"
+    description="Choose top (default), bottom, left, or right placement to keep the tooltip within the screen edges."
     lang="astro"
     code={positionsCode}
   >
     <Surface class="flex flex-wrap items-center justify-center gap-4 py-10">
-      <Tooltip text="Tampil di atas" position="top">
+      <Tooltip text="Shown above" position="top">
         <Button variant="secondary" size="sm">Top</Button>
       </Tooltip>
-      <Tooltip text="Tampil di bawah" position="bottom">
+      <Tooltip text="Shown below" position="bottom">
         <Button variant="secondary" size="sm">Bottom</Button>
       </Tooltip>
-      <Tooltip text="Tampil di kiri" position="left">
+      <Tooltip text="Shown on the left" position="left">
         <Button variant="secondary" size="sm">Left</Button>
       </Tooltip>
-      <Tooltip text="Tampil di kanan" position="right">
+      <Tooltip text="Shown on the right" position="right">
         <Button variant="secondary" size="sm">Right</Button>
       </Tooltip>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Pada Teks atau Elemen Inline"
-    description="Cocok untuk menjelaskan istilah teknis, singkatan, atau tombol ikon."
+    title="On Text or Inline Elements"
+    description="Ideal for explaining technical terms, abbreviations, or icon buttons."
     lang="astro"
     code={textCode}
   >
     <Surface class="py-8 text-center">
-      <Tooltip text="Salin tautan ke papan klip">
+      <Tooltip text="Copy link to clipboard">
         <span class="border-b border-dashed border-muted text-sm text-ink cursor-help">
-          Arahkan kursor atau fokus ke sini
+          Hover or focus here
         </span>
       </Tooltip>
     </Surface>
@@ -85,7 +85,7 @@ const textCode = `<Tooltip text="Salin tautan ke papan klip">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Elemen pemicu tooltip (tombol, ikon, atau teks)." },
+        { name: "default", type: "slot", description: "Tooltip trigger element (button, icon, or text)." },
       ]}
     />
   </section>
@@ -94,9 +94,9 @@ const textCode = `<Tooltip text="Salin tautan ke papan klip">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "text", type: "string", description: "Isi teks petunjuk yang ditampilkan." },
-        { name: "position", type: '"top" | "bottom" | "left" | "right"', defaultValue: '"top"', description: "Arah kemunculan tooltip terhadap elemen pemicu." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
+        { name: "text", type: "string", description: "Tooltip text to display." },
+        { name: "position", type: '"top" | "bottom" | "left" | "right"', defaultValue: '"top"', description: "Placement direction of the tooltip relative to the trigger element." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the outer wrapper." },
       ]}
     />
   </section>

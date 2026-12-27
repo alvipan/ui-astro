@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Chart, Header, type ChartDatum } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -9,15 +9,15 @@ const monthlyData: ChartDatum[] = [
   { label: "Feb", value: 68 },
   { label: "Mar", value: 54 },
   { label: "Apr", value: 89 },
-  { label: "Mei", value: 76 },
+  { label: "May", value: 76 },
   { label: "Jun", value: 112 },
 ];
 
 const trafficData: ChartDatum[] = [
-  { label: "Organik", value: 520 },
-  { label: "Langsung", value: 280 },
-  { label: "Rujukan", value: 140 },
-  { label: "Sosial", value: 90 },
+  { label: "Organic", value: 520 },
+  { label: "Direct", value: 280 },
+  { label: "Referral", value: 140 },
+  { label: "Social", value: 90 },
 ];
 
 const barCode = `---
@@ -28,7 +28,7 @@ const data: ChartDatum[] = [
   { label: "Feb", value: 68 },
   { label: "Mar", value: 54 },
   { label: "Apr", value: 89 },
-  { label: "Mei", value: 76 },
+  { label: "May", value: 76 },
   { label: "Jun", value: 112 },
 ];
 ---
@@ -36,40 +36,40 @@ const data: ChartDatum[] = [
 <Chart
   type="bar"
   data={data}
-  title="Kunjungan Bulanan"
-  subtitle="Jumlah sesi aktif sepanjang semester pertama"
+  title="Monthly Visits"
+  subtitle="Active session count across the first half of the year"
   unit="k"
   showValues
 />`;
 
-const lineAreaCode = `<Chart type="line" data={data} title="Tren Pertumbuhan (Line)" unit="k" />
-<Chart type="area" data={data} title="Tren Kumulatif (Area)" unit="k" showValues />`;
+const lineAreaCode = `<Chart type="line" data={data} title="Growth Trend (Line)" unit="k" />
+<Chart type="area" data={data} title="Cumulative Trend (Area)" unit="k" showValues />`;
 
 const donutCode = `const trafficData: ChartDatum[] = [
-  { label: "Organik", value: 520 },
-  { label: "Langsung", value: 280 },
-  { label: "Rujukan", value: 140 },
-  { label: "Sosial", value: 90 },
+  { label: "Organic", value: 520 },
+  { label: "Direct", value: 280 },
+  { label: "Referral", value: 140 },
+  { label: "Social", value: 90 },
 ];
 
 <Chart
   type="donut"
   data={trafficData}
-  title="Sumber Trafik"
-  subtitle="Distribusi pengunjung bulan ini"
+  title="Traffic Sources"
+  subtitle="Visitor distribution this month"
   showLegend
 />`;
 ---
 
 <DocsLayout
   title="Chart"
-  description="Visualisasi data SVG ringan tanpa pustaka eksternal. Mendukung tipe bar, line, area, dan donut dengan warna adaptif Light/Dark serta pembacaan nilai interaktif saat hover."
+  description="Lightweight SVG data visualization without external libraries. Supports bar, line, area, and donut chart types with adaptive Light/Dark colors and interactive hover value readouts."
   activeSlug="chart"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Grafik SVG Ringan"
-    subtitle="Arahkan kursor ke batang, titik, atau irisan untuk melihat nilai langsung pada indikator kanan atas grafik."
+    title="Lightweight SVG Charts"
+    subtitle="Hover over a bar, point, or slice to view its value live in the indicator at the top right of the chart."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Zero Dependency</Badge>
@@ -78,55 +78,55 @@ const donutCode = `const trafficData: ChartDatum[] = [
   </Header>
 
   <DocSection
-    title="Grafik Batang (bar)"
-    description="Ideal untuk membandingkan kategori atau metrik periodik. Aktifkan showValues untuk menampilkan label angka di atas batang."
+    title="Bar Chart (bar)"
+    description="Ideal for comparing categories or periodic metrics. Enable showValues to display number labels above each bar."
     lang="astro"
     code={barCode}
   >
     <Chart
       type="bar"
       data={monthlyData}
-      title="Kunjungan Bulanan"
-      subtitle="Jumlah sesi aktif sepanjang semester pertama"
+      title="Monthly Visits"
+      subtitle="Active session count across the first half of the year"
       unit="k"
       showValues
     />
   </DocSection>
 
   <DocSection
-    title="Grafik Garis & Area (line / area)"
-    description="Gunakan line untuk tren bersih atau area untuk menekankan volume perubahan."
+    title="Line & Area Charts (line / area)"
+    description="Use line for a clean trend line or area to emphasize cumulative volume."
     lang="astro"
     code={lineAreaCode}
   >
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <Chart type="line" data={monthlyData} title="Tren Pertumbuhan (Line)" unit="k" height={200} />
-      <Chart type="area" data={monthlyData} title="Tren Kumulatif (Area)" unit="k" height={200} showValues />
+      <Chart type="line" data={monthlyData} title="Growth Trend (Line)" unit="k" height={200} />
+      <Chart type="area" data={monthlyData} title="Cumulative Trend (Area)" unit="k" height={200} showValues />
     </div>
   </DocSection>
 
   <DocSection
-    title="Grafik Donat (donut)"
-    description="Menampilkan proporsi data dengan total di tengah cincin dan legenda interaktif di sampingnya."
+    title="Donut Chart (donut)"
+    description="Displays data proportions with the total in the center ring and an interactive legend beside it."
     lang="astro"
     code={donutCode}
   >
     <Chart
       type="donut"
       data={trafficData}
-      title="Sumber Trafik"
-      subtitle="Distribusi pengunjung bulan ini"
+      title="Traffic Sources"
+      subtitle="Visitor distribution this month"
       showLegend
     />
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (ChartDatum)</h2>
+    <h2>Data Types (ChartDatum)</h2>
     <PropsTable
       rows={[
-        { name: "label", type: "string", description: "Label sumbu X atau nama irisan legenda." },
-        { name: "value", type: "number", description: "Nilai numerik data." },
-        { name: "color", type: "string?", description: "Warna CSS opsional untuk menimpa warna default." },
+        { name: "label", type: "string", description: "X-axis label or legend slice name." },
+        { name: "value", type: "number", description: "Numeric data value." },
+        { name: "color", type: "string?", description: "Optional CSS color to override the default color." },
       ]}
     />
   </section>
@@ -135,17 +135,17 @@ const donutCode = `const trafficData: ChartDatum[] = [
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "data", type: "ChartDatum[]", description: "Array data yang akan digambar." },
-        { name: "type", type: '"bar" | "line" | "area" | "donut"', defaultValue: '"bar"', description: "Jenis grafik." },
-        { name: "title", type: "string", description: "Judul grafik." },
-        { name: "subtitle", type: "string", description: "Deskripsi singkat di bawah judul." },
-        { name: "height", type: "number", defaultValue: "220", description: "Tinggi kanvas viewBox untuk grafik bar, line, dan area." },
-        { name: "showValues", type: "boolean", defaultValue: "false", description: "Menampilkan label nilai langsung di atas batang/titik." },
-        { name: "showGrid", type: "boolean", defaultValue: "true", description: "Menampilkan garis bantu horizontal dan sumbu Y." },
-        { name: "showLegend", type: "boolean", defaultValue: 'type === "donut"', description: "Menampilkan legenda pada grafik donut." },
-        { name: "unit", type: "string", defaultValue: '""', description: "Akhiran satuan (misalnya '%', 'k', 'ms')." },
-        { name: "valuePrefix", type: "string", defaultValue: '""', description: "Awalan nilai (misalnya 'Rp' atau '$')." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <figure>." },
+        { name: "data", type: "ChartDatum[]", description: "Array of data to be rendered." },
+        { name: "type", type: '"bar" | "line" | "area" | "donut"', defaultValue: '"bar"', description: "Chart type." },
+        { name: "title", type: "string", description: "Chart title." },
+        { name: "subtitle", type: "string", description: "Short description below the title." },
+        { name: "height", type: "number", defaultValue: "220", description: "Canvas viewBox height for bar, line, and area charts." },
+        { name: "showValues", type: "boolean", defaultValue: "false", description: "Displays value labels directly above bars or points." },
+        { name: "showGrid", type: "boolean", defaultValue: "true", description: "Displays horizontal gridlines and the Y-axis." },
+        { name: "showLegend", type: "boolean", defaultValue: 'type === "donut"', description: "Displays the legend on donut charts." },
+        { name: "unit", type: "string", defaultValue: '""', description: "Unit suffix (for example '%', 'k', 'ms')." },
+        { name: "valuePrefix", type: "string", defaultValue: '""', description: "Value prefix (for example '$' or '€')." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the <figure> element." },
       ]}
     />
   </section>

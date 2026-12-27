@@ -1,9 +1,8 @@
 ---
-import { Alert, Badge, Header, Surface } from "@asvia/ui-astro";
+import { Alert, Badge, Code, Header } from "@asvia/ui-astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
-import DocSection from "../../components/DocSection.astro";
 
-const installCode = `# pnpm (direkomendasikan)
+const installCode = `# pnpm (recommended)
 pnpm add @asvia/ui-astro
 
 # npm
@@ -12,7 +11,7 @@ npm install @asvia/ui-astro
 # yarn
 yarn add @asvia/ui-astro`;
 
-const optionalIconCode = `# Opsional: pasang hanya jika ingin memakai ikon Lucide bersama <Icon />
+const optionalIconCode = `# optional: install only if you want to use Lucide icons with <Icon />
 pnpm add @lucide/astro`;
 
 const usageCode = `---
@@ -21,17 +20,17 @@ import { Shell, Navbar, Sidebar, Nav, Surface, type NavGroup } from "@asvia/ui-a
 
 const navGroups: NavGroup[] = [
   {
-    title: "Menu Utama",
+    title: "Main menu",
     items: [
-      { label: "Ringkasan", href: "/", active: true },
-      { label: "Panduan", href: "/guide", badge: "Baru" },
+      { label: "Overview", href: "/", active: true },
+      { label: "Guide", href: "/guide", badge: "New" },
     ],
   },
 ];
 ---
 
 <!doctype html>
-<html lang="id" class="dark" data-theme="dark">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,10 +42,10 @@ const navGroups: NavGroup[] = [
       <Sidebar slot="sidebar">
         <Nav groups={navGroups} />
       </Sidebar>
-      <Surface>Konten utama aplikasi</Surface>
+      <Surface>Main application content</Surface>
       <Fragment slot="footer">
         <span>MyApp</span>
-        <span>Dibangun dengan @asvia/ui-astro</span>
+        <span>Built with @asvia/ui-astro</span>
       </Fragment>
     </Shell>
   </body>
@@ -95,13 +94,13 @@ pnpm build`;
 
 <DocsLayout
   title="Get Started"
-  description="Langkah instalasi dari npm, konfigurasi Tailwind CSS v4, kustomisasi token tema, dan contoh pemakaian pertama @asvia/ui-astro."
+  description="Install @asvia/ui-astro from npm, configure Tailwind CSS v4, customize theme tokens, and build your first app."
   activeSlug="get-started"
 >
   <Header
     eyebrow="Onboarding"
-    title="Memulai dengan @asvia/ui-astro"
-    subtitle="Pasang paket dari npm, impor token tema sekali, lalu langsung rakit komponen di proyek Astro 5 + Tailwind v4 kamu."
+    title="Getting started with @asvia/ui-astro"
+    subtitle="Install the package from npm, import the theme tokens once, and start building with components in your Astro 5 + Tailwind v4 project."
   >
     <Fragment slot="actions">
       <Badge tone="accent">v0.1.1</Badge>
@@ -109,84 +108,71 @@ pnpm build`;
     </Fragment>
   </Header>
 
-  <Alert tone="info" title="Persyaratan">
-    Pastikan proyek kamu sudah menggunakan <code>astro ^5.0.0</code> dan{" "}
-    <code>tailwindcss ^4.0.0</code> (sebagai peer dependencies).
+  <Alert tone="info" title="Requirements">
+    Make sure your project uses <code>astro ^5.0.0</code> and{" "}
+    <code>tailwindcss ^4.0.0</code> (as peer dependencies).
   </Alert>
 
-  <DocSection
-    title="Instalasi dari npm"
-    description="Pasang @asvia/ui-astro menggunakan package manager pilihanmu."
-    lang="bash"
-    filename="terminal"
-    code={installCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Paket ini tidak memiliki dependensi runtime tambahan. Semua ikon bawaan komponen sudah
-      menggunakan SVG inline.
-    </Surface>
-  </DocSection>
+  <section class="space-y-3">
+    <h2>Install from npm</h2>
+    <p class="text-sm text-muted">
+      Install @asvia/ui-astro with your preferred package manager.
+    </p>
+    <Code code={installCode} lang="bash" filename="terminal" />
+    <p class="text-sm text-muted leading-relaxed">
+      This package has no additional runtime dependencies. All default component icons use inline SVG.
+    </p>
+  </section>
 
-  <DocSection
-    title="Ikon Opsional (@lucide/astro)"
-    description="Lewati langkah ini jika kamu hanya memakai ikon bawaan atau SVG inline kustom."
-    lang="bash"
-    filename="terminal"
-    code={optionalIconCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Lihat halaman <a href="/docs/components/icon" class="text-accent hover:underline">Icon</a>{" "}
-      untuk contoh pemakaian dengan <code>@lucide/astro</code> maupun slot SVG inline.
-    </Surface>
-  </DocSection>
+  <section class="space-y-3">
+    <h2>Optional icons (@lucide/astro)</h2>
+    <p class="text-sm text-muted">
+      Skip this step if you only use the default icons or custom inline SVGs.
+    </p>
+    <Code code={optionalIconCode} lang="bash" filename="terminal" />
+    <p class="text-sm text-muted leading-relaxed">
+      See the <a href="/docs/components/icon" class="text-accent hover:underline">Icon</a>{" "}
+      page for examples using <code>@lucide/astro</code> or the inline SVG slot.
+    </p>
+  </section>
 
-  <DocSection
-    title="Impor di Halaman atau Layout"
-    description="Muat stylesheet token sekali di layout utama, lalu impor komponen yang dibutuhkan dari @asvia/ui-astro."
-    lang="astro"
-    filename="src/pages/index.astro"
-    code={usageCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
-      <p>
-        Gunakan selalu impor terpusat dari <code class="font-mono text-ink">@asvia/ui-astro</code> agar
-        struktur internal folder paket tetap rapi dan aman saat diperbarui.
-      </p>
-      <p>
-        Tambahkan kelas <code class="font-mono text-ink">ui-body</code> pada{" "}
-        <code class="font-mono text-ink">&lt;body&gt;</code> untuk menerapkan warna latar, warna
-        teks, dan font dasar dari token tema.
-      </p>
-    </Surface>
-  </DocSection>
+  <section class="space-y-3">
+    <h2>Import in a page or layout</h2>
+    <p class="text-sm text-muted">
+      Load the token stylesheet once in your main layout, then import the components you need from @asvia/ui-astro.
+    </p>
+    <Code code={usageCode} lang="astro" filename="src/pages/index.astro" />
+    <p class="text-sm text-muted leading-relaxed">
+      Always import from <code class="font-mono text-ink">@asvia/ui-astro</code> so the package's
+      internal folder structure stays stable when you update it.
+    </p>
+    <p class="text-sm text-muted leading-relaxed">
+      Add the <code class="font-mono text-ink">ui-body</code> class to{" "}
+      <code class="font-mono text-ink">&lt;body&gt;</code> to apply the background and text colors,
+      along with the base font, from the theme tokens.
+    </p>
+  </section>
 
-  <DocSection
-    title="Konfigurasi @source Tailwind v4"
-    description="File @asvia/ui-astro/styles/tokens.css sudah menyertakan @source agar seluruh utility di dalam komponen ikut terkompilasi."
-    lang="css"
-    filename="@asvia/ui-astro/styles/tokens.css"
-    code={tokensSourceCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 text-sm text-muted leading-relaxed">
-      Saat paket dikonsumsi lewat <code class="font-mono text-ink">node_modules</code>, direktif{" "}
-      <code class="font-mono text-ink">@source</code> memastikan seluruh utility seperti{" "}
+  <section class="space-y-3">
+    <h2>Configure @source for Tailwind v4</h2>
+    <p class="text-sm text-muted">
+      @asvia/ui-astro/styles/tokens.css already includes @source so all component utilities are compiled.
+    </p>
+    <Code code={tokensSourceCode} lang="css" filename="@asvia/ui-astro/styles/tokens.css" />
+    <p class="text-sm text-muted leading-relaxed">
+      When the package is consumed from <code class="font-mono text-ink">node_modules</code>, the{" "}
+      <code class="font-mono text-ink">@source</code> directive makes sure all utilities, such as{" "}
       <code class="font-mono text-ink">px-*</code>, <code class="font-mono text-ink">py-*</code>,
-      dan varian responsif tetap terbaca oleh Tailwind v4.
-    </Surface>
-  </DocSection>
+      and responsive variants, are detected by Tailwind v4.
+    </p>
+  </section>
 
-  <DocSection
-    title="Kustomisasi Token Warna"
-    description="Timpa variabel CSS setelah mengimpor @asvia/ui-astro/styles/tokens.css untuk menyesuaikan palet warna brand kamu."
-    lang="css"
-    filename="src/styles/theme.css"
-    code={themeOverrideCode}
-    defaultTab="code"
-  >
+  <section class="space-y-3">
+    <h2>Customize color tokens</h2>
+    <p class="text-sm text-muted">
+      Override CSS variables after importing @asvia/ui-astro/styles/tokens.css to match your brand palette.
+    </p>
+    <Code code={themeOverrideCode} lang="css" filename="src/styles/theme.css" />
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
       <div class="flex items-center gap-2 rounded-lg border border-border bg-bg p-3">
         <span class="h-5 w-5 rounded border border-border bg-bg shrink-0"></span>
@@ -213,42 +199,36 @@ pnpm build`;
         <span class="font-mono text-ink">--ui-border</span>
       </div>
     </div>
-  </DocSection>
+  </section>
 
-  <DocSection
-    title="Mencegah Kedipan Tema (Anti-FOUC)"
-    description="Letakkan skrip singkat ini di dalam tag head agar tema yang tersimpan di localStorage aktif sebelum konten dirender."
-    lang="astro"
-    filename="src/layouts/BaseLayout.astro"
-    code={antiFoucCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 text-sm text-muted leading-relaxed">
-      <code class="font-mono text-ink">Shell</code> membaca dan menyimpan preferensi tema pada
-      kunci <code class="font-mono text-ink">localStorage</code> bernama{" "}
-      <code class="font-mono text-ink">ui-astro-theme</code>. Dengan menambahkan skrip yang sama di{" "}
-      <code class="font-mono text-ink">&lt;head&gt;</code>, pengguna tidak akan melihat kilatan
-      tema yang salah saat berpindah halaman.
-    </Surface>
-  </DocSection>
+  <section class="space-y-3">
+    <h2>Prevent theme flash (Anti-FOUC)</h2>
+    <p class="text-sm text-muted">
+      Place this short script in the head so the theme stored in localStorage is applied before the content renders.
+    </p>
+    <Code code={antiFoucCode} lang="astro" filename="src/layouts/BaseLayout.astro" />
+    <p class="text-sm text-muted leading-relaxed">
+      <code class="font-mono text-ink">Shell</code> reads and stores the theme preference in{" "}
+      <code class="font-mono text-ink">localStorage</code> under the key{" "}
+      <code class="font-mono text-ink">ui-astro-theme</code>. Add the same script to the{" "}
+      <code class="font-mono text-ink">&lt;head&gt;</code> to prevent users from seeing the wrong
+      theme flash when navigating between pages.
+    </p>
+  </section>
 
-  <DocSection
-    title="Verifikasi Tipe & Build"
-    description="Jalankan pemeriksaan tipe Astro dan build produksi di proyek kamu."
-    lang="bash"
-    filename="terminal"
-    code={checkCode}
-    defaultTab="code"
-  >
-    <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
-      <p>
-        Pastikan ketiga perintah berjalan tanpa error sebelum aplikasi dirilis ke produksi.
-      </p>
-      <p>
-        Untuk panduan lengkap mengenai setiap variabel warna, tipografi, scrollbar modern, sub-tema
-        lokal, dan aturan Shiki, baca halaman{" "}
-        <a href="/docs/tokens" class="text-accent hover:underline">Theme Tokens</a>.
-      </p>
-    </Surface>
-  </DocSection>
+  <section class="space-y-3">
+    <h2>Type check and build</h2>
+    <p class="text-sm text-muted">
+      Run the Astro type check and production build in your project.
+    </p>
+    <Code code={checkCode} lang="bash" filename="terminal" />
+    <p class="text-sm text-muted leading-relaxed">
+      Make sure all three commands finish without errors before releasing your app to production.
+    </p>
+    <p class="text-sm text-muted leading-relaxed">
+      For details on color variables, typography, modern scrollbars, local sub-themes, and Shiki
+      settings, see the{" "}
+      <a href="/docs/tokens" class="text-accent hover:underline">Theme Tokens</a> page.
+    </p>
+  </section>
 </DocsLayout>

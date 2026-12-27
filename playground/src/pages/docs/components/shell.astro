@@ -17,9 +17,9 @@ const demoNav: NavGroup[] = [
   {
     title: "Workspace",
     items: [
-      { label: "Ringkasan", href: "#ringkasan", active: true },
-      { label: "Dokumen", href: "#dokumen", badge: "12" },
-      { label: "Pengaturan", href: "#pengaturan" },
+      { label: "Overview", href: "#overview", active: true },
+      { label: "Documents", href: "#documents", badge: "12" },
+      { label: "Settings", href: "#settings" },
     ],
   },
 ];
@@ -31,9 +31,9 @@ const navGroups: NavGroup[] = [
   {
     title: "Workspace",
     items: [
-      { label: "Ringkasan", href: "/overview", active: true },
-      { label: "Dokumen", href: "/docs", badge: "12" },
-      { label: "Pengaturan", href: "/settings" },
+      { label: "Overview", href: "/overview", active: true },
+      { label: "Documents", href: "/docs", badge: "12" },
+      { label: "Settings", href: "/settings" },
     ],
   },
 ];
@@ -44,7 +44,7 @@ const navGroups: NavGroup[] = [
   <Sidebar slot="sidebar">
     <Nav groups={navGroups} />
   </Sidebar>
-  <Surface class="p-5">Konten utama aplikasi</Surface>
+  <Surface class="p-5">Main application content</Surface>
   <Fragment slot="footer">
     <span>MyApp</span>
     <span>© 2026</span>
@@ -56,7 +56,7 @@ const collapsedCode = `<Shell defaultCollapsed maxWidthClass="max-w-5xl">
   <Sidebar slot="sidebar">
     <Nav groups={navGroups} />
   </Sidebar>
-  <Surface class="p-5">Mode fokus bacaan atau area kerja lebar</Surface>
+  <Surface class="p-5">Reading focus mode or wide workspace</Surface>
 </Shell>`;
 
 const huggingCode = `<Shell bodyMaxWidthClass="max-w-[86rem]" maxWidthClass="max-w-none">
@@ -64,7 +64,7 @@ const huggingCode = `<Shell bodyMaxWidthClass="max-w-[86rem]" maxWidthClass="max
     <Nav groups={navGroups} />
   </Sidebar>
   <Surface class="p-5">
-    Sidebar menempel rapi di sisi kiri konten meskipun layar sangat lebar.
+    The sidebar stays neatly anchored to the left side of the content even on ultra-wide screens.
   </Surface>
 </Shell>`;
 
@@ -76,20 +76,20 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
     showCollapseButton={false}
   />
   <Surface class="p-6">
-    Halaman tanpa sidebar untuk landing page, artikel, atau formulir.
+    Page without a sidebar for landing pages, articles, or forms.
   </Surface>
 </Shell>`;
 ---
 
 <DocsLayout
   title="Shell"
-  description="Kerangka layout utama (sebelumnya AppShell) yang menyatukan slot navbar, sidebar, main, dan footer sekaligus mengelola drawer mobile, lipat sidebar desktop, dan toggle tema Light/Dark."
+  description="Main layout shell (formerly AppShell) that unifies navbar, sidebar, main, and footer slots while managing the mobile drawer, desktop sidebar collapse, and Light/Dark theme toggle."
   activeSlug="shell"
 >
   <Header
     eyebrow="Layout & Shell"
-    title="Komposisi Berbasis Slot"
-    subtitle="Shell merakit Navbar, Sidebar, dan Nav lewat slot tanpa mengunci struktur halaman. Mendukung nested preview secara terisolasi."
+    title="Slot-Based Composition"
+    subtitle="Shell assembles Navbar, Sidebar, and Nav through slots without locking down page structure. Supports isolated nested previews."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Responsive</Badge>
@@ -98,8 +98,8 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
   </Header>
 
   <DocSection
-    title="Komposisi Lengkap"
-    description="Cocok untuk dashboard, situs dokumentasi, atau aplikasi berbasis sidebar. Klik tombol lipat sidebar di Navbar preview untuk menguji collapse."
+    title="Full Composition"
+    description="Ideal for dashboards, documentation sites, or sidebar-driven apps. Click the sidebar collapse button in the preview Navbar to test collapsing."
     lang="astro"
     filename="src/pages/example.astro"
     code={usageCode}
@@ -116,22 +116,22 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
           <Nav groups={demoNav} />
         </Sidebar>
         <Surface class="p-4 sm:p-5 space-y-1">
-          <p class="font-medium text-ink">Area Konten Utama</p>
+          <p class="font-medium text-ink">Main content area</p>
           <p class="text-sm text-muted">
-            Semua elemen di luar slot bernamai otomatis masuk ke dalam elemen <code>&lt;main&gt;</code>.
+            All elements outside named slots are automatically placed inside the <code>&lt;main&gt;</code> element.
           </p>
         </Surface>
         <Fragment slot="footer">
           <span>MyApp</span>
-          <span>Slot Footer</span>
+          <span>Footer Slot</span>
         </Fragment>
       </Shell>
     </div>
   </DocSection>
 
   <DocSection
-    title="Sidebar Terlipat Secara Bawaan (defaultCollapsed)"
-    description="Memulai shell dengan data-collapsed='true' agar ruang horizontal langsung luas."
+    title="Collapsed Sidebar by Default (defaultCollapsed)"
+    description="Starts the shell with data-collapsed='true' so horizontal space is immediately maximized."
     lang="astro"
     code={collapsedCode}
   >
@@ -148,7 +148,7 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
           <Nav groups={demoNav} />
         </Sidebar>
         <Surface class="p-4 text-sm text-muted leading-relaxed">
-          Klik tombol lipat di kiri atas Navbar preview untuk membuka atau menutup sidebar kembali.
+          Click the collapse button at the top-left of the preview Navbar to expand or collapse the sidebar.
         </Surface>
         <Fragment slot="footer">
           <span>ReaderApp</span>
@@ -159,21 +159,21 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
   </DocSection>
 
   <DocSection
-    title="Sidebar Menempel ke Konten (bodyMaxWidthClass)"
-    description="Gunakan bodyMaxWidthClass (misalnya 'max-w-[86rem]') seperti pada playground ini agar sidebar dan area konten tetap berdekatan pada monitor lebar."
+    title="Sidebar Anchored to Content (bodyMaxWidthClass)"
+    description="Use bodyMaxWidthClass (for example, 'max-w-[86rem]') like in this playground so the sidebar and content area stay close together on wide monitors."
     lang="astro"
     code={huggingCode}
   >
     <Surface class="p-4 text-sm text-muted leading-relaxed">
-      Tanpa <code>bodyMaxWidthClass</code>, sidebar menempel di tepi kiri viewport (cocok untuk
-      dashboard penuh). Dengan <code>bodyMaxWidthClass</code>, sidebar, konten utama, dan{" "}
-      <code>Toc</code> di kanan berada dalam satu bingkai terpusat.
+      Without <code>bodyMaxWidthClass</code>, the sidebar attaches to the left edge of the viewport
+      (ideal for full-width dashboards). With <code>bodyMaxWidthClass</code>, the sidebar, main
+      content, and <code>Toc</code> on the right sit within a single centered frame.
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Tanpa Sidebar"
-    description="Slot sidebar bersifat opsional. Hilangkan slot tersebut dan matikan tombol menu/collapse untuk layout halaman tunggal."
+    title="Without Sidebar"
+    description="The sidebar slot is optional. Omit the slot and disable the menu/collapse buttons for single-page layouts."
     lang="astro"
     code={withoutSidebarCode}
   >
@@ -190,7 +190,7 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
           showThemeToggle={false}
         />
         <Surface class="p-5 text-sm text-muted">
-          Halaman tanpa sidebar cocok untuk landing page, artikel panjang, atau halaman autentikasi.
+          A layout without a sidebar works well for landing pages, long-form articles, or authentication pages.
         </Surface>
         <Fragment slot="footer">
           <span>Landing</span>
@@ -201,24 +201,25 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Perilaku Bawaan</h2>
+    <h2>Default Behavior</h2>
     <Surface class="p-5 space-y-2 text-sm text-muted leading-relaxed">
       <ul class="list-disc pl-5 space-y-1">
         <li>
-          <strong class="text-ink">Theme toggle global (<code>window.__uiThemeBound</code>):</strong>{" "}
-          semua tombol <code>[data-theme-toggle]</code> (baik di navbar mobile, footer sidebar
-          desktop, maupun tombol kustom) mengganti kelas <code>.dark</code> serta atribut{" "}
-          <code>data-theme</code> pada <code>&lt;html&gt;</code> dan menyimpannya ke{" "}
-          <code>localStorage</code> kunci <code>ui-astro-theme</code>.
+          <strong class="text-ink">Global theme toggle (<code>window.__uiThemeBound</code>):</strong>{" "}
+          All <code>[data-theme-toggle]</code> buttons (whether in the mobile navbar, desktop
+          sidebar footer, or custom buttons) toggle the <code>.dark</code> class and{" "}
+          <code>data-theme</code> attribute on <code>&lt;html&gt;</code> and persist the choice in{" "}
+          <code>localStorage</code> under the <code>ui-astro-theme</code> key.
         </li>
         <li>
-          <strong class="text-ink">Isolasi nested shell (<code>window.__uiShellBound</code>):</strong>{" "}
-          kontrol <code>[data-mobile-open]</code>, <code>[data-desktop-toggle]</code>, dan{" "}
-          <code>[data-sidebar-backdrop]</code> hanya memengaruhi <code>Shell</code> induk terdekat.
+          <strong class="text-ink">Nested shell isolation (<code>window.__uiShellBound</code>):</strong>{" "}
+          The <code>[data-mobile-open]</code>, <code>[data-desktop-toggle]</code>, and{" "}
+          <code>[data-sidebar-backdrop]</code> controls only affect the nearest parent{" "}
+          <code>Shell</code>.
         </li>
         <li>
-          <strong class="text-ink">Keyboard:</strong> menekan <code>Escape</code> menutup drawer
-          mobile yang sedang terbuka.
+          <strong class="text-ink">Keyboard:</strong> pressing <code>Escape</code> closes the
+          currently open mobile drawer.
         </li>
       </ul>
     </Surface>
@@ -228,10 +229,10 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "navbar", type: "slot", description: "Area atas untuk memasang komponen Navbar." },
-        { name: "sidebar", type: "slot", description: "Area samping untuk memasang Sidebar (biasanya berisi Nav)." },
-        { name: "default", type: "slot", description: "Konten utama yang dibungkus elemen <main>." },
-        { name: "footer", type: "slot", description: "Baris footer di bagian bawah area konten." },
+        { name: "navbar", type: "slot", description: "Top area for placing the Navbar component." },
+        { name: "sidebar", type: "slot", description: "Side area for placing the Sidebar component (usually contains Nav)." },
+        { name: "default", type: "slot", description: "Main content wrapped by the <main> element." },
+        { name: "footer", type: "slot", description: "Footer row at the bottom of the content area." },
       ]}
     />
   </section>
@@ -240,10 +241,10 @@ const withoutSidebarCode = `<Shell maxWidthClass="max-w-4xl">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "maxWidthClass", type: "string", defaultValue: '"max-w-6xl"', description: "Lebar maksimum area <main> dan kontainer <footer>." },
-        { name: "bodyMaxWidthClass", type: "string", defaultValue: '""', description: "Lebar maksimum pembungkus gabungan sidebar + main agar sidebar menempel ke konten di layar lebar." },
-        { name: "defaultCollapsed", type: "boolean", defaultValue: "false", description: "Kondisi awal sidebar desktop terlipat." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen root shell." },
+        { name: "maxWidthClass", type: "string", defaultValue: '"max-w-6xl"', description: "Maximum width of the <main> area and <footer> container." },
+        { name: "bodyMaxWidthClass", type: "string", defaultValue: '""', description: "Maximum width of the combined sidebar + main wrapper so the sidebar stays anchored to the content on wide screens." },
+        { name: "defaultCollapsed", type: "boolean", defaultValue: "false", description: "Initial collapsed state of the desktop sidebar." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the root shell element." },
       ]}
     />
   </section>

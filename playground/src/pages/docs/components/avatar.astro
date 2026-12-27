@@ -33,13 +33,13 @@ const stackCode = `<div class="flex -space-x-2.5">
 
 <DocsLayout
   title="Avatar"
-  description="Foto profil atau identitas pengguna dengan fallback inisial otomatis, fallback ikon default, pilihan bentuk, dan indikator status."
+  description="A profile photo or user identity with automatic initial and default icon fallbacks, shape options, and a status indicator."
   activeSlug="avatar"
 >
   <Header
     eyebrow="Primitives"
-    title="Identitas Pengguna"
-    subtitle="Urutan tampilan: gambar src → hingga 2 inisial dari name → ikon SVG pengguna bawaan."
+    title="User Identity"
+    subtitle="Fallback order: image src → up to 2 initials from name → default user SVG icon."
   >
     <Fragment slot="actions">
       <Badge tone="accent">5 Sizes</Badge>
@@ -48,8 +48,8 @@ const stackCode = `<div class="flex -space-x-2.5">
   </Header>
 
   <DocSection
-    title="Ukuran (size)"
-    description="Tersedia lima skala proporsional: xs, sm, md (default), lg, dan xl."
+    title="Sizes"
+    description="Five proportional sizes are available: xs, sm, md (default), lg, and xl."
     lang="astro"
     code={sizesCode}
   >
@@ -63,8 +63,8 @@ const stackCode = `<div class="flex -space-x-2.5">
   </DocSection>
 
   <DocSection
-    title="Fallback Inisial, Bentuk & Ikon"
-    description="Pilih shape='rounded' untuk avatar tim/workspace atau kosongkan name dan src untuk menampilkan ikon User."
+    title="Initials, Shape, and Icon Fallbacks"
+    description="Choose shape='rounded' for team or workspace avatars, or omit name and src to display the default user icon."
     lang="astro"
     code={fallbackCode}
   >
@@ -76,8 +76,8 @@ const stackCode = `<div class="flex -space-x-2.5">
   </DocSection>
 
   <DocSection
-    title="Indikator Status"
-    description="Tampilkan status kehadiran dengan prop status (online, away, busy, offline)."
+    title="Status Indicator"
+    description="Show availability with the status prop (online, away, busy, offline)."
     lang="astro"
     code={statusCode}
   >
@@ -102,8 +102,8 @@ const stackCode = `<div class="flex -space-x-2.5">
   </DocSection>
 
   <DocSection
-    title="Tumpukan Anggota (Avatar Group)"
-    description="Gabungkan beberapa Avatar dengan margin negatif untuk menampilkan kolaborator."
+    title="Avatar Group"
+    description="Combine multiple Avatar components with negative margins to display collaborators."
     lang="astro"
     code={stackCode}
   >
@@ -114,7 +114,7 @@ const stackCode = `<div class="flex -space-x-2.5">
         <Avatar name="Candra" size="sm" class="rounded-full ring-2 ring-surface" />
         <Avatar name="Dina" size="sm" class="rounded-full ring-2 ring-surface" />
       </div>
-      <span class="text-xs text-muted">4 anggota aktif</span>
+      <span class="text-xs text-muted">4 active members</span>
     </Surface>
   </DocSection>
 
@@ -122,13 +122,13 @@ const stackCode = `<div class="flex -space-x-2.5">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "src", type: "string", description: "URL gambar profil." },
-        { name: "alt", type: "string", description: "Teks alternatif gambar (fallback ke name atau 'Avatar')." },
-        { name: "name", type: "string", description: "Nama pengguna untuk membuat hingga 2 huruf inisial otomatis." },
-        { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', defaultValue: '"md"', description: "Ukuran avatar, font inisial, ikon, dan titik status." },
-        { name: "shape", type: '"circle" | "rounded"', defaultValue: '"circle"', description: "Bentuk sudut avatar." },
-        { name: "status", type: '"online" | "offline" | "busy" | "away"', description: "Menampilkan titik status di sudut kanan bawah." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "src", type: "string", description: "Profile image URL." },
+        { name: "alt", type: "string", description: "Alternative text for the image (falls back to name or 'Avatar')." },
+        { name: "name", type: "string", description: "User's name used to automatically generate up to 2 initials." },
+        { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', defaultValue: '"md"', description: "Avatar size, initial font size, icon size, and status dot size." },
+        { name: "shape", type: '"circle" | "rounded"', defaultValue: '"circle"', description: "Corner shape of the avatar." },
+        { name: "status", type: '"online" | "offline" | "busy" | "away"', description: "Displays a status dot in the bottom-right corner." },
+        { name: "class", type: "string", description: "Additional Tailwind classes." },
       ]}
     />
   </section>

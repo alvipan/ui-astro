@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Header, Surface, Switch } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -10,38 +10,38 @@ import { Switch } from "@asvia/ui-astro";
 
 <Switch
   name="notifications"
-  label="Notifikasi email"
-  description="Terima ringkasan aktivitas mingguan langsung ke kotak masuk Anda."
+  label="Email notifications"
+  description="Receive a weekly activity summary directly in your inbox."
   checked
 />`;
 
-const sizesCode = `<Switch size="sm" label="Ukuran kecil (sm)" checked />
-<Switch size="md" label="Ukuran sedang (md)" checked />
-<Switch label="Nonaktif (off)" disabled />
-<Switch label="Nonaktif (on)" checked disabled />`;
+const sizesCode = `<Switch size="sm" label="Small size (sm)" checked />
+<Switch size="md" label="Medium size (md)" checked />
+<Switch label="Disabled (off)" disabled />
+<Switch label="Disabled (on)" checked disabled />`;
 
 const leftLabelCode = `<Switch
   labelPosition="left"
-  label="Autentikasi dua faktor"
-  description="Tambahkan lapisan keamanan ekstra saat masuk."
+  label="Two-factor authentication"
+  description="Add an extra layer of security when signing in."
   checked
 />
 <Switch
   labelPosition="left"
-  label="Mode pemeliharaan"
-  description="Batasi akses pengguna selama pembaruan sistem."
+  label="Maintenance mode"
+  description="Restrict user access during system updates."
 />`;
 ---
 
 <DocsLayout
   title="Switch"
-  description="Toggle switch aksesibel berbasis <input type='checkbox' role='switch'> murni CSS tanpa JavaScript."
+  description="Accessible toggle switch built on <input type='checkbox' role='switch'> using pure CSS with no JavaScript."
   activeSlug="switch"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Sakelar Pengaturan"
-    subtitle="Ideal untuk mengaktifkan atau menonaktifkan preferensi secara langsung."
+    title="Settings Switch"
+    subtitle="Ideal for toggling preferences on or off directly."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Zero JS</Badge>
@@ -50,38 +50,38 @@ const leftLabelCode = `<Switch
   </Header>
 
   <DocSection
-    title="Standar dengan Label & Deskripsi"
-    description="Seluruh area label dapat diklik dan fokus keyboard ditandai ring aksen yang jelas."
+    title="Standard with Label & Description"
+    description="The entire label area is clickable, and keyboard focus is highlighted with a clear accent ring."
     lang="astro"
     code={basicCode}
   >
     <Surface class="max-w-md">
       <Switch
         name="notifications"
-        label="Notifikasi email"
-        description="Terima ringkasan aktivitas mingguan langsung ke kotak masuk Anda."
+        label="Email notifications"
+        description="Receive a weekly activity summary directly in your inbox."
         checked
       />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Ukuran & Status Disabled"
-    description="Tersedia ukuran sm dan md (default) beserta tampilan status nonaktif."
+    title="Sizes & Disabled State"
+    description="Available in sm and md (default) sizes, with a disabled state."
     lang="astro"
     code={sizesCode}
   >
     <Surface class="max-w-md space-y-4">
-      <Switch size="sm" label="Ukuran kecil (sm)" checked />
-      <Switch size="md" label="Ukuran sedang (md)" checked />
-      <Switch label="Nonaktif (off)" disabled />
-      <Switch label="Nonaktif (on)" checked disabled />
+      <Switch size="sm" label="Small size (sm)" checked />
+      <Switch size="md" label="Medium size (md)" checked />
+      <Switch label="Disabled (off)" disabled />
+      <Switch label="Disabled (on)" checked disabled />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Label di Sisi Kiri (labelPosition='left')"
-    description="Cocok untuk baris daftar pengaturan agar seluruh sakelar sejajar rata kanan."
+    title="Label on the Left (labelPosition='left')"
+    description="Ideal for settings lists so that all switches align neatly on the right."
     lang="astro"
     code={leftLabelCode}
   >
@@ -89,16 +89,16 @@ const leftLabelCode = `<Switch
       <div class="pb-3.5">
         <Switch
           labelPosition="left"
-          label="Autentikasi dua faktor"
-          description="Tambahkan lapisan keamanan ekstra saat masuk."
+          label="Two-factor authentication"
+          description="Add an extra layer of security when signing in."
           checked
         />
       </div>
       <div class="pt-3.5">
         <Switch
           labelPosition="left"
-          label="Mode pemeliharaan"
-          description="Batasi akses pengguna selama pembaruan sistem."
+          label="Maintenance mode"
+          description="Restrict user access during system updates."
         />
       </div>
     </Surface>
@@ -108,16 +108,16 @@ const leftLabelCode = `<Switch
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID elemen input (acak bila tidak diisi)." },
-        { name: "name", type: "string", description: "Atribut name untuk formulir." },
-        { name: "value", type: "string", defaultValue: '"on"', description: "Nilai saat sakelar aktif." },
-        { name: "label", type: "string", description: "Teks label utama." },
-        { name: "description", type: "string", description: "Keterangan pendukung di bawah label." },
-        { name: "checked", type: "boolean", defaultValue: "false", description: "Status aktif awal." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan sakelar." },
-        { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Ukuran track dan knob." },
-        { name: "labelPosition", type: '"left" | "right"', defaultValue: '"right"', description: "Posisi label relatif terhadap sakelar." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "id", type: "string", description: "Input element ID (auto-generated if omitted)." },
+        { name: "name", type: "string", description: "The name attribute for form submission." },
+        { name: "value", type: "string", defaultValue: '"on"', description: "Submitted value when the switch is enabled." },
+        { name: "label", type: "string", description: "Primary label text." },
+        { name: "description", type: "string", description: "Supporting description displayed below the label." },
+        { name: "checked", type: "boolean", defaultValue: "false", description: "Initial checked state." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables the switch." },
+        { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Size of the track and knob." },
+        { name: "labelPosition", type: '"left" | "right"', defaultValue: '"right"', description: "Label position relative to the switch." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes." },
       ]}
     />
   </section>

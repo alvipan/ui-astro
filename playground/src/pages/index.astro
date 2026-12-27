@@ -58,18 +58,18 @@ import { Button, Card, Chart, Shell, Navbar } from "@asvia/ui-astro";
 
 <Shell maxWidthClass="max-w-6xl">
   <Navbar slot="navbar" brandName="MyApp" />
-  <Card title="Ringkasan" description="Siap dipakai di Astro 5 + Tailwind v4.">
-    <Button variant="primary">Mulai Sekarang</Button>
+  <Card title="Overview" description="Ready to use in Astro 5 + Tailwind v4.">
+    <Button variant="primary">Get Started</Button>
   </Card>
 </Shell>`;
 
 const heroChartData: ChartDatum[] = [
-  { label: "Sen", value: 38 },
-  { label: "Sel", value: 54 },
-  { label: "Rab", value: 49 },
-  { label: "Kam", value: 78 },
-  { label: "Jum", value: 92 },
-  { label: "Sab", value: 84 },
+  { label: "Mon", value: 38 },
+  { label: "Tue", value: 54 },
+  { label: "Wed", value: 49 },
+  { label: "Thu", value: 78 },
+  { label: "Fri", value: 92 },
+  { label: "Sat", value: 84 },
 ];
 
 const donutData: ChartDatum[] = [
@@ -77,7 +77,7 @@ const donutData: ChartDatum[] = [
   { label: "Primitives", value: DOCS_META.filter((i) => i.group === "Primitives").length },
   { label: "Forms & Data", value: DOCS_META.filter((i) => i.group === "Forms & Data").length },
   {
-    label: "Nav & Lainnya",
+    label: "Nav & Others",
     value: DOCS_META.filter((i) =>
       ["Navigation", "Actions & Feedback", "Overlays & Views"].includes(i.group)
     ).length,
@@ -86,89 +86,89 @@ const donutData: ChartDatum[] = [
 
 const showcaseTabs: TabItem[] = [
   { id: "dashboard", label: "Dashboard" },
-  { id: "forms", label: "Formulir" },
-  { id: "content", label: "Konten & Docs" },
+  { id: "forms", label: "Forms" },
+  { id: "content", label: "Content & Docs" },
 ];
 
 const roleOptions: SelectOption[] = [
-  { value: "owner", label: "Owner", description: "Akses penuh ke pengaturan" },
-  { value: "editor", label: "Editor", description: "Kelola konten & rilis" },
-  { value: "viewer", label: "Viewer", description: "Hanya melihat data" },
+  { value: "owner", label: "Owner", description: "Full access to settings" },
+  { value: "editor", label: "Editor", description: "Manage content & releases" },
+  { value: "viewer", label: "Viewer", description: "View data only" },
 ];
 
 const timelineItems: TimelineItem[] = [
   {
-    title: "Token CSS & Tema Dual",
-    time: "Selesai",
+    title: "CSS Tokens & Dual Theme",
+    time: "Done",
     status: "done",
-    description: "Light & Dark adaptif dengan Shiki dual-theme dan scrollbar tipis.",
+    description: "Adaptive Light & Dark modes with Shiki dual-theme and thin scrollbars.",
   },
   {
-    title: `${componentCount} Komponen Siap Pakai`,
-    time: "Aktif",
+    title: `${componentCount} Ready-to-use Components`,
+    time: "Active",
     status: "current",
-    description: "Layout, navigasi, formulir, tabel, grafik SVG, hingga overlay.",
+    description: "Layout, navigation, forms, tables, SVG charts, and overlays.",
   },
   {
-    title: "Integrasi ke Proyek Kamu",
-    time: "Berikutnya",
+    title: "Integration into your project",
+    time: "Next",
     status: "pending",
-    description: "Impor terpusat dari @asvia/ui-astro tanpa konfigurasi rumit.",
+    description: "Centralized imports from @asvia/ui-astro with no complex configuration.",
   },
 ];
 
 const features = [
   {
     icon: Zap,
-    title: "Ringan & Tanpa Runtime Berat",
+    title: "Lightweight & No Heavy Runtime",
     description:
-      "Dibangun murni sebagai komponen Astro dengan skrip inline terdelegasi seperlunya—tanpa dependensi framework JS di sisi klien.",
+      "Built purely as Astro components with delegated inline scripts as needed—no client-side JS framework dependencies.",
     badge: "Astro 5",
   },
   {
     icon: Palette,
-    title: "Token Tema Light & Dark",
+    title: "Light & Dark Theme Tokens",
     description:
-      "Seluruh warna merujuk pada enam variabel CSS (--ui-bg hingga --ui-border). Cukup timpa sekali untuk menyesuaikan identitas visual proyek.",
+      "All colors reference six CSS variables (--ui-bg through --ui-border). Easily override them once to match your project's visual identity.",
     badge: "Tailwind v4",
   },
   {
     icon: CodeXml,
-    title: "Syntax Highlighting Bawaan",
+    title: "Built-in Syntax Highlighting",
     description:
-      "Komponen Code terintegrasi dengan Shiki dual-theme, nomor baris CSS yang bersih saat disalin, dan tombol copy satu klik.",
+      "The Code component integrates Shiki dual-theme, clean unselectable line numbers, and a one-click copy button.",
     badge: "Shiki",
   },
   {
     icon: Blocks,
-    title: "Komposisi Berbasis Slot",
+    title: "Slot-based Composition",
     description:
-      "Shell, Navbar, Sidebar, Card, Section, dan Header terpisah rapi sehingga mudah dirakit ulang untuk dashboard, docs, maupun landing page.",
+      "Shell, Navbar, Sidebar, Card, Section, and Header are neatly separated so they can be reassembled for dashboards, docs, or landing pages.",
     badge: "Modular",
   },
   {
     icon: ShieldCheck,
-    title: "Aksesibel Secara Bawaan",
+    title: "Accessible by Default",
     description:
-      "Role ARIA, label terhubung, status focus-visible, Escape untuk modal/popover, serta navigasi keyboard pada Select dan Tabs.",
+      "ARIA roles, connected labels, focus-visible states, Escape support for modals/popovers, and keyboard navigation for Select and Tabs.",
     badge: "A11y",
   },
   {
     icon: Package,
-    title: "Zero Lock-in & Ikon Opsional",
+    title: "Zero Lock-in & Optional Icons",
     description:
-      "Semua ikon kecil bawaan memakai SVG inline tanpa dependensi eksternal. @lucide/astro bersifat opsional lewat wrapper Icon.",
-    badge: "Opsional",
+      "All core icons use inline SVG without external dependencies. @lucide/astro is optional via the Icon wrapper.",
+    badge: "Optional",
   },
 ];
 ---
 
 <!doctype html>
-<html lang="id" class="dark" data-theme="dark">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <SeoHead
-      title="@asvia/ui-astro — Komponen UI Astro 5 & Tailwind CSS v4"
-      description="Koleksi 36 komponen UI Astro 5 + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme."
+      title="@asvia/ui-astro — Astro 5 & Tailwind CSS v4 UI Components"
+      description="A collection of 36 lightweight, modular, accessible, ready-to-use Astro 5 + Tailwind CSS v4 UI components with Light & Dark theme support."
     />
     <script is:inline>
       (() => {
@@ -196,14 +196,14 @@ const features = [
         <img
           slot="brand-icon"
           src="/favicon.png"
-          alt="Logo @asvia/ui-astro"
+          alt="@asvia/ui-astro logo"
           width="28"
           height="28"
           class="h-7 w-7 rounded-lg object-contain shrink-0"
         />
 
         <div slot="end" class="flex items-center gap-1.5 sm:gap-2">
-          <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 mr-1">
+          <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 mr-1">
             <a
               href="/docs/introduction"
               class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
@@ -211,10 +211,10 @@ const features = [
               Docs
             </a>
             <a
-              href="#fitur"
+              href="#features"
               class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
             >
-              Fitur
+              Features
             </a>
             <a
               href="#showcase"
@@ -223,17 +223,17 @@ const features = [
               Showcase
             </a>
             <a
-              href="#katalog"
+              href="#catalog"
               class="rounded-lg px-2.5 py-1.5 text-sm text-muted hover:text-ink hover:bg-surface transition-colors"
             >
-              Komponen
+              Components
             </a>
           </nav>
 
           <button
             type="button"
             data-theme-toggle
-            aria-label="Ganti tema gelap atau terang"
+            aria-label="Toggle dark or light theme"
             class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-xs font-medium text-muted hover:border-accent/50 hover:text-ink transition-colors cursor-pointer"
           >
             <span class="inline-flex items-center gap-1.5 dark:hidden">
@@ -267,28 +267,28 @@ const features = [
           <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
               <Icon icon={Sparkles} size="xs" />
-              <span>Astro 5 · Tailwind CSS v4 · {componentCount} Komponen</span>
+              <span>Astro 5 · Tailwind CSS v4 · {componentCount} Components</span>
             </div>
 
             <div class="space-y-4">
               <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.1]">
-                Bangun antarmuka Astro yang{" "}
-                <span class="text-accent">rapi, cepat, dan siap pakai.</span>
+                Build Astro interfaces that are{" "}
+                <span class="text-accent">clean, fast, and ready to use.</span>
               </h1>
               <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-                Kumpulan komponen UI modular yang netral dan bebas lock-in framework klien. Cocok
-                untuk dashboard, dokumentasi, portal konten, hingga aplikasi web produksi.
+                A collection of modular UI components with no client-side framework lock-in. Ideal
+                for dashboards, documentation, content portals, and production web applications.
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <Button href="/docs/get-started" size="lg" variant="primary">
-                Mulai Sekarang
+                Get Started
                 <Icon slot="icon-end" icon={ArrowRight} size="sm" />
               </Button>
-              <Button href="#katalog" size="lg" variant="secondary">
+              <Button href="#catalog" size="lg" variant="secondary">
                 <Icon slot="icon-start" icon={LayoutDashboard} size="sm" />
-                Jelajahi {componentCount} Komponen
+                Explore {componentCount} Components
               </Button>
             </div>
 
@@ -314,8 +314,8 @@ const features = [
               <Chart
                 type="area"
                 data={heroChartData}
-                title="Aktivitas Mingguan"
-                subtitle="Preview live komponen Chart"
+                title="Weekly Activity"
+                subtitle="Live preview of the Chart component"
                 unit="k"
                 height={180}
                 class="bg-bg/70"
@@ -324,7 +324,7 @@ const features = [
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Surface class="p-4 space-y-3 bg-bg/70">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-ink">Tim Aktif</span>
+                    <span class="text-xs font-semibold text-ink">Active Team</span>
                     <Badge tone="accent">Live</Badge>
                   </div>
                   <div class="flex items-center justify-between gap-2">
@@ -333,27 +333,27 @@ const features = [
                       <Avatar name="Budi Santoso" size="sm" class="rounded-full ring-2 ring-surface" />
                       <Avatar name="Adi Pratama" size="sm" class="rounded-full ring-2 ring-surface" />
                     </div>
-                    <Switch size="sm" checked label="Aktif" />
+                    <Switch size="sm" checked label="Active" />
                   </div>
                 </Surface>
 
                 <Surface class="p-4 flex flex-col justify-between gap-2.5 bg-bg/70">
                   <Input
                     size="sm"
-                    placeholder="Cari fitur..."
+                    placeholder="Search features..."
                   >
                     <Icon slot="start" icon={Search} size="xs" />
                   </Input>
                   <div class="flex items-center gap-2">
-                    <Button size="sm" variant="primary" fullWidth>Simpan</Button>
-                    <Button size="sm" variant="secondary">Batal</Button>
+                    <Button size="sm" variant="primary" fullWidth>Save</Button>
+                    <Button size="sm" variant="secondary">Cancel</Button>
                   </div>
                 </Surface>
               </div>
 
-              <Alert tone="success" title="Tema adaptif aktif">
-                Coba klik tombol Light/Dark di kanan atas untuk melihat seluruh komponen dan syntax
-                highlighting ikut berubah.
+              <Alert tone="success" title="Adaptive theme enabled">
+                Click the Light/Dark button in the top right to see all components and syntax
+                highlighting update.
               </Alert>
             </div>
           </div>
@@ -363,28 +363,28 @@ const features = [
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Surface class="p-5 space-y-1 text-center sm:text-left">
             <p class="text-3xl font-bold tracking-tight text-ink">{componentCount}</p>
-            <p class="text-xs font-medium text-muted">Komponen modular siap pakai</p>
+            <p class="text-xs font-medium text-muted">Ready-to-use modular components</p>
           </Surface>
           <Surface class="p-5 space-y-1 text-center sm:text-left">
             <p class="text-3xl font-bold tracking-tight text-accent">0 KB</p>
-            <p class="text-xs font-medium text-muted">Runtime framework JS klien</p>
+            <p class="text-xs font-medium text-muted">Client-side framework JS runtime</p>
           </Surface>
           <Surface class="p-5 space-y-1 text-center sm:text-left">
             <p class="text-3xl font-bold tracking-tight text-ink">6</p>
-            <p class="text-xs font-medium text-muted">Token warna CSS utama</p>
+            <p class="text-xs font-medium text-muted">Core CSS color tokens</p>
           </Surface>
           <Surface class="p-5 space-y-1 text-center sm:text-left">
-            <p class="text-3xl font-bold tracking-tight text-ink">2 Mode</p>
-            <p class="text-xs font-medium text-muted">Light &amp; Dark + Shiki dual-theme</p>
+            <p class="text-3xl font-bold tracking-tight text-ink">2 Modes</p>
+            <p class="text-xs font-medium text-muted">Light &amp; Dark + Shiki dual theme</p>
           </Surface>
         </section>
 
         <!-- 3. Feature Bento Grid -->
-        <Section id="fitur" spacing="lg">
+        <Section id="features" spacing="lg">
           <Header
-            eyebrow="Mengapa @asvia/ui-astro"
-            title="Dirancang untuk kejelasan, bukan kerumitan"
-            subtitle="Satu pustaka kecil yang konsisten sehingga tim bisa fokus membangun fitur produk tanpa mengulang markup dasar."
+            eyebrow="Why @asvia/ui-astro"
+            title="Designed for clarity and simplicity"
+            subtitle="A small, consistent library that lets your team focus on building product features without repeating basic markup."
             bordered={false}
           />
 
@@ -410,29 +410,29 @@ const features = [
         <Section id="showcase" spacing="lg">
           <Header
             eyebrow="Live Showcase"
-            title="Lihat bagaimana komponen bekerja bersama"
-            subtitle="Berpindah antar tab untuk mencoba komposisi dashboard, formulir, dan halaman konten secara langsung."
+            title="See how the components work together"
+            subtitle="Switch between tabs to try dashboard, form, and content page compositions live."
             bordered={false}
           />
 
-          <Tabs items={showcaseTabs} variant="pill" ariaLabel="Contoh komposisi UI">
+          <Tabs items={showcaseTabs} variant="pill" ariaLabel="UI composition examples">
             <Fragment slot="dashboard">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <div class="lg:col-span-5">
                   <Chart
                     type="donut"
                     data={donutData}
-                    title="Distribusi Komponen"
-                    subtitle="Berdasarkan kategori"
+                    title="Component Distribution"
+                    subtitle="By category"
                     showLegend
                   />
                 </div>
                 <div class="lg:col-span-7">
-                  <Table caption="Aktivitas rilis terbaru">
+                  <Table caption="Latest release activity">
                     <thead>
                       <tr>
-                        <th>Anggota</th>
-                        <th>Pembaruan</th>
+                        <th>Member</th>
+                        <th>Update</th>
                         <th>Status</th>
                       </tr>
                     </thead>
@@ -444,8 +444,8 @@ const features = [
                             <span class="font-medium text-ink whitespace-nowrap">Rina Wijaya</span>
                           </div>
                         </td>
-                        <td class="text-muted">Menambah komponen Chart &amp; FileInput</td>
-                        <td><Badge tone="accent">Selesai</Badge></td>
+                        <td class="text-muted">Added the Chart &amp; FileInput components</td>
+                        <td><Badge tone="accent">Done</Badge></td>
                       </tr>
                       <tr>
                         <td>
@@ -454,8 +454,8 @@ const features = [
                             <span class="font-medium text-ink whitespace-nowrap">Budi Santoso</span>
                           </div>
                         </td>
-                        <td class="text-muted">Integrasi Shiki dual-theme pada Code</td>
-                        <td><Badge tone="accent">Selesai</Badge></td>
+                        <td class="text-muted">Integrated Shiki dual theme into Code</td>
+                        <td><Badge tone="accent">Done</Badge></td>
                       </tr>
                       <tr>
                         <td>
@@ -464,7 +464,7 @@ const features = [
                             <span class="font-medium text-ink whitespace-nowrap">Siti Nur</span>
                           </div>
                         </td>
-                        <td class="text-muted">Validasi kontras Light &amp; Dark</td>
+                        <td class="text-muted">Validated Light &amp; Dark contrast</td>
                         <td><Badge tone="neutral">Review</Badge></td>
                       </tr>
                     </tbody>
@@ -477,35 +477,35 @@ const features = [
               <Surface class="p-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div class="space-y-4">
-                    <Input label="Nama Proyek" placeholder="mis. Portal Dokumentasi" required />
+                    <Input label="Project Name" placeholder="e.g. Documentation Portal" required />
                     <Select
-                      label="Peran Default"
+                      label="Default Role"
                       options={roleOptions}
                       value="editor"
-                      hint="Dapat diubah kapan saja di pengaturan tim."
+                      hint="Can be changed anytime in team settings."
                     />
                     <div class="pt-1 space-y-3">
                       <Switch
-                        label="Publikasikan otomatis"
-                        description="Bangun ulang situs setiap kali ada perubahan."
+                        label="Publish automatically"
+                        description="Rebuild the site whenever changes are made."
                         checked
                       />
                       <Checkbox
-                        label="Aktifkan notifikasi email"
+                        label="Enable email notifications"
                         checked
                       />
                     </div>
                   </div>
                   <div class="space-y-4 flex flex-col justify-between">
                     <FileInput
-                      label="Aset Brand"
+                      label="Brand Assets"
                       accept="image/*,.svg"
                       maxSizeMb={2}
-                      hint="Seret logo atau klik untuk memilih berkas."
+                      hint="Drag in a logo or click to choose a file."
                     />
                     <div class="flex items-center justify-end gap-2 pt-2">
                       <Button variant="secondary">Reset</Button>
-                      <Button variant="primary">Simpan Konfigurasi</Button>
+                      <Button variant="primary">Save Configuration</Button>
                     </div>
                   </div>
                 </div>
@@ -529,8 +529,8 @@ const features = [
                     showLineNumbers
                   />
                   <div class="space-y-2 pt-1">
-                    <File name="tokens.css" meta="Tema Light/Dark + scrollbar" type="code" />
-                    <File name="panduan-setup.pdf" meta="2.1 MB · Dokumentasi" type="doc" href="/docs/get-started" />
+                    <File name="tokens.css" meta="Light/Dark theme + scrollbar" type="code" />
+                    <File name="setup-guide.pdf" meta="2.1 MB · Documentation" type="doc" href="/docs/get-started" />
                   </div>
                 </Surface>
                 <Surface class="lg:col-span-5 p-6">
@@ -542,11 +542,11 @@ const features = [
         </Section>
 
         <!-- 5. Component Catalog Directory -->
-        <Section id="katalog" spacing="lg">
+        <Section id="catalog" spacing="lg">
           <Header
-            eyebrow="Katalog Lengkap"
-            title="Jelajahi semua komponen"
-            subtitle="Setiap halaman dilengkapi preview interaktif, contoh kode, slot, serta tabel props."
+            eyebrow="Complete Catalog"
+            title="Explore all components"
+            subtitle="Each page includes an interactive preview, code examples, slots, and a props table."
             bordered={false}
           >
             <div slot="actions" class="w-full sm:w-64">
@@ -554,7 +554,7 @@ const features = [
                 id="landing-catalog-search"
                 type="search"
                 size="sm"
-                placeholder="Filter komponen..."
+                placeholder="Filter components..."
               >
                 <Icon slot="start" icon={Search} size="xs" />
               </Input>
@@ -609,7 +609,7 @@ const features = [
               );
             })}
             <p id="landing-catalog-empty" hidden class="py-8 text-center text-sm text-muted">
-              Tidak ada komponen yang cocok dengan kata kunci tersebut.
+              No components match that search.
             </p>
           </div>
         </Section>
@@ -623,18 +623,18 @@ const features = [
           <div class="relative mx-auto max-w-2xl space-y-4">
             <Badge tone="accent">
               <Icon icon={Layers} size="xs" class="mr-1" />
-              Siap digunakan
+              Ready to use
             </Badge>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-              Mulai membangun dengan @asvia/ui-astro hari ini
+              Start building with @asvia/ui-astro today
             </h2>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Pelajari arsitektur token tema pada halaman Introduction atau ikuti panduan instalasi
-              langkah demi langkah di Get Started.
+              Learn about the theme token architecture on the Introduction page or follow the
+              step-by-step installation guide in Get Started.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Button href="/docs/get-started" size="lg" variant="primary">
-                Baca Get Started
+                Read Get Started
                 <Icon slot="icon-end" icon={ArrowRight} size="sm" />
               </Button>
               <Button href="/docs/introduction" size="lg" variant="secondary">
@@ -655,7 +655,7 @@ const features = [
         <div class="flex items-center gap-4">
           <a href="/docs/introduction" class="hover:text-ink transition-colors">Introduction</a>
           <a href="/docs/get-started" class="hover:text-ink transition-colors">Get Started</a>
-          <a href="/docs/components/shell" class="hover:text-ink transition-colors">Komponen</a>
+          <a href="/docs/components/shell" class="hover:text-ink transition-colors">Components</a>
         </div>
       </Fragment>
     </Shell>

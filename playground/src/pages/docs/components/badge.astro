@@ -15,7 +15,7 @@ import { Badge } from "@asvia/ui-astro";
 const usageCode = `<div class="flex items-center justify-between gap-3">
   <div>
     <h3 class="font-semibold text-ink">API Gateway</h3>
-    <p class="text-sm text-muted">Endpoint publik versi terbaru</p>
+    <p class="text-sm text-muted">Latest public endpoint</p>
   </div>
   <div class="flex items-center gap-2">
     <Badge tone="accent">Stable</Badge>
@@ -26,7 +26,7 @@ const usageCode = `<div class="flex items-center justify-between gap-3">
 
 const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
   <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-  Aktif
+  Active
 </Badge>
 <Badge tone="neutral" class="uppercase tracking-wider text-[10px]">
   Beta
@@ -38,13 +38,13 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
 
 <DocsLayout
   title="Badge"
-  description="Label status atau metadata ringkas berbentuk pill dengan tiga pilihan warna: neutral, accent, dan subtle."
+  description="A compact pill-shaped status or metadata label with three color options: neutral, accent, and subtle."
   activeSlug="badge"
 >
   <Header
     eyebrow="Primitives"
-    title="Varian Tone & Pemakaian"
-    subtitle="Cocok untuk menandai versi, status rilis, kategori, penghitung, atau pintasan keyboard."
+    title="Tones and Usage"
+    subtitle="Useful for version markers, release status, categories, counters, or keyboard shortcuts."
   >
     <Fragment slot="actions">
       <Badge tone="accent">3 Tones</Badge>
@@ -52,8 +52,8 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
   </Header>
 
   <DocSection
-    title="Varian Tone"
-    description="Pilih tone sesuai tingkat penekanan informasi. Nilai default adalah neutral."
+    title="Tone Variants"
+    description="Choose a tone based on the importance of the information. The default value is neutral."
     lang="astro"
     code={tonesCode}
   >
@@ -65,15 +65,15 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
   </DocSection>
 
   <DocSection
-    title="Dalam Konteks Kartu"
-    description="Pasangkan beberapa Badge di samping judul atau deskripsi untuk menampilkan status dan metadata secara ringkas."
+    title="In a Card Context"
+    description="Pair badges with a title or description to display status and metadata compactly."
     lang="astro"
     code={usageCode}
   >
     <Surface class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h3 class="font-semibold text-ink">API Gateway</h3>
-        <p class="text-sm text-muted">Endpoint publik versi terbaru</p>
+        <p class="text-sm text-muted">Latest public endpoint</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <Badge tone="accent">Stable</Badge>
@@ -84,15 +84,15 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
   </DocSection>
 
   <DocSection
-    title="Indikator & Kustomisasi (class)"
-    description="Tambahkan titik status, ikon kecil, atau ubah radius sudut dan ukuran teks melalui prop class."
+    title="Indicators & Customization (class)"
+    description="Add a status dot, small icon, or adjust border radius and text size through the class prop."
     lang="astro"
     code={customCode}
   >
     <Surface class="flex flex-wrap items-center gap-3">
       <Badge tone="accent" class="gap-1.5 px-3 py-1">
         <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-        Aktif
+        Active
       </Badge>
       <Badge tone="neutral" class="uppercase tracking-wider text-[10px]">
         Beta
@@ -107,7 +107,7 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Teks, angka, atau kombinasi ikon dan teks di dalam badge." },
+        { name: "default", type: "slot", description: "Text, numbers, or a combination of icons and text inside the badge." },
       ]}
     />
   </section>
@@ -116,8 +116,8 @@ const customCode = `<Badge tone="accent" class="gap-1.5 px-3 py-1">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "tone", type: '"neutral" | "accent" | "subtle"', defaultValue: '"neutral"', description: "Gaya warna latar, teks, dan border badge." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <span>." },
+        { name: "tone", type: '"neutral" | "accent" | "subtle"', defaultValue: '"neutral"', description: "Badge background, text, and border color style." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the <span> element." },
       ]}
     />
   </section>

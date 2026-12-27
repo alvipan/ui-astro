@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Button, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -14,45 +14,45 @@ import { Button } from "@asvia/ui-astro";
 <Button variant="ghost">Ghost</Button>
 <Button variant="danger">Danger</Button>`;
 
-const sizesCode = `<Button size="sm">Kecil</Button>
-<Button size="md">Sedang</Button>
-<Button size="lg">Besar</Button>`;
+const sizesCode = `<Button size="sm">Small</Button>
+<Button size="md">Medium</Button>
+<Button size="lg">Large</Button>`;
 
 const iconsCode = `<Button variant="primary">
   <svg slot="icon-start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
   </svg>
-  Tambah Item
+  Add Item
 </Button>
 
 <Button variant="secondary">
-  Lanjutkan
+  Continue
   <svg slot="icon-end" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
   </svg>
 </Button>`;
 
 const linkCode = `<Button href="/docs/get-started" variant="primary">
-  Mulai Sekarang
+  Get Started
 </Button>
 <Button href="https://astro.build" target="_blank" variant="outline">
-  Dokumentasi Astro
+  Astro Documentation
 </Button>`;
 
 const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
 <Button href="#disabled" variant="secondary" disabled>Disabled Link</Button>
-<Button variant="primary" fullWidth>Lebar Penuh (fullWidth)</Button>`;
+<Button variant="primary" fullWidth>Full Width (fullWidth)</Button>`;
 ---
 
 <DocsLayout
   title="Button"
-  description="Tombol dan tautan aksi polimorfik dengan lima varian visual, tiga ukuran, slot ikon awal/akhir, serta status nonaktif yang aksesibel."
+  description="A polymorphic action button and link with five visual variants, three sizes, leading and trailing icon slots, and an accessible disabled state."
   activeSlug="button"
 >
   <Header
     eyebrow="Actions & Feedback"
-    title="Aksi & Tautan"
-    subtitle="Otomatis dirender sebagai <a> saat prop href diberikan, atau <button> untuk aksi interaktif dan formulir."
+    title="Actions & Links"
+    subtitle="Renders as <a> when the href prop is provided, or as <button> for interactive actions and forms."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Polymorphic</Badge>
@@ -61,8 +61,8 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
   </Header>
 
   <DocSection
-    title="Varian Gaya"
-    description="Pilih varian sesuai tingkat prioritas aksi. Varian primary memakai pasangan warna bg-accent dan text-bg agar kontras tetap terjaga pada tema Light maupun Dark."
+    title="Variants"
+    description="Choose a variant based on the action's priority. The primary variant uses bg-accent and text-bg to maintain contrast in both light and dark themes."
     lang="astro"
     code={variantsCode}
   >
@@ -76,21 +76,21 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
   </DocSection>
 
   <DocSection
-    title="Ukuran (size)"
-    description="Tersedia ukuran sm, md (default), dan lg untuk menyesuaikan kepadatan antarmuka."
+    title="Sizes"
+    description="Available in sm, md (default), and lg sizes to suit interface density."
     lang="astro"
     code={sizesCode}
   >
     <Surface class="flex flex-wrap items-center gap-3">
-      <Button size="sm">Kecil</Button>
-      <Button size="md">Sedang</Button>
-      <Button size="lg">Besar</Button>
+      <Button size="sm">Small</Button>
+      <Button size="md">Medium</Button>
+      <Button size="lg">Large</Button>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Dengan Slot Ikon"
-    description="Tambahkan ikon SVG atau indikator di depan (icon-start) maupun di belakang label (icon-end)."
+    title="Icon Slots"
+    description="Add an SVG icon or indicator before (icon-start) or after (icon-end) the label."
     lang="astro"
     code={iconsCode}
   >
@@ -99,11 +99,11 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
         <svg slot="icon-start" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
         </svg>
-        Tambah Item
+        Add Item
       </Button>
 
       <Button variant="secondary">
-        Lanjutkan
+        Continue
         <svg slot="icon-end" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
@@ -112,24 +112,24 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
   </DocSection>
 
   <DocSection
-    title="Sebagai Tautan (href)"
-    description="Bila target='_blank' digunakan tanpa prop rel, atribut rel='noopener noreferrer' ditambahkan secara otomatis."
+    title="As a Link (href)"
+    description="If target='_blank' is used without a rel prop, rel='noopener noreferrer' is added automatically."
     lang="astro"
     code={linkCode}
   >
     <Surface class="flex flex-wrap items-center gap-3">
       <Button href="/docs/get-started" variant="primary">
-        Mulai Sekarang
+        Get Started
       </Button>
       <Button href="https://astro.build" target="_blank" variant="outline">
-        Dokumentasi Astro
+        Astro Documentation
       </Button>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Disabled & Lebar Penuh"
-    description="Pada tautan nonaktif, href dihapus dan atribut aria-disabled='true' serta tabindex='-1' diterapkan agar tidak bisa difokus atau diklik."
+    title="Disabled State and Full Width"
+    description="For a disabled link, href is removed and aria-disabled='true' and tabindex='-1' are applied so it cannot receive focus or be clicked."
     lang="astro"
     code={statesCode}
   >
@@ -138,7 +138,7 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
         <Button variant="primary" disabled>Disabled Button</Button>
         <Button href="#disabled" variant="secondary" disabled>Disabled Link</Button>
       </div>
-      <Button variant="primary" fullWidth>Lebar Penuh (fullWidth)</Button>
+      <Button variant="primary" fullWidth>Full Width (fullWidth)</Button>
     </Surface>
   </DocSection>
 
@@ -146,9 +146,9 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Teks label utama tombol atau tautan." },
-        { name: "icon-start", type: "slot", description: "Ikon atau elemen kecil sebelum label." },
-        { name: "icon-end", type: "slot", description: "Ikon atau elemen kecil setelah label." },
+        { name: "default", type: "slot", description: "Main button or link label text." },
+        { name: "icon-start", type: "slot", description: "Small icon or element before the label." },
+        { name: "icon-end", type: "slot", description: "Small icon or element after the label." },
       ]}
     />
   </section>
@@ -157,18 +157,18 @@ const statesCode = `<Button variant="primary" disabled>Disabled Button</Button>
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "variant", type: '"primary" | "secondary" | "outline" | "ghost" | "danger"', defaultValue: '"primary"', description: "Gaya visual tombol." },
-        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran tinggi, padding, dan font." },
-        { name: "type", type: '"button" | "submit" | "reset"', defaultValue: '"button"', description: "Tipe tombol HTML saat dirender sebagai <button>." },
-        { name: "href", type: "string", description: "Jika diisi, komponen dirender sebagai elemen <a>." },
-        { name: "target", type: "string", description: "Atribut target untuk elemen <a>." },
-        { name: "rel", type: "string", description: "Atribut rel untuk elemen <a> (otomatis 'noopener noreferrer' jika target='_blank')." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan interaksi tombol atau tautan." },
-        { name: "fullWidth", type: "boolean", defaultValue: "false", description: "Membuat lebar tombol mengisi 100% kontainer induk." },
-        { name: "id", type: "string", description: "Atribut id opsional." },
-        { name: "ariaLabel", type: "string", description: "Label aksesibilitas (aria-label), berguna untuk tombol berisi ikon saja." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
-        { name: "data-*", type: "string | boolean", description: "Atribut data kustom (misalnya data-dialog-open atau data-dialog-close) diteruskan langsung ke elemen." },
+        { name: "variant", type: '"primary" | "secondary" | "outline" | "ghost" | "danger"', defaultValue: '"primary"', description: "Button visual style." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Height, padding, and font size." },
+        { name: "type", type: '"button" | "submit" | "reset"', defaultValue: '"button"', description: "HTML button type when rendered as <button>." },
+        { name: "href", type: "string", description: "When provided, the component renders as an <a> element." },
+        { name: "target", type: "string", description: "Target attribute for the <a> element." },
+        { name: "rel", type: "string", description: "Rel attribute for the <a> element (automatically set to 'noopener noreferrer' when target='_blank')." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables interaction with the button or link." },
+        { name: "fullWidth", type: "boolean", defaultValue: "false", description: "Makes the button fill 100% of its parent container." },
+        { name: "id", type: "string", description: "Optional id attribute." },
+        { name: "ariaLabel", type: "string", description: "Accessible label (aria-label), useful for icon-only buttons." },
+        { name: "class", type: "string", description: "Additional Tailwind classes." },
+        { name: "data-*", type: "string | boolean", description: "Custom data attributes (such as data-dialog-open or data-dialog-close) are passed through to the element." },
       ]}
     />
   </section>

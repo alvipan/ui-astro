@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Button, Empty, Header } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -9,22 +9,22 @@ import { Button, Empty } from "@asvia/ui-astro";
 ---
 
 <Empty
-  title="Belum ada proyek"
-  description="Buat proyek pertama Anda untuk mulai mengatur tugas dan berkolaborasi bersama tim."
+  title="No projects yet"
+  description="Create your first project to start organizing tasks and collaborating with your team."
 >
   <svg slot="icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
   </svg>
   <Fragment slot="actions">
-    <Button variant="primary">Buat Proyek</Button>
-    <Button variant="secondary">Pelajari Lebih Lanjut</Button>
+    <Button variant="primary">Create Project</Button>
+    <Button variant="secondary">Learn More</Button>
   </Fragment>
 </Empty>`;
 
 const compactCode = `<Empty
   compact
-  title="Tidak ada hasil"
-  description="Coba ubah kata kunci pencarian atau hapus filter yang sedang aktif."
+  title="No results"
+  description="Try changing your search keywords or clearing active filters."
 >
   <Button slot="actions" size="sm" variant="outline">
     Reset Filter
@@ -34,13 +34,13 @@ const compactCode = `<Empty
 
 <DocsLayout
   title="Empty"
-  description="Tampilan keadaan kosong (sebelumnya EmptyState) untuk daftar, tabel, folder, atau hasil pencarian yang belum memiliki data."
+  description="Empty state display (formerly EmptyState) for lists, tables, folders, or search results with no data yet."
   activeSlug="empty"
 >
   <Header
     eyebrow="Actions & Feedback"
-    title="Keadaan Kosong yang Informatif"
-    subtitle="Memberikan penjelasan jelas dan tindakan lanjutan agar pengguna tidak menemui layar kosong tanpa arah."
+    title="Informative Empty States"
+    subtitle="Provides clear explanations and follow-up actions so users never encounter a blank screen without guidance."
   >
     <Fragment slot="actions">
       <Badge tone="subtle">Dashed Surface</Badge>
@@ -48,35 +48,35 @@ const compactCode = `<Empty
   </Header>
 
   <DocSection
-    title="Standar dengan Ikon & Actions"
-    description="Ideal untuk halaman utama daftar proyek, dasbor kosong, atau modul yang belum dikonfigurasi."
+    title="Standard with Icon & Actions"
+    description="Ideal for main project list pages, empty dashboards, or unconfigured modules."
     lang="astro"
     code={basicCode}
   >
     <Empty
-      title="Belum ada proyek"
-      description="Buat proyek pertama Anda untuk mulai mengatur tugas dan berkolaborasi bersama tim."
+      title="No projects yet"
+      description="Create your first project to start organizing tasks and collaborating with your team."
     >
       <svg slot="icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
       </svg>
       <Fragment slot="actions">
-        <Button variant="primary">Buat Proyek</Button>
-        <Button variant="secondary">Pelajari Lebih Lanjut</Button>
+        <Button variant="primary">Create Project</Button>
+        <Button variant="secondary">Learn More</Button>
       </Fragment>
     </Empty>
   </DocSection>
 
   <DocSection
-    title="Mode Ringkas (compact)"
-    description="Gunakan prop compact untuk ruang yang lebih sempit seperti hasil pencarian di dalam panel atau kartu kecil."
+    title="Compact Mode (compact)"
+    description="Use the compact prop in tighter spaces such as search results inside a panel or small card."
     lang="astro"
     code={compactCode}
   >
     <Empty
       compact
-      title="Tidak ada hasil"
-      description="Coba ubah kata kunci pencarian atau hapus filter yang sedang aktif."
+      title="No results"
+      description="Try changing your search keywords or clearing active filters."
     >
       <Button slot="actions" size="sm" variant="outline">
         Reset Filter
@@ -88,9 +88,9 @@ const compactCode = `<Empty
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "icon", type: "slot", description: "Ikon atau ilustrasi kecil di bagian atas." },
-        { name: "default", type: "slot", description: "Konten tambahan opsional di antara deskripsi dan tombol aksi." },
-        { name: "actions", type: "slot", description: "Tombol tindakan utama/sekunder yang diratakan ke tengah." },
+        { name: "icon", type: "slot", description: "Small icon or illustration at the top." },
+        { name: "default", type: "slot", description: "Optional additional content between the description and action buttons." },
+        { name: "actions", type: "slot", description: "Primary/secondary action buttons centered below." },
       ]}
     />
   </section>
@@ -99,10 +99,10 @@ const compactCode = `<Empty
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "title", type: "string", description: "Judul utama keadaan kosong." },
-        { name: "description", type: "string", description: "Penjelasan singkat mengenai mengapa area ini kosong." },
-        { name: "compact", type: "boolean", defaultValue: "false", description: "Mengurangi padding vertikal dan ukuran judul untuk panel sempit." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada kontainer luar." },
+        { name: "title", type: "string", description: "Main title of the empty state." },
+        { name: "description", type: "string", description: "Short explanation of why this area is empty." },
+        { name: "compact", type: "boolean", defaultValue: "false", description: "Reduces vertical padding and title size for narrow panels." },
+        { name: "class", type: "string", description: "Additional Tailwind classes on the outer container." },
       ]}
     />
   </section>

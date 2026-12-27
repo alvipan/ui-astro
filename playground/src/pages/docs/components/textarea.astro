@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Header, Surface, Textarea } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -10,30 +10,30 @@ import { Textarea } from "@asvia/ui-astro";
 
 <Textarea
   name="bio"
-  label="Bio Singkat"
-  placeholder="Ceritakan sedikit tentang Anda..."
-  hint="Ditampilkan pada halaman profil publik."
+  label="Short Bio"
+  placeholder="Tell us a little about yourself..."
+  hint="Displayed on your public profile page."
   maxlength={160}
   showCount
   required
 />`;
 
 const statesCode = `<Textarea
-  label="Catatan"
-  value="Isi terlalu pendek"
+  label="Notes"
+  value="Content is too short"
   rows={3}
-  error="Minimal 20 karakter diperlukan."
+  error="At least 20 characters are required."
 />
 <Textarea
-  label="Teks Read-only"
-  value="Konten ini hanya dapat dibaca dan tidak dapat diubah."
+  label="Read-only Text"
+  value="This content is read-only and cannot be edited."
   rows={2}
   resize="none"
   readonly
 />
 <Textarea
-  label="Nonaktif"
-  placeholder="Tidak dapat diisi..."
+  label="Disabled"
+  placeholder="Cannot be edited..."
   rows={2}
   disabled
 />`;
@@ -41,13 +41,13 @@ const statesCode = `<Textarea
 
 <DocsLayout
   title="Textarea"
-  description="Input teks multi-baris dengan label terhubung, penghitung karakter otomatis, kontrol resize, hint, dan status error."
+  description="Multi-line text input with a linked label, automatic character counter, resize control, hint text, and error state."
   activeSlug="textarea"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Input Multi-Baris"
-    subtitle="Dirancang serasi dengan Input agar seluruh formulir aplikasi memiliki konsistensi visual dan aksesibilitas."
+    title="Multi-line Input"
+    subtitle="Designed to pair seamlessly with Input so all application forms maintain visual and accessibility consistency."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Live Counter</Badge>
@@ -55,17 +55,17 @@ const statesCode = `<Textarea
   </Header>
 
   <DocSection
-    title="Label, Hint & Penghitung Karakter"
-    description="Gabungkan maxlength dan showCount untuk menampilkan penghitung karakter real-time di kanan atas label."
+    title="Label, Hint & Character Counter"
+    description="Combine maxlength and showCount to display a real-time character counter at the top right of the label."
     lang="astro"
     code={basicCode}
   >
     <Surface class="max-w-lg">
       <Textarea
         name="bio"
-        label="Bio Singkat"
-        placeholder="Ceritakan sedikit tentang Anda..."
-        hint="Ditampilkan pada halaman profil publik."
+        label="Short Bio"
+        placeholder="Tell us a little about yourself..."
+        hint="Displayed on your public profile page."
         maxlength={160}
         showCount
         required
@@ -74,28 +74,28 @@ const statesCode = `<Textarea
   </DocSection>
 
   <DocSection
-    title="Status Error, Readonly, Resize & Disabled"
-    description="Atur perilaku resize (none, vertical, both) serta tampilkan validasi dengan prop error."
+    title="Error, Readonly, Resize & Disabled States"
+    description="Control resize behavior (none, vertical, both) and display validation messages with the error prop."
     lang="astro"
     code={statesCode}
   >
     <Surface class="max-w-lg space-y-4">
       <Textarea
-        label="Catatan"
-        value="Isi terlalu pendek"
+        label="Notes"
+        value="Content is too short"
         rows={3}
-        error="Minimal 20 karakter diperlukan."
+        error="At least 20 characters are required."
       />
       <Textarea
-        label="Teks Read-only"
-        value="Konten ini hanya dapat dibaca dan tidak dapat diubah."
+        label="Read-only Text"
+        value="This content is read-only and cannot be edited."
         rows={2}
         resize="none"
         readonly
       />
       <Textarea
-        label="Nonaktif"
-        placeholder="Tidak dapat diisi..."
+        label="Disabled"
+        placeholder="Cannot be edited..."
         rows={2}
         disabled
       />
@@ -106,22 +106,22 @@ const statesCode = `<Textarea
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", description: "ID elemen <textarea> (otomatis dibuat acak bila kosong)." },
-        { name: "name", type: "string", description: "Atribut name untuk pengiriman formulir." },
-        { name: "label", type: "string", description: "Teks label di atas field." },
-        { name: "placeholder", type: "string", description: "Teks petunjuk saat kosong." },
-        { name: "value", type: "string", defaultValue: '""', description: "Isi teks awal." },
-        { name: "rows", type: "number", defaultValue: "4", description: "Jumlah baris awal tinggi textarea." },
-        { name: "maxlength", type: "number", description: "Batas maksimum karakter." },
-        { name: "showCount", type: "boolean", defaultValue: "false", description: "Menampilkan penghitung live (aktif bila maxlength diisi)." },
-        { name: "resize", type: '"none" | "vertical" | "both"', defaultValue: '"vertical"', description: "Arah pengubahan ukuran oleh pengguna." },
-        { name: "hint", type: "string", description: "Pesan bantuan di bawah field." },
-        { name: "error", type: "string", description: "Pesan validasi error (menggantikan hint)." },
-        { name: "required", type: "boolean", defaultValue: "false", description: "Menandai field wajib diisi." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan interaksi." },
-        { name: "readonly", type: "boolean", defaultValue: "false", description: "Membuat teks hanya dapat dibaca." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada pembungkus luar." },
-        { name: "textareaClass", type: "string", description: "Kelas Tailwind tambahan khusus pada elemen <textarea>." },
+        { name: "id", type: "string", description: "ID of the <textarea> element (auto-generated if omitted)." },
+        { name: "name", type: "string", description: "The name attribute for form submission." },
+        { name: "label", type: "string", description: "Label text displayed above the field." },
+        { name: "placeholder", type: "string", description: "Placeholder text shown when empty." },
+        { name: "value", type: "string", defaultValue: '""', description: "Initial text value." },
+        { name: "rows", type: "number", defaultValue: "4", description: "Initial number of visible text rows." },
+        { name: "maxlength", type: "number", description: "Maximum character limit." },
+        { name: "showCount", type: "boolean", defaultValue: "false", description: "Displays a live character counter (active when maxlength is set)." },
+        { name: "resize", type: '"none" | "vertical" | "both"', defaultValue: '"vertical"', description: "Allowed resize direction for the user." },
+        { name: "hint", type: "string", description: "Helper message displayed below the field." },
+        { name: "error", type: "string", description: "Validation error message (replaces hint)." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Marks the field as required." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables user interaction." },
+        { name: "readonly", type: "boolean", defaultValue: "false", description: "Makes the text read-only." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the outer wrapper." },
+        { name: "textareaClass", type: "string", description: "Additional Tailwind CSS classes specifically on the <textarea> element." },
       ]}
     />
   </section>

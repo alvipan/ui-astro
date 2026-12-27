@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Divider, Header, Surface } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -12,28 +12,28 @@ import { Divider } from "@asvia/ui-astro";
 <Divider variant="dashed" />
 <Divider variant="dotted" />`;
 
-const labelCode = `<Divider label="ATAU" />
-<Divider label="Bagian Kiri" labelAlign="start" />
-<Divider label="Bagian Kanan" labelAlign="end" variant="dashed" />`;
+const labelCode = `<Divider label="or" />
+<Divider label="Left section" labelAlign="start" />
+<Divider label="Right section" labelAlign="end" variant="dashed" />`;
 
 const verticalCode = `<div class="flex items-center gap-4 text-sm text-muted">
-  <span>Ringkasan</span>
+  <span>Overview</span>
   <Divider orientation="vertical" class="h-4" />
-  <span>Aktivitas</span>
+  <span>Activity</span>
   <Divider orientation="vertical" variant="dashed" class="h-4" />
-  <span>Pengaturan</span>
+  <span>Settings</span>
 </div>`;
 ---
 
 <DocsLayout
   title="Divider"
-  description="Garis pemisah horizontal atau vertikal yang aksesibel (role='separator') dengan gaya solid, dashed, dotted, dan label opsional."
+  description="Accessible horizontal or vertical divider line (role='separator') with solid, dashed, and dotted styles, plus an optional label."
   activeSlug="divider"
 >
   <Header
     eyebrow="Primitives"
-    title="Pemisah Konten"
-    subtitle="Ringan, konsisten dengan warna --ui-border, dan cocok untuk formulir, daftar, maupun toolbar."
+    title="Content Divider"
+    subtitle="Lightweight, consistent with the --ui-border color, and ideal for forms, lists, or toolbars."
   >
     <Fragment slot="actions">
       <Badge tone="subtle">H / V</Badge>
@@ -41,8 +41,8 @@ const verticalCode = `<div class="flex items-center gap-4 text-sm text-muted">
   </Header>
 
   <DocSection
-    title="Gaya Garis (variant)"
-    description="Pilih solid (default), dashed, atau dotted."
+    title="Line Style (variant)"
+    description="Choose solid (default), dashed, or dotted."
     lang="astro"
     code={basicCode}
   >
@@ -54,31 +54,31 @@ const verticalCode = `<div class="flex items-center gap-4 text-sm text-muted">
   </DocSection>
 
   <DocSection
-    title="Dengan Label Teks"
-    description="Atur posisi teks pemisah dengan labelAlign (start, center, atau end)."
+    title="With Text Label"
+    description="Adjust the divider text position with labelAlign (start, center, or end)."
     lang="astro"
     code={labelCode}
   >
     <Surface class="space-y-5">
-      <Divider label="ATAU" />
-      <Divider label="Bagian Kiri" labelAlign="start" />
-      <Divider label="Bagian Kanan" labelAlign="end" variant="dashed" />
+      <Divider label="or" />
+      <Divider label="Left section" labelAlign="start" />
+      <Divider label="Right section" labelAlign="end" variant="dashed" />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Orientasi Vertikal"
-    description="Gunakan orientation='vertical' di dalam kontainer flex untuk memisahkan item toolbar atau metadata."
+    title="Vertical Orientation"
+    description="Use orientation='vertical' inside a flex container to separate toolbar items or metadata."
     lang="astro"
     code={verticalCode}
   >
     <Surface>
       <div class="flex items-center gap-4 text-sm text-muted">
-        <span>Ringkasan</span>
+        <span>Overview</span>
         <Divider orientation="vertical" class="h-4" />
-        <span>Aktivitas</span>
+        <span>Activity</span>
         <Divider orientation="vertical" variant="dashed" class="h-4" />
-        <span>Pengaturan</span>
+        <span>Settings</span>
       </div>
     </Surface>
   </DocSection>
@@ -87,11 +87,11 @@ const verticalCode = `<div class="flex items-center gap-4 text-sm text-muted">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "orientation", type: '"horizontal" | "vertical"', defaultValue: '"horizontal"', description: "Arah garis pemisah." },
-        { name: "label", type: "string", description: "Teks opsional di sepanjang divider horizontal." },
-        { name: "labelAlign", type: '"start" | "center" | "end"', defaultValue: '"center"', description: "Perataan teks label." },
-        { name: "variant", type: '"solid" | "dashed" | "dotted"', defaultValue: '"solid"', description: "Gaya garis CSS." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan (misalnya h-4 untuk divider vertikal)." },
+        { name: "orientation", type: '"horizontal" | "vertical"', defaultValue: '"horizontal"', description: "Direction of the divider line." },
+        { name: "label", type: "string", description: "Optional text along a horizontal divider." },
+        { name: "labelAlign", type: '"start" | "center" | "end"', defaultValue: '"center"', description: "Text label alignment." },
+        { name: "variant", type: '"solid" | "dashed" | "dotted"', defaultValue: '"solid"', description: "CSS line style." },
+        { name: "class", type: "string", description: "Additional Tailwind classes (for example, h-4 for a vertical divider)." },
       ]}
     />
   </section>

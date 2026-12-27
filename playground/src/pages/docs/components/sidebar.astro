@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Nav, Header, Sidebar, Surface, type NavGroup } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -6,11 +6,11 @@ import PropsTable from "../../../components/PropsTable.astro";
 
 const groups: NavGroup[] = [
   {
-    title: "Navigasi",
+    title: "Navigation",
     items: [
-      { label: "Ringkasan", href: "#ringkasan", active: true },
-      { label: "Proyek", href: "#proyek", badge: "8" },
-      { label: "Laporan", href: "#laporan" },
+      { label: "Overview", href: "#overview", active: true },
+      { label: "Projects", href: "#projects", badge: "8" },
+      { label: "Reports", href: "#reports" },
     ],
   },
 ];
@@ -31,33 +31,33 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
   <div class="space-y-4">
     <input
       type="search"
-      placeholder="Cari item..."
+      placeholder="Search items..."
       class="w-full rounded-lg border border-border bg-bg px-3 py-1.5 text-sm text-ink"
     />
     <div class="space-y-2 text-sm">
       <label class="flex items-center gap-2 text-muted">
         <input type="checkbox" checked />
-        <span>Aktif</span>
+        <span>Active</span>
       </label>
       <label class="flex items-center gap-2 text-muted">
         <input type="checkbox" />
-        <span>Diarsipkan</span>
+        <span>Archived</span>
       </label>
     </div>
   </div>
-  <span slot="footer">2 filter tersedia</span>
+  <span slot="footer">2 filters available</span>
 </Sidebar>`;
 ---
 
 <DocsLayout
   title="Sidebar"
-  description="Wadah navigasi samping responsif yang berfungsi sebagai drawer pada mobile dan rail sticky yang bisa dilipat pada desktop."
+  description="Responsive side navigation container that acts as a drawer on mobile and a collapsible sticky rail on desktop."
   activeSlug="sidebar"
 >
   <Header
     eyebrow="Layout & Shell"
-    title="Drawer Mobile & Rail Desktop"
-    subtitle="Isinya fleksibel: dapat menampung Nav, formulir filter, panel informasi, maupun slot footer opsional."
+    title="Mobile Drawer & Desktop Rail"
+    subtitle="Flexible content: can hold Nav, filter forms, information panels, or an optional footer slot."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Collapsible</Badge>
@@ -65,8 +65,8 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
   </Header>
 
   <DocSection
-    title="Sidebar Standar dengan Nav"
-    description="Area konten utama otomatis bisa di-scroll secara vertikal (overflow-y-auto) saat daftar navigasi panjang."
+    title="Standard Sidebar with Nav"
+    description="The main content area automatically becomes vertically scrollable (overflow-y-auto) when the navigation list is long."
     lang="astro"
     code={basicCode}
   >
@@ -78,8 +78,8 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
   </DocSection>
 
   <DocSection
-    title="Dengan Slot Footer"
-    description="Blok footer (border atas dan padding) hanya dirender bila slot footer benar-benar diisi."
+    title="With Footer Slot"
+    description="The footer block (top border and padding) is only rendered when the footer slot has content."
     lang="astro"
     code={footerCode}
   >
@@ -95,8 +95,8 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
   </DocSection>
 
   <DocSection
-    title="Konten Bebas & Kustomisasi Lebar"
-    description="Gunakan prop id untuk menamai elemen aside dan class untuk menyesuaikan lebar (misalnya md:w-72). Isi sidebar tidak dibatasi hanya pada Nav."
+    title="Custom Content & Width"
+    description="Use the id prop to identify the aside element and class to customize its width (e.g., md:w-72). Sidebar content is not limited to Nav."
     lang="astro"
     code={customContentCode}
   >
@@ -106,44 +106,43 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
           <p class="text-xs font-semibold uppercase tracking-wider text-muted">Filter</p>
           <input
             type="search"
-            placeholder="Cari item..."
+            placeholder="Search items..."
             class="w-full rounded-lg border border-border bg-bg px-3 py-1.5 text-sm text-ink placeholder:text-muted focus:border-accent/60 focus:outline-none"
           />
           <div class="space-y-2 text-sm">
             <label class="flex items-center gap-2 text-ink">
               <input type="checkbox" checked class="accent-accent" />
-              <span>Aktif</span>
+              <span>Active</span>
             </label>
             <label class="flex items-center gap-2 text-muted">
               <input type="checkbox" class="accent-accent" />
-              <span>Diarsipkan</span>
+              <span>Archived</span>
             </label>
           </div>
         </div>
-        <span slot="footer">2 filter tersedia</span>
+        <span slot="footer">2 filters available</span>
       </Sidebar>
     </div>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Perilaku Responsif</h2>
+    <h2>Responsive Behavior</h2>
     <Surface class="p-5 text-sm text-muted leading-relaxed space-y-2">
       <ul class="list-disc pl-5 space-y-1">
         <li>
-          <strong class="text-ink">Mobile:</strong> tampil sebagai panel <code>fixed</code> selebar{" "}
-          <code>w-72</code> di bawah navbar (<code>top-14 h-[calc(100vh-3.5rem)]</code>) dan
-          tersembunyi di luar layar (<code>-translate-x-full</code>) sampai dibuka oleh{" "}
-          <code>Shell</code>.
+          <strong class="text-ink">Mobile:</strong> renders as a <code>w-72</code>{" "}
+          <code>fixed</code> panel below the navbar (<code>top-14 h-[calc(100vh-3.5rem)]</code>),
+          hidden off-screen (<code>-translate-x-full</code>) until opened by <code>Shell</code>.
         </li>
         <li>
-          <strong class="text-ink">Backdrop:</strong> komponen ini otomatis merender elemen{" "}
-          <code>[data-sidebar-backdrop]</code> (gelap semi-transparan dengan blur ringan) untuk
-          menutup drawer saat area luar diklik pada mobile.
+          <strong class="text-ink">Backdrop:</strong> this component automatically renders a{" "}
+          <code>[data-sidebar-backdrop]</code> element (semi-transparent dark overlay with a subtle
+          blur) to close the drawer when clicking outside on mobile.
         </li>
         <li>
-          <strong class="text-ink">Desktop:</strong> berubah menjadi rail <code>sticky</code>{" "}
-          selebar <code>md:w-64</code>. Saat ancestor <code>group/shell</code> memiliki{" "}
-          <code>data-collapsed="true"</code>, lebarnya bertransisi mulus menjadi <code>0</code>.
+          <strong class="text-ink">Desktop:</strong> transitions into a <code>md:w-64</code>{" "}
+          <code>sticky</code> rail. When the ancestor <code>group/shell</code> has{" "}
+          <code>data-collapsed="true"</code>, its width smoothly collapses to <code>0</code>.
         </li>
       </ul>
     </Surface>
@@ -153,8 +152,8 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
     <h2>Slots</h2>
     <PropsTable
       rows={[
-        { name: "default", type: "slot", description: "Area konten utama yang dapat di-scroll di dalam sidebar." },
-        { name: "footer", type: "slot", description: "Bagian bawah opsional ber-border atas. Hanya dirender bila diisi." },
+        { name: "default", type: "slot", description: "Scrollable main content area inside the sidebar." },
+        { name: "footer", type: "slot", description: "Optional bottom section with a top border. Only rendered when populated." },
       ]}
     />
   </section>
@@ -163,8 +162,8 @@ const customContentCode = `<Sidebar id="filter-sidebar" class="md:w-72">
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "id", type: "string", defaultValue: '"ui-sidebar"', description: "Atribut id pada elemen <aside>." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <aside> (misalnya lebar atau warna latar)." },
+        { name: "id", type: "string", defaultValue: '"ui-sidebar"', description: "The id attribute on the <aside> element." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the <aside> element (e.g., width or background color)." },
       ]}
     />
   </section>

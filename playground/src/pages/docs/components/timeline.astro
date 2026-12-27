@@ -1,4 +1,4 @@
-﻿---
+---
 import { Badge, Header, Surface, Timeline, type TimelineItem } from "@asvia/ui-astro";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import DocSection from "../../../components/DocSection.astro";
@@ -6,30 +6,30 @@ import PropsTable from "../../../components/PropsTable.astro";
 
 const items: TimelineItem[] = [
   {
-    title: "Desain & Spesifikasi Selesai",
-    time: "10 Des 2026",
-    badge: "Selesai",
+    title: "Design & Specification Complete",
+    time: "10 Dec 2026",
+    badge: "Done",
     status: "done",
-    description: "Token tema Light/Dark dan struktur API komponen telah disepakati.",
+    description: "Light/Dark theme tokens and component API structure have been finalized.",
   },
   {
-    title: "Integrasi Shiki & Komponen Baru",
-    time: "25 Des 2026",
-    badge: "Berjalan",
+    title: "Shiki Integration & New Components",
+    time: "25 Dec 2026",
+    badge: "In Progress",
     status: "current",
-    description: "Menambahkan syntax highlighting dua tema serta Card, File, Timeline, dan Toc.",
+    description: "Added dual-theme syntax highlighting along with Card, File, Timeline, and Toc.",
   },
   {
-    title: "Uji Aksesibilitas & Audit Kontras",
+    title: "Accessibility Testing & Contrast Audit",
     time: "Jan 2027",
     status: "pending",
-    description: "Pemeriksaan keyboard navigation dan kontras warna di seluruh halaman.",
+    description: "Keyboard navigation and color contrast checks across all pages.",
   },
   {
-    title: "Peringatan Kompatibilitas",
-    time: "Opsional",
+    title: "Compatibility Warning",
+    time: "Optional",
     status: "danger",
-    description: "Status danger cocok untuk menandai kegagalan build atau insiden sistem.",
+    description: "The danger status is ideal for marking build failures or system incidents.",
   },
 ];
 
@@ -38,21 +38,21 @@ import { Timeline, type TimelineItem } from "@asvia/ui-astro";
 
 const items: TimelineItem[] = [
   {
-    title: "Desain & Spesifikasi Selesai",
-    time: "10 Des 2026",
-    badge: "Selesai",
+    title: "Design & Specification Complete",
+    time: "10 Dec 2026",
+    badge: "Done",
     status: "done",
-    description: "Token tema Light/Dark telah disepakati.",
+    description: "Light/Dark theme tokens have been finalized.",
   },
   {
-    title: "Integrasi Shiki & Komponen Baru",
-    time: "25 Des 2026",
-    badge: "Berjalan",
+    title: "Shiki Integration & New Components",
+    time: "25 Dec 2026",
+    badge: "In Progress",
     status: "current",
-    description: "Menambahkan syntax highlighting dua tema.",
+    description: "Added dual-theme syntax highlighting.",
   },
   {
-    title: "Uji Aksesibilitas",
+    title: "Accessibility Testing",
     time: "Jan 2027",
     status: "pending",
   },
@@ -64,22 +64,22 @@ const items: TimelineItem[] = [
 
 <DocsLayout
   title="Timeline"
-  description="Linimasa vertikal untuk menampilkan catatan rilis (changelog), riwayat aktivitas, status progres, atau roadmap produk."
+  description="Vertical timeline for release notes (changelog), activity history, progress status, or product roadmap."
   activeSlug="timeline"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Kronologi & Progres"
-    subtitle="Mendukung empat indikator status node: done, current, pending, dan danger."
+    title="Timeline & Progress"
+    subtitle="Supports four node status indicators: done, current, pending, and danger."
   >
     <Fragment slot="actions">
-      <Badge tone="accent">4 Status</Badge>
+      <Badge tone="accent">4 Statuses</Badge>
     </Fragment>
   </Header>
 
   <DocSection
-    title="Roadmap & Status Node"
-    description="Setiap item dapat menampilkan judul, badge opsional, timestamp, dan deskripsi."
+    title="Roadmap & Status Nodes"
+    description="Each item can display a title, optional badge, timestamp, and description."
     lang="astro"
     code={code}
   >
@@ -89,14 +89,14 @@ const items: TimelineItem[] = [
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (TimelineItem)</h2>
+    <h2>Data Types (TimelineItem)</h2>
     <PropsTable
       rows={[
-        { name: "title", type: "string", description: "Judul peristiwa atau langkah." },
-        { name: "time", type: "string?", description: "Tanggal, waktu, atau label periode." },
-        { name: "description", type: "string?", description: "Rincian singkat di bawah judul." },
-        { name: "badge", type: "string?", description: "Label pill opsional di samping judul." },
-        { name: "status", type: '"done" | "current" | "pending" | "danger"', defaultValue: '"pending"', description: "Gaya warna titik status pada garis linimasa." },
+        { name: "title", type: "string", description: "Title of the event or step." },
+        { name: "time", type: "string?", description: "Date, time, or period label." },
+        { name: "description", type: "string?", description: "Brief details displayed below the title." },
+        { name: "badge", type: "string?", description: "Optional pill label beside the title." },
+        { name: "status", type: '"done" | "current" | "pending" | "danger"', defaultValue: '"pending"', description: "Color style for the status dot on the timeline." },
       ]}
     />
   </section>
@@ -105,8 +105,8 @@ const items: TimelineItem[] = [
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "items", type: "TimelineItem[]", description: "Daftar urutan peristiwa." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan pada elemen <ol>." },
+        { name: "items", type: "TimelineItem[]", description: "Ordered list of timeline events." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes on the <ol> element." },
       ]}
     />
   </section>

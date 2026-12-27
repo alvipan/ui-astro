@@ -7,8 +7,8 @@ import PropsTable from "../../../components/PropsTable.astro";
 const frameworkOptions: SelectOption[] = [
   { value: "astro", label: "Astro", description: "Static-first web framework" },
   { value: "svelte", label: "SvelteKit", description: "Fullstack compiler framework" },
-  { value: "next", label: "Next.js", description: "React framework untuk produksi" },
-  { value: "remix", label: "Remix", disabled: true, description: "Sementara tidak tersedia" },
+  { value: "next", label: "Next.js", description: "React framework for production" },
+  { value: "remix", label: "Remix", disabled: true, description: "Temporarily unavailable" },
 ];
 
 const roleOptions: SelectOption[] = [
@@ -23,38 +23,38 @@ import { Select, type SelectOption } from "@asvia/ui-astro";
 const options: SelectOption[] = [
   { value: "astro", label: "Astro", description: "Static-first web framework" },
   { value: "svelte", label: "SvelteKit", description: "Fullstack compiler framework" },
-  { value: "next", label: "Next.js", description: "React framework untuk produksi" },
-  { value: "remix", label: "Remix", disabled: true, description: "Sementara tidak tersedia" },
+  { value: "next", label: "Next.js", description: "React framework for production" },
+  { value: "remix", label: "Remix", disabled: true, description: "Temporarily unavailable" },
 ];
 ---
 
 <Select
   name="framework"
-  label="Framework Utama"
+  label="Primary Framework"
   options={options}
-  placeholder="Pilih framework..."
-  hint="Gunakan tombol panah atas/bawah dan Enter untuk memilih."
+  placeholder="Select a framework..."
+  hint="Use the up/down arrow keys and Enter to select."
   required
 />`;
 
-const statesCode = `<Select label="Peran Tim" options={roleOptions} value="editor" />
-<Select label="Wilayah" options={roleOptions} error="Silakan pilih salah satu opsi." />
-<Select label="Nonaktif" options={roleOptions} value="viewer" disabled />`;
+const statesCode = `<Select label="Team Role" options={roleOptions} value="editor" />
+<Select label="Region" options={roleOptions} error="Please select an option." />
+<Select label="Disabled" options={roleOptions} value="viewer" disabled />`;
 
-const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Ukuran sm" />
-<Select size="md" options={roleOptions} placeholder="Ukuran md" />
-<Select size="lg" options={roleOptions} placeholder="Ukuran lg" />`;
+const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Size sm" />
+<Select size="md" options={roleOptions} placeholder="Size md" />
+<Select size="lg" options={roleOptions} placeholder="Size lg" />`;
 ---
 
 <DocsLayout
   title="Select"
-  description="Dropdown custom aksesibel dengan dukungan deskripsi tiap opsi, navigasi keyboard penuh, ikon SVG bawaan, dan sinkronisasi ke input hidden untuk formulir HTML."
+  description="Accessible custom dropdown supporting per-option descriptions, full keyboard navigation, built-in SVG icons, and hidden input synchronization for HTML forms."
   activeSlug="select"
 >
   <Header
     eyebrow="Forms & Data"
-    title="Dropdown Custom"
-    subtitle="Otomatis menyinkronkan pilihan ke <input type='hidden' name='...'> dan memancarkan event ui-select-change."
+    title="Custom Dropdown"
+    subtitle="Automatically syncs the selected value to <input type='hidden' name='...'> and dispatches the ui-select-change event."
   >
     <Fragment slot="actions">
       <Badge tone="accent">Keyboard Nav</Badge>
@@ -63,8 +63,8 @@ const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Ukuran s
   </Header>
 
   <DocSection
-    title="Opsi dengan Deskripsi & Disabled"
-    description="Coba klik atau gunakan panah bawah/atas, Home/End, Enter, dan Escape. Opsi yang disabled otomatis dilewati."
+    title="Options with Descriptions & Disabled State"
+    description="Try clicking or using the down/up arrows, Home/End, Enter, and Escape keys. Disabled options are automatically skipped."
     lang="astro"
     code={basicCode}
   >
@@ -72,53 +72,53 @@ const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Ukuran s
       <div id="select-demo-wrap" class="space-y-3">
         <Select
           name="framework"
-          label="Framework Utama"
+          label="Primary Framework"
           options={frameworkOptions}
-          placeholder="Pilih framework..."
-          hint="Gunakan tombol panah atas/bawah dan Enter untuk memilih."
+          placeholder="Select a framework..."
+          hint="Use the up/down arrow keys and Enter to select."
           required
         />
         <p id="select-demo-log" class="text-xs text-muted">
-          Belum ada perubahan pilihan.
+          No selection changes yet.
         </p>
       </div>
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Nilai Awal, Error & Disabled"
-    description="Kirim prop value untuk menentukan opsi terpilih awal, error untuk menampilkan validasi, dan disabled untuk menonaktifkan dropdown."
+    title="Initial Value, Error & Disabled"
+    description="Pass the value prop to set the initially selected option, error to show a validation message, and disabled to disable the dropdown."
     lang="astro"
     code={statesCode}
   >
     <Surface class="max-w-sm space-y-4">
-      <Select label="Peran Tim" options={roleOptions} value="editor" />
-      <Select label="Wilayah" options={roleOptions} error="Silakan pilih salah satu opsi." />
-      <Select label="Nonaktif" options={roleOptions} value="viewer" disabled />
+      <Select label="Team Role" options={roleOptions} value="editor" />
+      <Select label="Region" options={roleOptions} error="Please select an option." />
+      <Select label="Disabled" options={roleOptions} value="viewer" disabled />
     </Surface>
   </DocSection>
 
   <DocSection
-    title="Ukuran (size)"
-    description="Selaras dengan tinggi dan tipografi komponen Input (sm, md, lg)."
+    title="Sizes (size)"
+    description="Aligned with the height and typography of the Input component (sm, md, lg)."
     lang="astro"
     code={sizesCode}
   >
     <Surface class="max-w-sm space-y-3">
-      <Select size="sm" options={roleOptions} placeholder="Ukuran sm" />
-      <Select size="md" options={roleOptions} placeholder="Ukuran md" />
-      <Select size="lg" options={roleOptions} placeholder="Ukuran lg" />
+      <Select size="sm" options={roleOptions} placeholder="Size sm" />
+      <Select size="md" options={roleOptions} placeholder="Size md" />
+      <Select size="lg" options={roleOptions} placeholder="Size lg" />
     </Surface>
   </DocSection>
 
   <section class="space-y-3">
-    <h2>Tipe Data (SelectOption)</h2>
+    <h2>Data Types (SelectOption)</h2>
     <PropsTable
       rows={[
-        { name: "value", type: "string", description: "Nilai internal yang dikirim ke input hidden." },
-        { name: "label", type: "string", description: "Teks utama opsi." },
-        { name: "description", type: "string?", description: "Keterangan tambahan satu baris di bawah label." },
-        { name: "disabled", type: "boolean?", description: "Menonaktifkan opsi agar tidak bisa dipilih." },
+        { name: "value", type: "string", description: "Internal value submitted to the hidden input." },
+        { name: "label", type: "string", description: "Primary label text of the option." },
+        { name: "description", type: "string?", description: "Optional single-line description displayed below the label." },
+        { name: "disabled", type: "boolean?", description: "Disables the option so it cannot be selected." },
       ]}
     />
   </section>
@@ -127,18 +127,18 @@ const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Ukuran s
     <h2>Props</h2>
     <PropsTable
       rows={[
-        { name: "options", type: "SelectOption[]", description: "Daftar opsi dropdown." },
-        { name: "id", type: "string", description: "ID elemen trigger combobox (acak bila kosong)." },
-        { name: "name", type: "string", description: "Nama atribut pada <input type='hidden'>." },
-        { name: "label", type: "string", description: "Label di atas dropdown." },
-        { name: "placeholder", type: "string", defaultValue: '"Pilih opsi..."', description: "Teks saat belum ada opsi terpilih." },
-        { name: "value", type: "string", description: "Nilai opsi terpilih awal." },
-        { name: "hint", type: "string", description: "Teks bantuan di bawah dropdown." },
-        { name: "error", type: "string", description: "Pesan error validasi (menggantikan hint)." },
-        { name: "required", type: "boolean", defaultValue: "false", description: "Menampilkan indikator wajib (*)." },
-        { name: "disabled", type: "boolean", defaultValue: "false", description: "Menonaktifkan seluruh kontrol." },
-        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Ukuran tinggi dan padding trigger." },
-        { name: "class", type: "string", description: "Kelas Tailwind tambahan." },
+        { name: "options", type: "SelectOption[]", description: "List of dropdown options." },
+        { name: "id", type: "string", description: "ID of the combobox trigger element (auto-generated if omitted)." },
+        { name: "name", type: "string", description: "The name attribute on <input type='hidden'>." },
+        { name: "label", type: "string", description: "Label displayed above the dropdown." },
+        { name: "placeholder", type: "string", defaultValue: '"Select an option..."', description: "Text shown when no option is selected yet." },
+        { name: "value", type: "string", description: "Value of the initially selected option." },
+        { name: "hint", type: "string", description: "Helper text displayed below the dropdown." },
+        { name: "error", type: "string", description: "Validation error message (replaces hint)." },
+        { name: "required", type: "boolean", defaultValue: "false", description: "Displays the required indicator (*)." },
+        { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables the entire control." },
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Trigger height and padding size." },
+        { name: "class", type: "string", description: "Additional Tailwind CSS classes." },
       ]}
     />
   </section>
@@ -149,7 +149,7 @@ const sizesCode = `<Select size="sm" options={roleOptions} placeholder="Ukuran s
       const log = document.getElementById("select-demo-log");
       if (!wrap || !log) return;
       wrap.addEventListener("ui-select-change", (e) => {
-        log.textContent = `Dipilih: ${e.detail.label} (value: "${e.detail.value}")`;
+        log.textContent = `Selected: ${e.detail.label} (value: "${e.detail.value}")`;
       });
     })();
   </script>
