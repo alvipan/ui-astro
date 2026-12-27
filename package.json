@@ -1,6 +1,6 @@
 {
   "name": "@asvia/ui-astro",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Koleksi komponen UI Astro + Tailwind CSS v4 yang ringan, modular, aksesibel, dan siap pakai dengan dukungan Light & Dark theme.",
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/alvipan/ui-astro.git"
   },
-  "homepage": "https://github.com/alvipan/ui-astro#readme",
+  "homepage": "https://ui-astro.asvia.my.id",
   "bugs": {
     "url": "https://github.com/alvipan/ui-astro/issues"
   },

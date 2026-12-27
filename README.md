@@ -1,35 +1,34 @@
 # @asvia/ui-astro
 
-[![npm version](https://img.shields.io/npm/v/@asvia/ui-astro.svg)](https://www.npmjs.com/package/@asvia/ui-astro)
-[![license](https://img.shields.io/npm/l/@asvia/ui-astro.svg)](./LICENSE)
-![Astro 5](https://img.shields.io/badge/Astro-5-FF5D01)
+[![npm version](https://shields.io)](https://www.npmjs.com/package/@asvia/ui-astro)
+[![license](https://shields.io)](./LICENSE)
+![Astro 5+](https://shields.io)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8)
 
-A collection of **36 lightweight, modular, and accessible Astro 5 & Tailwind CSS v4 UI components** ready for any web application—from dashboards and documentation sites to content portals and landing pages.
+A collection of **36 lightweight, modular, and accessible Astro & Tailwind CSS v4 UI components** designed for dashboards, documentation portals, and web apps with **zero client-side JS framework runtime**.
 
-Designed to be brand-agnostic (free from any auth service or rigid data schema) with **zero client-side JS framework runtime**.
+Explore the live showcase and interactive docs at **[ui-astro.asvia.my.id](https://asvia.my.id)**.
 
 ![@asvia/ui-astro Light & Dark Showcase](https://raw.githubusercontent.com/alvipan/ui-astro/main/playground/public/preview.png)
 
 ## Key Features
 
-- **Single Barrel Export** — Import all components and TypeScript types from `@asvia/ui-astro`, and theme stylesheets from `@asvia/ui-astro/styles/tokens.css`.
-- **Slot-Based Composition** — Independent structural components (`Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, and `Card`) make it easy to reassemble layouts as needed.
-- **Light & Dark Theme + Anti-FOUC** — Powered by CSS custom properties (`--ui-*`) and Tailwind `dark:*` variants (supporting both `.dark` and `[data-theme="dark"]`) with `localStorage` persistence (`ui-astro-theme`).
-- **Built-in Syntax Highlighting** — The `Code` component integrates Shiki dual-theme highlighting (`github-light` & `github-dark-dimmed`) via `astro:components`, unselectable CSS line numbers, and a copy button.
-- **Optional Icons (Zero Lock-in)** — Core components use built-in inline SVGs with no external dependencies. `@lucide/astro` is completely optional (install separately in consumer projects if desired).
-- **Modern Scrollbars & RTL Support** — Theme-adaptive thin scrollbars and `auto`, `ltr`, `rtl` text direction support in `ProseBlock`.
-- **Accessible by Default** — Connected labels, ARIA attributes, clear focus rings, `Escape` key handling for dialogs/popovers/drawers, and full keyboard navigation for `Tabs` and `Select`.
+- **Single Barrel Export** — Import components and TypeScript types directly from `@asvia/ui-astro`, and base design tokens from `@asvia/ui-astro/styles/tokens.css`.
+- **Slot-Based Composition** — Modular structural primitives (`Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`, and `Card`) for flexible page layouts.
+- **Light & Dark Mode + Anti-FOUC** — CSS custom properties (`--ui-*`) paired with Tailwind `dark:*` variants (`.dark` and `[data-theme="dark"]`) and `localStorage` persistence (`ui-astro-theme`).
+- **Shiki Dual-Theme Code Blocks** — Built-in syntax highlighting (`github-light` & `github-dark-dimmed`) via `astro:components` with unselectable line numbers and one-click copy.
+- **Zero Lock-in & Optional Icons** — Uses clean inline SVGs by default; `@lucide/astro` is completely optional and can be installed separately when needed.
+- **Accessible & RTL-Ready** — Keyboard navigation, ARIA states, `Escape` key dismissal, custom scrollbars, and `auto`/`ltr`/`rtl` text direction in `ProseBlock`.
 
 ## Requirements
 
-- `astro`: `^5.0.0`
+- `astro`: `>=5.0.0` (tested on Astro 5 & Astro 7)
 - `tailwindcss`: `^4.0.0`
 
 ## Installation
 
 ```bash
-# pnpm (recommended)
+# pnpm
 pnpm add @asvia/ui-astro
 
 # npm
@@ -41,45 +40,32 @@ yarn add @asvia/ui-astro
 
 ## Quick Start
 
-Import the token stylesheet once in your root layout, then import the components you need from `@asvia/ui-astro`. Add the `ui-body` class to `<body>`.
+Import the token stylesheet once in your root layout, apply `ui-body` to `<body>`, and compose your layout:
 
 ```astro
 ---
 import "@asvia/ui-astro/styles/tokens.css";
-import {
-  Header,
-  Nav,
-  Navbar,
-  Shell,
-  Sidebar,
-  Surface,
-  type NavGroup,
-} from "@asvia/ui-astro";
+import { Header, Nav, Navbar, Shell, Sidebar, Surface, type NavGroup } from "@asvia/ui-astro";
 
 const navGroups: NavGroup[] = [
   {
     title: "Menu",
-    items: [
-      { label: "Overview", href: "/", active: true },
-      { label: "Docs", href: "/docs", badge: "New" },
-    ],
+    items: [{ label: "Dashboard", href: "/", active: true }],
   },
 ];
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyApp</title>
+    <title>Asvia App</title>
     <script is:inline>
       (() => {
         try {
           const saved = localStorage.getItem("ui-astro-theme");
-          const dark = saved
-            ? saved === "dark"
-            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
           document.documentElement.dataset.theme = dark ? "dark" : "light";
         } catch {}
@@ -88,16 +74,10 @@ const navGroups: NavGroup[] = [
   </head>
   <body class="ui-body antialiased">
     <Shell>
-      <Navbar slot="navbar" brandName="MyApp" />
-      <Sidebar slot="sidebar">
-        <Nav groups={navGroups} />
-      </Sidebar>
-      <Header title="Welcome" subtitle="Ready to use in Astro 5 + Tailwind v4 projects." />
+      <Navbar slot="navbar" brandName="Asvia" />
+      <Sidebar slot="sidebar"><Nav groups={navGroups} /></Sidebar>
+      <Header title="Welcome" subtitle="Built with @asvia/ui-astro." />
       <Surface>Main application content.</Surface>
-      <Fragment slot="footer">
-        <span>MyApp</span>
-        <span>Built with @asvia/ui-astro</span>
-      </Fragment>
     </Shell>
   </body>
 </html>
@@ -105,21 +85,17 @@ const navGroups: NavGroup[] = [
 
 ## Theme Token Customization
 
-All components read six main color variables from `@asvia/ui-astro/styles/tokens.css`. Override these values after importing `tokens.css` to match your application's visual palette:
+Override the six core CSS custom properties after importing `@asvia/ui-astro/styles/tokens.css` to adapt the palette to your brand:
 
-| CSS Variable | Tailwind Utility | Light | Dark | Purpose |
-| --- | --- | --- | --- | --- |
-| `--ui-bg` | `bg-bg` / `text-bg` | `#fcfaf5` | `#0f1110` | Page background & contrast text on accent |
-| `--ui-surface` | `bg-surface` | `#ffffff` | `#171a19` | Cards, sidebars, modals, tables surface |
-| `--ui-ink` | `text-ink` / `bg-ink` | `#1c1917` | `#f5f5f4` | Primary text & tooltip background |
-| `--ui-muted` | `text-muted` | `#57534e` | `#a8a29e` | Secondary text, labels, placeholders |
-| `--ui-accent` | `text-accent` / `bg-accent` | `#0f766e` | `#2dd4bf` | Main highlight color, primary buttons, focus |
-| `--ui-border` | `border-border` | `#e7e5e4` | `#292524` | Borders for cards, inputs, tables, dividers |
-
-Additional tokens available: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hover`, `--font-sans` (`Plus Jakarta Sans`), and `--font-serif` (`Amiri`, `Georgia`). See full documentation at `/docs/tokens` in the `playground`.
+- **`--ui-bg`** (`bg-bg` / `text-bg`): Page background (`#fcfaf5` light / `#0f1110` dark)
+- **`--ui-surface`** (`bg-surface`): Elevated cards, sidebars, modals, and tables (`#ffffff` light / `#171a19` dark)
+- **`--ui-ink`** (`text-ink` / `bg-ink`): Primary foreground text (`#1c1917` light / `#f5f5f4` dark)
+- **`--ui-muted`** (`text-muted`): Secondary labels and captions (`#57534e` light / `#a8a29e` dark)
+- **`--ui-accent`** (`text-accent` / `bg-accent`): Primary interactive highlight (`#0f766e` light / `#2dd4bf` dark)
+- **`--ui-border`** (`border-border`): Dividers and component borders (`#e7e5e4` light / `#292524` dark)
 
 ```css
-/* src/styles/theme.css — import after @asvia/ui-astro/styles/tokens.css */
+/* src/styles/theme.css */
 :root {
   --ui-accent: #2563eb;
 }
@@ -130,130 +106,25 @@ Additional tokens available: `--ui-scrollbar-thumb`, `--ui-scrollbar-thumb-hover
 }
 ```
 
-## Optional Icons (`@lucide/astro`)
+## Component Catalog (36)
 
-`@asvia/ui-astro` **does not require** `@lucide/astro`. All built-in component icons use inline SVG.
+1. **Layout & Shell (6):** `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header`
+2. **Navigation (4):** `Breadcrumb`, `PageNav`, `Pagination`, `Toc`
+3. **Primitives (9):** `Surface`, `Card`, `Badge`, `ProseBlock`, `Code`, `Avatar`, `Divider`, `File`, `Icon`
+4. **Actions & Feedback (4):** `Button`, `Alert`, `Empty`, `Skeleton`
+5. **Forms & Data (9):** `Input`, `Textarea`, `FileInput`, `Select`, `Switch`, `Checkbox`, `Table`, `Chart`, `Timeline`
+6. **Overlays & Views (4):** `Dialog`, `Tabs`, `Tooltip`, `Popover`
 
-If you want to use Lucide icons in your app, install `@lucide/astro` separately in your project:
+*(Tip: When rendering multiple `<Table>` components on the same page, pass rows via the named `head`, `body`, and `foot` slots).*
 
-```bash
-pnpm add @lucide/astro
-```
-
-Then pass icons through the `Icon` component (or pass a custom inline `<svg>` via the default slot without installing Lucide):
-
-```astro
----
-import Search from "@lucide/astro/icons/search";
-import { Icon } from "@asvia/ui-astro";
----
-
-<!-- With @lucide/astro (optional) -->
-<Icon icon={Search} size="sm" class="text-accent" />
-
-<!-- Without @lucide/astro (inline SVG) -->
-<Icon size="sm">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <circle cx="12" cy="12" r="9" />
-  </svg>
-</Icon>
-```
-
-## Component List (36)
-
-| Category | Components |
-| --- | --- |
-| **Layout & Shell** | `Shell`, `Navbar`, `Sidebar`, `Nav`, `Section`, `Header` |
-| **Navigation** | `Breadcrumb`, `PageNav`, `Pagination`, `Toc` |
-| **Primitives** | `Surface`, `Card`, `Badge`, `ProseBlock`, `Code`, `Avatar`, `Divider`, `File`, `Icon` |
-| **Actions & Feedback** | `Button`, `Alert`, `Empty`, `Skeleton` |
-| **Forms & Data** | `Input`, `Textarea`, `FileInput`, `Select`, `Switch`, `Checkbox`, `Table`, `Chart`, `Timeline` |
-| **Overlays & Views** | `Dialog`, `Tabs`, `Tooltip`, `Popover` |
-
-### `Table` Note
-
-To avoid `@astrojs/compiler` 2.x parser issues when rendering multiple `<Table>` components on a single page, use the named `head`, `body`, and `foot` slots:
-
-```astro
-<Table caption="User List">
-  <Fragment slot="head">
-    <tr>
-      <th>Name</th>
-      <th>Role</th>
-    </tr>
-  </Fragment>
-  <Fragment slot="body">
-    <tr>
-      <td>Jane Doe</td>
-      <td>Designer</td>
-    </tr>
-  </Fragment>
-</Table>
-```
-
-## Exported TypeScript Types
-
-`AlignMode`, `TextSegment`, `TranslationsByLang`, `EntryType`, `NavItem`, `NavGroup`, `TabItem`, `BreadcrumbItem`, `PageNavLink`, `SelectOption`, `TimelineItem`, `TocItem`, `ChartDatum`.
-
-## Local Development (Repository)
-
-Packages published to npmjs only include `src/`, `package.json`, `README.md`, and `LICENSE` (governed by `"files": ["src"]` and `.npmignore`). The `playground/` directory is private and **not published to npmjs**.
-
-```text
-ui-astro/
-├── package.json              # Main @asvia/ui-astro package (zero runtime dependencies)
-├── .npmignore                # Excludes playground/ & dev files from npm
-├── pnpm-workspace.yaml
-├── src/
-│   ├── index.ts              # Barrel export for public components & types
-│   ├── components/           # 36 .astro components + index.ts
-│   └── styles/
-│       └── tokens.css        # Light/Dark color tokens, @theme, scrollbars, Shiki
-└── playground/               # Landing page & catalog docs (not published to npm)
-    ├── package.json          # @lucide/astro is only installed here
-    ├── public/
-    │   ├── favicon.png       # Favicon & brand logo
-    │   └── og-image.png      # Open Graph / social media preview image
-    └── src/
-        ├── components/
-        │   └── SeoHead.astro # SEO meta tags, favicon, Open Graph & Twitter Card
-        ├── layouts/DocsLayout.astro
-        ├── lib/docs-nav.ts
-        └── pages/
-            ├── index.astro   # Showcase landing page
-            └── docs/
-                ├── introduction.astro
-                ├── get-started.astro
-                ├── tokens.astro
-                └── components/*.astro
-```
+## Local Development
 
 ```bash
-# Install workspace dependencies
-pnpm install
-
-# Start the documentation site (playground) in development mode
-pnpm dev
-
-# Run type checking & Astro diagnostics (root & playground)
-pnpm typecheck
-pnpm --filter playground exec astro check
-
-# Build the documentation site for production into playground/dist/
-pnpm build
+pnpm install     # Install workspace dependencies
+pnpm dev         # Run documentation site (playground)
+pnpm typecheck   # Run astro check diagnostics
+pnpm build       # Build documentation site to playground/dist/
 ```
-
-Local documentation routes after running `pnpm dev`:
-
-- `/` — Landing page & interactive live showcase
-- `/docs/introduction` — Architecture overview & component categories
-- `/docs/get-started` — Installation & Tailwind v4 configuration guide
-- `/docs/tokens` — Complete reference for theme tokens, typography, scrollbars, and Shiki
-- `/docs/components/<name>` — Documentation page for each component
-
-## Contributing
-
-Contributions, bug reports, and component suggestions are always welcome! Feel free to open an issue or start a discussion in GitHub Discussions if you have ideas, questions, or showcase projects built with `@asvia/ui-astro`.
 
 ## License
 
