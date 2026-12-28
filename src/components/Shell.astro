@@ -32,13 +32,8 @@ const shellId = `ui-shell-${Math.random().toString(36).slice(2, 8)}`;
         <slot />
       </main>
 
-      <footer class="py-4 text-xs text-muted">
-        <div
-          class:list={[
-            "w-full mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-2",
-            maxWidthClass,
-          ]}
-        >
+      <footer class="w-full">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
           <slot name="footer" />
         </div>
       </footer>
